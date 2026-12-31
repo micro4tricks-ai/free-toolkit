@@ -66,7 +66,11 @@ Check 'the numbers in the readme match the catalog' {
         if ($rows.Count -ne 2) { "$size`: expected one row in each language, found $($rows.Count)" }
         foreach ($m in $rows) { if ($m.Groups[1].Value -ne $in.Count -or $m.Groups[2].Value -ne $share.Count) { "$size`: the readme says $($m.Groups[1].Value) and $($m.Groups[2].Value), the catalog has $($in.Count) and $($share.Count)" } }
     }
-    if ($bad) { throw ($bad -join ' | ') }
+    $oss = @($c.programs | Where-Object { $_.licenseType -eq 'oss' }).Count
+    $more = [regex]::Matches($readme, '\*\*(?:More than|أكثر من) (\d+) (?:programs are open source|برنامج مفتوح المصدر)')
+    if ($more.Count -ne 2) { $bad = @($bad) + "expected the number of open source programs once in each language, found it $($more.Count) times" }
+    foreach ($m in $more) { if ([int]$m.Groups[1].Value -ge $oss) { $bad = @($bad) + "the readme says more than $($m.Groups[1].Value) open source programs, the catalog has $oss" } }
+    if ($bad) { throw (@($bad | Where-Object { $_ }) -join ' | ') }
 }
 
 Write-Host '3. Engine (Windows PowerShell 5.1)'

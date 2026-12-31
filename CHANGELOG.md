@@ -13,6 +13,13 @@ The first public version.
 - The sidebar is wider, so long page names are no longer cut in English, and scroll bars follow the theme.
 - A build no longer changes files inside the repository. The list of version changes is kept in the build folder and copied to the disc.
 - Setup files added from your own PC are ignored by Git.
+- A paid program is found even when a letter is missing in its name.
+- The numbers in the window's messages read correctly for every count, in both languages.
+- Fixed: some descriptions that came from WinGet had broken characters. A program without an English description now shows its short tip instead.
+- Programs whose terms do not clearly allow passing them on are no longer on a `-Edition public` disc. These include Microsoft's .NET and Visual C++ runtimes, the JetBrains IDEs, Brave, FreeFileSync, Scratch and XAMPP. Such a disc never has the driver packs either.
+- The page on the disc says whether the disc is personal or made to be given away.
+- Fixed: Bitwarden could no longer be downloaded. The disc now has its open source build.
+- At its end, a build names the programs that could not be downloaded.
 - New readme and guide in Arabic and English, with new pictures.
 
 <div dir="rtl">
@@ -24,14 +31,35 @@ The first public version.
 - صار الشريط الجانبي أعرض، فلم تعد أسماء الصفحات الطويلة تُقطع بالإنجليزية، وصارت أشرطة التمرير تتبع المظهر.
 - لم يعد البناء يغيّر أي ملف داخل المستودع. تُحفظ قائمة تغيّر الإصدارات في مجلد البناء، وتُنسخ إلى الأسطوانة.
 - يتجاهل Git ملفات التثبيت التي تضيفها من جهازك.
+- يجد البحث البرنامج المدفوع حتى إذا نقص حرف من اسمه.
+- صارت الأعداد في رسائل الواجهة صحيحة الصياغة في كل الحالات، باللغتين.
+- إصلاح: كانت بعض الأوصاف المأخوذة من WinGet تحتوي على رموز مشوّهة. والبرنامج الذي ليس له وصف بالإنجليزية يظهر الآن شرحه القصير بدلًا منه.
+- لم تعد أسطوانة التوزيع (<code dir="ltr">-Edition public</code>) تضم البرامج التي لا تسمح شروطها صراحةً بتوزيعها، ومنها مكتبتا Microsoft <span dir="ltr">.NET</span> و Visual C++&lrm;، وبرامج JetBrains، و Brave و FreeFileSync و Scratch و XAMPP. ولا تدخلها حزم التعريفات أبدًا.
+- تبيّن الصفحة الموجودة على الأسطوانة هل هي نسخة شخصية أم صُنعت للتوزيع.
+- إصلاح: تعذّر تنزيل Bitwarden. وعلى الأسطوانة الآن نسخته المفتوحة المصدر.
+- يذكر البناء في نهايته أسماء البرامج التي تعذّر تنزيلها.
 - صفحة تعريف ودليل جديدان بالعربية والإنجليزية، مع صور جديدة.
 
 </div>
 
 ## 2026-10-13
 
-- 48 more programs, 279 in all. أُضيف 48 برنامجًا، فصار المجموع 279.
+- 49 more programs, 279 in all: 278 on the full disc, and DaVinci Resolve as a link only.
+
+<div dir="rtl">
+
+- أُضيف 49 برنامجًا، فصار المجموع 279: على الأسطوانة الكاملة 278، أما DaVinci Resolve فرابط فقط.
+
+</div>
 
 ## 2026-10-11
 
-- First complete disc: 228 programs, installed one by one in Windows Sandbox and checked on VirusTotal. أول أسطوانة كاملة: 228 برنامجًا جُرّب تثبيتها في Windows Sandbox وفُحصت على VirusTotal.
+- First complete disc: 228 programs. 223 of them were installed one by one in Windows Sandbox. The files were checked on VirusTotal, except 12 that are too large for it.
+- Google Chrome Canary was added after these tests.
+
+<div dir="rtl">
+
+- أول أسطوانة كاملة: 228 برنامجًا. ثُبّت 223 منها واحدًا تلو الآخر داخل Windows Sandbox. وفُحصت الملفات على VirusTotal، ما عدا 12 ملفًا أكبر من الحد المسموح برفعه.
+- أُضيف Google Chrome Canary بعد هذين الاختبارين.
+
+</div>

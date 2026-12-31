@@ -54,7 +54,8 @@ code { background: var(--bs); padding: 1px 6px; border-radius: 4px; direction: l
 <header><img src="../app/logo.png" alt=""><div><h1>حقيبة البرامج الحرّة</h1><div style="color:var(--m)">Free Toolkit · إصدار $(Enc $c.release) · $($c.programs.Count) برنامج، منها $onDisc على الأسطوانة</div></div></header>
 
 <div class="card">
-<p>أسطوانة تضم برامج <b>مجانية ومفتوحة المصدر فقط</b>، وكل ملف فيها هو النسخة <b>الرسمية</b> من موقع الشركة أو المطوّر، نُزِّل عبر WinGet وتُحقِّق منه ببصمة SHA256. لا توجد أي برامج مقرصنة أو معدَّلة.</p>
+<p>أسطوانة تضم برامج <b>مجانية ومفتوحة المصدر فقط</b>، وملفاتها هي النسخ <b>الرسمية</b> من مواقع الشركات والمطوّرين، نُزِّلت عبر WinGet أو من صفحات ناشريها وسُجّلت بصمة SHA256 لكل ملف. والاستثناء برنامجان، LosslessCut و mpv: حزمتاهما في WinGet من إعداد متطوعين. لا توجد أي برامج مقرصنة.</p>
+$(if ($c.edition -eq 'public') { '<p><b>صُنعت هذه الأسطوانة لتُوزَّع مجانًا</b>، ولا تضم إلا البرامج التي تسمح رخصها بتوزيعها.</p>' } else { '<p><b>هذه نسخة شخصية لأجهزتك أنت فقط</b>، لأن فيها برامج مجانية لا يسمح ناشروها بتوزيعها. ولصنع أسطوانة لغيرك ابنِها بالخيار <code>-Edition public</code>.</p>' })
 <h3>طريقة الاستخدام</h3>
 <ol>
 <li>افتح ملف ISO بالنقر المزدوج (يفتحه ويندوز كأنه أسطوانة)، ثم شغّل <code>Start.exe</code> ووافق على صلاحيات المسؤول مرة واحدة. <b>إذا منع برنامج الحماية تشغيل Start.exe</b> (وهو إنذار كاذب لأنه غير موقّع رقميًا)، فشغّل <code>Start.cmd</code> بدلًا منه، وسيفتح البرنامج نفسه.</li>
@@ -82,7 +83,7 @@ $(if ($c.drivers) { @"
 <p>اضغط «التحقق من سلامة الأسطوانة» داخل البرنامج، أو قارن أي ملف بنفسك بالبصمة الموجودة في <code>SHA256SUMS.txt</code>:<br>
 <code>Get-FileHash -Algorithm SHA256 "packages\7zip.7zip\..."</code></p>
 <p>يُحفظ سجل التثبيت في <code>%ProgramData%\FreeToolkit\logs</code>. والبرامج التي لا تحتاج إلى ملف تثبيت (المحمولة) تُنسخ إلى <code>%ProgramFiles%\FreeToolkit</code> ويُنشأ لها اختصار في قائمة ابدأ تحت «Free Toolkit».</p>
-<p style="color:var(--m)">لكل برنامج رخصته الخاصة (مكتوبة في الجدول ورابطها بجانبها). <span class="b oss">مفتوح المصدر</span> يعني أن كوده متاح ويمكنك توزيعه، و<span class="b free">مجاني</span> يعني أنه مجاني للاستخدام لكنه ليس مفتوح المصدر. اعتمد اختيار البرامج على قوائم <a href="https://mutaz.net/free-programs/">موقع معتز</a> و SourceForge مرجعًا، وكل التنزيلات من المصادر الرسمية.</p>
+<p style="color:var(--m)">لكل برنامج رخصته الخاصة (مكتوبة في الجدول ورابطها بجانبها). <span class="b oss">مفتوح المصدر</span> يعني أن كوده منشور برخصة حرة، و<span class="b free">مجاني</span> يعني أنه مجاني للاستخدام لكنه ليس مفتوح المصدر. اعتمد اختيار البرامج على قوائم <a href="https://mutaz.net/free-programs/">موقع معتز</a> و SourceForge مرجعًا، وكل التنزيلات من المصادر الرسمية.</p>
 <p style="color:var(--m)">كود الأداة وسكربت بناء الأسطوانة على GitHub: <a href="https://github.com/micro4tricks-ai/free-toolkit" dir="ltr">github.com/micro4tricks-ai/free-toolkit</a></p>
 </div>
 

@@ -3,7 +3,8 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
+    # README.md is not in this list: a test compares its numbers with the catalog.
+    paths-ignore: ['docs/**', 'CHANGELOG.md']
   pull_request:
   workflow_dispatch:
 

@@ -280,9 +280,10 @@ Copy-Item "$Repo\disc-static\*" $discRoot -Recurse -Force
 Get-ChildItem "$Repo\app" -Exclude icons | Copy-Item -Destination "$discRoot\app" -Recurse -Force
 
 # Offline network + sound drivers (SDIO + driver packs from tools/fetch-drivers.ps1), unless -NoDrivers.
+# Never on a public disc: the packs hold the hardware makers' drivers, and nothing says they may be passed on.
 $discDrivers = $null
 $drvSrc = Join-Path $BuildRoot 'drivers-sdio\SDIO'
-if (-not $NoDrivers -and (Test-Path $drvSrc)) {
+if (-not $NoDrivers -and $Edition -eq 'personal' -and (Test-Path $drvSrc)) {
     foreach ($f in Get-ChildItem $drvSrc -Recurse -File) {
         $dst = Join-Path "$discRoot\drivers\SDIO" $f.FullName.Substring($drvSrc.Length + 1)
         New-Item -ItemType Directory -Force (Split-Path $dst -Parent) | Out-Null

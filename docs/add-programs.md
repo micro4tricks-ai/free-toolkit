@@ -15,6 +15,8 @@ Double-click `Free Toolkit Manager.cmd` in the main folder. If PowerShell 7 is m
 3. Write a short description, choose the pages it belongs to, and add it.
 4. The tool downloads the program right away and compares it with its official hash. If that fails, it offers to remove it again.
 
+The tool marks every open source program as one you may share. Before you build a `-Edition public` disc, read what the publisher says about passing on the setup file. If it is not allowed, set `redistributable` to `false` for that program in `catalog/catalog.json`.
+
 ### 2. From a file on your PC (من ملف على جهازك)
 
 Drop an `exe`, `msi` or `zip` file into the window. Check that it came from the official site: the tool shows its hash and digital signature, but it cannot know where you got it. If the program runs without being installed, tick the portable box.
@@ -70,6 +72,8 @@ Page names: `essentials`, `office`, `education`, `developers`, `designers`, `med
 2. تفحص الأداة البرنامج قبل إضافته: هل هو على الأسطوانة مسبقًا؟ وهل له نسخة 64 بت؟ وهل يُثبَّت بصمت؟ وما الذي يحتاج إليه؟ وما رخصته؟
 3. اكتب وصفًا قصيرًا، واختر الصفحات التي يظهر فيها، ثم أضفه.
 4. تنزّل الأداة البرنامج فورًا وتطابقه مع بصمته الرسمية. وإذا فشل ذلك عرضت عليك إزالته.
+
+تعدّ الأداة كل برنامج مفتوح المصدر برنامجًا يجوز توزيعه. لذلك اقرأ ما يقوله الناشر عن توزيع ملف التثبيت قبل أن تبني أسطوانة بالخيار <code dir="ltr">-Edition public</code>. فإن لم يسمح به فاجعل قيمة `redistributable` لهذا البرنامج `false` في الملف `catalog/catalog.json`.
 
 ### 2. من ملف على جهازك
 

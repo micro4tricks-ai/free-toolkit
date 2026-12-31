@@ -161,12 +161,12 @@
   },
   "Microsoft.DirectX": {
     "ar": [
-      "مكتبات DirectX القديمة للألعاب.",
-      "كثير من الألعاب القديمة لا تعمل بدونها (أخطاء d3dx9 dll)."
+      "مكتبات DirectX القديمة لتطبيقات متجر Microsoft.",
+      "تستخدمها تطبيقات المتجر وحدها. أما الألعاب القديمة التي ينقصها ملف d3dx9 فتحتاج إلى حزمة DirectX (June 2010) من موقع Microsoft."
     ],
     "en": [
-      "Legacy DirectX runtime libraries.",
-      "Many older games need it (fixes missing d3dx9 DLL errors)."
+      "Legacy DirectX libraries for Microsoft Store apps.",
+      "Only apps from the Store use it. Older games that report a missing d3dx9 file need the DirectX June 2010 package from Microsoft's site."
     ]
   },
   "SoftDeluxe.FreeDownloadManager": {
@@ -2391,11 +2391,11 @@
   },
   "JetBrains.IntelliJIDEA.Community": {
     "ar": [
-      "بيئة JetBrains الشهيرة لبرمجة Java و Kotlin (النسخة المجانية).",
+      "بيئة JetBrains الشهيرة لبرمجة Java و Kotlin: المزايا الأساسية مجانية، والمتقدمة باشتراك.",
       "مشاريع Java والجامعة و Spring، مع إكمال ممتاز للكود وتتبع للأخطاء."
     ],
     "en": [
-      "JetBrains' IDE for Java and Kotlin (free Community edition).",
+      "JetBrains' IDE for Java and Kotlin: the basic features are free, the advanced ones need a subscription.",
       "Java, university and Spring projects with excellent completion and debugging."
     ]
   },
