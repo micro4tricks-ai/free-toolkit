@@ -150,16 +150,16 @@ $Strings = @{
         profiles = 'اختيار سريع:'; clear = 'إلغاء التحديد'; ossOnly = 'مفتوح المصدر فقط'; selectPage = 'تحديد كل الصفحة'
         install = 'تثبيت المحدد'; update = 'تحديث جميع البرامج'; verify = 'التحقق من سلامة الأسطوانة'; docs = 'اقرأني'
         oss = 'مفتوح المصدر'; free = 'مجاني'; installed = 'مُثبَّت لديك'; notOnDisc = 'يُنزَّل عند التثبيت'
-        selected = 'المحدد: {0} برنامج · {1}'; noneSelected = 'اختر البرامج التي تريدها، ثم اضغط «تثبيت المحدد»'
-        status = '{0} برنامج على الأسطوانة · {1} مُثبَّت لديك · إصدار {2}'; notAdmin = ' · ⚠ لا يعمل بصلاحيات المسؤول'; writable = ' · ⚠ تعمل من مجلد قابل للتعديل'
+        selected = 'البرامج المحددة: {0} · {1}'; noneSelected = 'اختر البرامج التي تريدها، ثم اضغط «تثبيت المحدد»'
+        status = 'البرامج على الأسطوانة: {0} · المُثبَّت لديك: {1} · إصدار {2}'; notAdmin = ' · ⚠ لا يعمل بصلاحيات المسؤول'; writable = ' · ⚠ تعمل من مجلد قابل للتعديل'
         writableAsk = 'تعمل الحقيبة الآن من مجلد عادي يستطيع أي برنامج على الجهاز تعديل ملفاته، وهي تعمل بصلاحيات المسؤول.
 
 الأفضل: افتح ملف ISO بالنقر المزدوج، أو شغّلها من ذاكرة USB عليها Ventoy، ثم شغّل Start.exe من هناك.'
         alternatives = 'بدائل البرامج المدفوعة'; altDesc = 'اكتب اسم البرنامج المدفوع الذي اعتدت عليه، وستجد بديله المجاني هنا.'
         extensions = 'إضافات المتصفح المقترحة'; extDesc = 'روابط إلى المتاجر الرسمية فقط. تُثبَّت الإضافة من داخل المتصفح.'
         selectedPage = 'البرامج المحددة'; selectedDesc = 'هذه هي البرامج التي ستُثبَّت عند الضغط على «تثبيت المحدد».'
-        results = 'نتائج البحث'; resultsDesc = '{0} نتيجة'; empty = 'لا توجد برامج هنا.'
-        qTitle = 'تثبيت البرامج'; qSub = 'اكتمل {0} من {1}…'; qDone = 'اكتمل التثبيت: نجح {0} · فشل {1} · {2} يحتاج إلى الإنترنت أو فُتح موقعه'
+        results = 'نتائج البحث'; resultsDesc = 'عدد النتائج: {0}'; empty = 'لا توجد برامج هنا.'
+        qTitle = 'تثبيت البرامج'; qSub = 'اكتمل {0} من {1}…'; qDone = 'اكتمل التثبيت. نجح: {0} · فشل: {1} · يحتاج إلى الإنترنت أو فُتح موقعه: {2}'
         qReboot = ' · بعض البرامج تحتاج إلى إعادة تشغيل الجهاز'; close = 'إغلاق'; openLog = 'فتح السجل'
         tipWhat = 'ما هو؟'; tipUse = 'الاستخدامات'
         drivers = '📶 تعريفات الشبكة والصوت'; driversTip = 'لجهاز مُثبَّت حديثًا بلا إنترنت أو صوت: يبحث عن بطاقات الشبكة والواي فاي والصوت ويثبّت تعريفاتها من الأسطوانة دون إنترنت'
@@ -172,13 +172,13 @@ $Strings = @{
         requiredBy = 'مطلوب من أجل {0}'; interactive = 'سيطلب منك اختيارًا أثناء التثبيت (يُثبَّت في النهاية)'; sep = '، '
         waiting = 'في الانتظار'; running = 'جارٍ التثبيت…'; ok = 'تم التثبيت ✓'; failed = 'فشل ✗'; already = 'مُثبَّت مسبقًا'; reboot = 'تم التثبيت (يلزم إعادة التشغيل)'
         online = 'نُزِّل وثُبِّت'; opened = 'فُتح موقعه'; needsNet = 'يحتاج إلى الإنترنت'; dry = 'تجربة'
-        confirmInstall = 'سيُثبَّت {0} برنامج بصمت. قد تُغلق البرامج المفتوحة أثناء التحديث. هل تريد المتابعة؟'
+        confirmInstall = 'عدد البرامج التي ستُثبَّت بصمت: {0}. قد تُغلق البرامج المفتوحة أثناء التحديث. هل تريد المتابعة؟'
         uTitle = 'تحديث البرامج'; uOnline = 'فُتحت نافذة تحدّث جميع البرامج من مواقعها الرسمية (‎winget upgrade --all‎). اتركها حتى تنتهي.'
         uOffline = 'الجهاز غير متصل بالإنترنت. هذه البرامج نسختها على الأسطوانة أحدث من المُثبَّتة لديك:'
         uOnlineDisc = 'وهذه البرامج نسختها على الأسطوانة أحدث من المُثبَّتة لديك، ويمكنك تحديثها دون إنترنت:'
         uNone = 'جميع برامج الأسطوانة محدَّثة لديك.'; uNoWinget = 'أداة WinGet غير موجودة على هذا الجهاز. ثبّت «App Installer» من متجر مايكروسوفت.'
         uFromDisc = 'التحديث من الأسطوانة'; vTitle = 'التحقق من سلامة الأسطوانة'; vSub = 'جارٍ التحقق من {0} من {1}…'
-        vOk = 'الأسطوانة سليمة: جميع الملفات ({0}) مطابقة للأصل تمامًا.'; vBad = 'يوجد {0} ملف معدَّل أو مفقود! لا تستخدم هذه الأسطوانة.'
+        vOk = 'الأسطوانة سليمة: جميع الملفات ({0}) مطابقة للأصل تمامًا.'; vBad = 'عدد الملفات المعدَّلة أو المفقودة: {0}. لا تستخدم هذه الأسطوانة!'
         firefox = 'فايرفوكس'; chrome = 'كروم'; paid = 'بدلًا من'
         run = '▶ تشغيل'; runTip = 'شغّله من الأسطوانة دون تثبيته على الجهاز'
         portablePage = 'التشغيل دون تثبيت'; portableDesc = 'اضغط «▶ تشغيل» وسيفتح البرنامج مباشرة دون تثبيت، ودون أن يترك شيئًا في Program Files أو قائمة ابدأ. تُحذف ملفاته المؤقتة عند إغلاق الحقيبة. البرامج الكبيرة مثل LibreOffice تستغرق دقيقة أو دقيقتين في المرة الأولى.'
@@ -199,7 +199,7 @@ $Strings = @{
         w2Title = 'ماذا ستفعل على الجهاز؟'; w2Sub = 'اختر كل ما ينطبق. يمكنك تعديل الاختيار بعد ذلك.'
         w3Title = 'التفضيلات'; w3Sub = 'راجع الخيارات الأخيرة ثم اضغط «تحديد البرامج».'
         wEss = 'الأساسيات لأي جهاز (مكتبات التشغيل وبرامج الضغط والبحث)'; wOss = 'البرامج مفتوحة المصدر فقط'; wSkipInst = 'تجاوز البرامج المُثبَّتة مسبقًا'
-        wReplace = 'استبدال التحديد الحالي'; wSummary = 'سيُحدَّد {0} برنامج ({1}). ستجدها في صفحة «البرامج المحددة» لمراجعتها قبل التثبيت.'
+        wReplace = 'استبدال التحديد الحالي'; wSummary = 'عدد البرامج التي ستُحدَّد: {0} ({1}). ستجدها في صفحة «البرامج المحددة» لمراجعتها قبل التثبيت.'
         rHome = '🏠 المنزل والعائلة'; rStudent = '🎓 طالب'; rOffice = '💼 موظف وأعمال مكتبية'; rDev = '💻 مبرمج'; rDesign = '🎨 مصمم وصانع محتوى'; rEng = '📐 مهندس'; rTech = '🛠 فني صيانة'
         uOfficeW = '📄 المستندات والمكتب'; uWeb = '🌐 الإنترنت والتواصل'; uWatch = '🎬 مشاهدة الفيديو والاستماع'; uCreate = '🎥 المونتاج وصناعة المحتوى'
         uDesign = '🖌 التصميم والرسم'; uCode = '⌨ البرمجة'; uGames = '🎮 الألعاب'; uLearn = '📚 التعليم والأطفال'; uSafe = '🛡 الحماية والخصوصية'
@@ -211,7 +211,7 @@ $Strings = @{
         profiles = 'Quick pick:'; clear = 'Clear selection'; ossOnly = 'Open source only'; selectPage = 'Select whole page'
         install = 'Install selected'; update = 'Update all programs'; verify = 'Verify disc integrity'; docs = 'Read me'
         oss = 'Open source'; free = 'Free'; installed = 'Installed'; notOnDisc = 'Downloads at install'
-        selected = 'Selected: {0} programs · {1}'; noneSelected = 'Pick the programs you want, then press "Install selected"'
+        selected = 'Programs selected: {0} · {1}'; noneSelected = 'Pick the programs you want, then press "Install selected"'
         status = '{0} programs on disc · {1} installed here · release {2}'; notAdmin = ' · ⚠ not running as administrator'; writable = ' · ⚠ running from a folder others can change'
         writableAsk = 'The toolkit is running from a normal folder that any program on this PC could change, and it runs as administrator.
 
@@ -219,7 +219,7 @@ Safer: open the ISO file (double-click) or boot it from the Ventoy USB stick, an
         alternatives = 'Alternatives to paid apps'; altDesc = 'Type the paid program you are used to and find its free replacement here.'
         extensions = 'Suggested browser add-ons'; extDesc = 'Links to the official stores only. Extensions install inside your browser.'
         selectedPage = 'Selected programs'; selectedDesc = 'These will be installed when you press "Install selected".'
-        results = 'Search results'; resultsDesc = '{0} results'; empty = 'Nothing here.'
+        results = 'Search results'; resultsDesc = 'Results: {0}'; empty = 'Nothing here.'
         qTitle = 'Installing programs'; qSub = 'Finished {0} of {1}…'; qDone = 'Done: {0} installed · {1} failed · {2} needed internet or opened their site'
         qReboot = ' · some programs need a restart'; close = 'Close'; openLog = 'Open log'
         tipWhat = 'What it is'; tipUse = 'Good for'
@@ -233,13 +233,13 @@ Continue?'
         requiredBy = 'Needed by {0}'; interactive = 'Asks you to choose something during setup (installed last)'; sep = ', '
         waiting = 'Waiting'; running = 'Installing…'; ok = 'Installed ✓'; failed = 'Failed ✗'; already = 'Already installed'; reboot = 'Installed (restart)'
         online = 'Downloaded & installed'; opened = 'Site opened'; needsNet = 'Needs internet'; dry = 'dry run'
-        confirmInstall = '{0} programs will be installed silently. Open programs may be closed while updating. Continue?'
+        confirmInstall = 'Programs to install silently: {0}. Open programs may be closed while updating. Continue?'
         uTitle = 'Update programs'; uOnline = 'A window is now updating every program from its official source (winget upgrade --all). Leave it until it finishes.'
         uOffline = 'This PC is offline. These programs have a newer version on the disc than what you have:'
         uOnlineDisc = 'These programs have a newer version on the disc, you can update them without internet:'
         uNone = 'Every program from the disc is up to date here.'; uNoWinget = 'WinGet is not available on this PC. Install "App Installer" from the Microsoft Store.'
         uFromDisc = 'Update from disc'; vTitle = 'Disc integrity check'; vSub = 'Checking {0} of {1}…'
-        vOk = 'The disc is intact: all {0} files are exactly as built.'; vBad = '{0} files are changed or missing! Do not use this disc.'
+        vOk = 'The disc is intact: all {0} files are exactly as built.'; vBad = 'Changed or missing files: {0}. Do not use this disc!'
         firefox = 'Firefox'; chrome = 'Chrome'; paid = 'Instead of'
         run = '▶ Run'; runTip = 'Run it from the disc without installing it on this PC'
         portablePage = 'Run without installing'; portableDesc = 'Press "▶ Run" and the program opens right away, without installing and without leaving anything in Program Files or the Start menu. Its temporary files are removed when you close the toolkit. Big programs like LibreOffice take a minute or two the first time.'
@@ -260,7 +260,7 @@ Continue anyway?'
         w2Title = 'What will you do on it?'; w2Sub = 'Pick everything that applies. You can change the selection afterwards.'
         w3Title = 'Preferences'; w3Sub = 'Check the last options, then press "Select programs".'
         wEss = 'Essentials for any PC (runtimes, archiver, file search)'; wOss = 'Open source programs only'; wSkipInst = 'Skip programs already installed'
-        wReplace = 'Replace the current selection'; wSummary = '{0} programs will be selected ({1}). Review them on the "Selected programs" page before installing.'
+        wReplace = 'Replace the current selection'; wSummary = 'Programs that will be selected: {0} ({1}). Review them on the "Selected programs" page before installing.'
         rHome = '🏠 Home & family'; rStudent = '🎓 Student'; rOffice = '💼 Office work'; rDev = '💻 Developer'; rDesign = '🎨 Designer & creator'; rEng = '📐 Engineer'; rTech = '🛠 Technician'
         uOfficeW = '📄 Documents & office'; uWeb = '🌐 Internet & chat'; uWatch = '🎬 Watching & listening'; uCreate = '🎥 Video editing & content'
         uDesign = '🖌 Design & drawing'; uCode = '⌨ Programming'; uGames = '🎮 Games'; uLearn = '📚 Learning & kids'; uSafe = '🛡 Security & privacy'
@@ -430,17 +430,24 @@ function Start-Anim($target, $prop, [double]$from, [double]$to, [int]$ms) {
 }
 
 # Search results, best first: name starts with the query, name contains it, a paid program it replaces,
-# anywhere in the description, then a near miss (one or two letters off: "fierfox" still finds Firefox).
+# anywhere in the description, then a near miss (one or two letters off: "fierfox" still finds Firefox, and
+# "camtesia" still finds what replaces Camtasia).
 function Find-Items([string]$q) {
     $nq = Get-Norm $q
     if (-not $nq) { return @() }
-    $altHits = @($Catalog['alternatives'] | Where-Object { (Get-Norm ($_['paid'] + ' ' + $_['ar'])).Contains($nq) } | ForEach-Object { @($_['alts']) })
+    $altHits = @(); $altNear = @()
+    foreach ($a in $Catalog['alternatives']) {
+        $paid = Get-Norm ($a['paid'] + ' ' + $a['ar'])
+        if ($paid.Contains($nq)) { $altHits += @($a['alts']) }
+        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $paid)) { $altNear += @($a['alts']) }
+    }
     $hits = foreach ($it in $Items) {
         $r = if ($it.NameNorm.StartsWith($nq)) { 0 }
         elseif ($it.NameNorm.Contains($nq)) { 1 }
         elseif ($altHits -contains $it.Id -or $altHits -contains $it.Data['safeId']) { 2 }
         elseif ($it.SearchNorm.Contains($nq)) { 3 }
-        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $it.SearchNorm)) { 4 }
+        elseif ($altNear -contains $it.Id -or $altNear -contains $it.Data['safeId']) { 4 }
+        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $it.SearchNorm)) { 5 }
         else { -1 }
         if ($r -ge 0) { [pscustomobject]@{ It = $it; R = $r } }
     }

@@ -1,5 +1,8 @@
 # Shared helpers for build.ps1 and tools/add-program.ps1 (PowerShell 7, builder machine only).
 
+# WinGet writes UTF-8. Without this PowerShell reads it with the console's old code page, and characters such as “ ” © arrive broken.
+try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) } catch { }   # no console: nothing to set
+
 $script:DefaultSilent = @{
     inno     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
     nullsoft = '/S'

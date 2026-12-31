@@ -7,12 +7,12 @@
 
 .EXAMPLE
   ./tools/add-program.ps1                                   # opens the window
-  ./tools/add-program.ps1 -WingetId Inkscape.Inkscape -DescriptionAr 'رسم متجه' -Pages designers
+  ./tools/add-program.ps1 -WingetId Flameshot.Flameshot -DescriptionAr 'التقاط الشاشة والتعليق عليها' -Pages office
   ./tools/add-program.ps1 -File D:\setup.exe -Name 'My App' -DescriptionAr 'وصف' -Pages system -SilentArgs '/S'
   ./tools/add-program.ps1 -File D:\tool.exe -Portable -Name 'Tool' -DescriptionAr 'وصف' -Pages system   # runs without installing
-  ./tools/add-program.ps1 -PortableFor VideoLAN.VLC -Source msi -RunFile vlc.exe
-  ./tools/add-program.ps1 -PortableFor OBSProject.OBSStudio -Source github -Repo obsproject/obs-studio -Asset 'OBS-Studio-32.2.2-Windows-x64.zip' -RunFile obs64.exe
-  ./tools/add-program.ps1 -Check Inkscape.Inkscape           # checks only, adds nothing
+  ./tools/add-program.ps1 -PortableFor Publisher.Program -Source msi -RunFile program.exe      # use your program's names here
+  ./tools/add-program.ps1 -PortableFor Publisher.Program -Source github -Repo owner/repository -Asset 'program-1.2.3-win-x64.zip' -RunFile program.exe
+  ./tools/add-program.ps1 -Check Flameshot.Flameshot         # checks only, adds nothing
 #>
 param(
     [string]$WingetId,
@@ -560,7 +560,7 @@ $u.PBtnSave.add_Click({
             Set-CatalogPortable $id (New-PortableSpec $a[1] $a[2])
             & $log 'حُفظ. جارٍ التنزيل والمطابقة مع البصمة…'
             $v = & $VerifyScript $id $log
-            $t = if ($v.ok) { & $log 'جارٍ تجربة الفك بمحرك الأسطوانة نفسه…'; & $PortableTestScript $id $false $log } else { 'FAIL download' }
+            $t = if ($v.ok) { & $log 'جارٍ تجربة فك النسخة المحمولة…'; & $PortableTestScript $id $false $log } else { 'FAIL download' }
             if ($t -notlike 'OK*') { Set-CatalogPortable $id $old; & $log 'أُعيد الإعداد السابق.' }
             [pscustomobject]@{ ok = ($t -like 'OK*'); text = $t }
         } @($p.Id, $src, $opt) {

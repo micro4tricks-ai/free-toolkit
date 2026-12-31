@@ -4,11 +4,11 @@
 
 ## English
 
-Double-click `Free Toolkit Manager.cmd` in the main folder. If PowerShell 7 is missing, it offers to install it. The window is in Arabic and has four tabs.
+Double-click `Free Toolkit Manager.cmd` in the main folder. If PowerShell 7 is missing, it offers to install it. The window is in Arabic and has four tabs. It uses the downloads in a `FreeToolkit-build` folder beside the toolkit folder if there is one, otherwise in `C:\FreeToolkit-build`.
 
 <img src="screenshots/manager.png" width="860" alt="The program manager window with its four tabs">
 
-### 1. From WinGet (برنامج من WinGet)
+### 1. From WinGet (<span dir="rtl">برنامج من WinGet</span>)
 
 1. Search by name and select a result.
 2. The tool checks it before you add it: is it already on the disc, is there a 64-bit version, does it install silently, what else does it need, and which license it has.
@@ -29,29 +29,29 @@ This gives a program the **Run** button. Choose where the portable version comes
 - **An official portable file from the program's GitHub page.** Only files with a published hash are accepted.
 - **A file you already have** from the publisher's site.
 
-Then choose the main `exe` and save. The tool tries the program with the disc's own engine and restores the previous setting if it fails.
+Then choose the main `exe` and save. The tool unpacks it with the disc's own engine, without opening the program, and restores the previous setting if that fails.
 
 ### 4. Programs you added (البرامج التي أضفتها)
 
 Remove a program, or test its download again.
 
-When you are done, press the build button at the bottom to make a new ISO.
+When you are done, press the build button at the bottom. It always builds the full personal disc (the first time, about 50 GB of downloads and 110 GB of free space) and saves the ISO in your Videos folder. For the small disc, run `pwsh ./build.ps1 -Profile basic` instead: a program you added is on it only if you put it on the `essentials` page.
 
 ### The same from the command line
 
 ```powershell
 # check a program without adding it
-pwsh ./tools/add-program.ps1 -Check Inkscape.Inkscape
+pwsh ./tools/add-program.ps1 -Check Flameshot.Flameshot
 
 # add a program from WinGet
-pwsh ./tools/add-program.ps1 -WingetId Inkscape.Inkscape -DescriptionAr 'رسم متجه' -Pages designers
+pwsh ./tools/add-program.ps1 -WingetId Flameshot.Flameshot -DescriptionAr 'التقاط الشاشة والتعليق عليها' -Pages office
 
 # add a file; use -Portable if it runs without being installed
 pwsh ./tools/add-program.ps1 -File D:\setup.exe -Name 'My App' -DescriptionAr 'وصف قصير' -Pages system -SilentArgs '/S'
 
-# give a program a Run button from its own MSI, or from a file in its GitHub releases
-pwsh ./tools/add-program.ps1 -PortableFor VideoLAN.VLC -Source msi -RunFile vlc.exe
-pwsh ./tools/add-program.ps1 -PortableFor OBSProject.OBSStudio -Source github -Repo obsproject/obs-studio -Asset 'OBS-Studio-32.2.2-Windows-x64.zip' -RunFile obs64.exe
+# give a program a Run button from its own MSI, or from a file in its GitHub releases (use your program's names)
+pwsh ./tools/add-program.ps1 -PortableFor Publisher.Program -Source msi -RunFile program.exe
+pwsh ./tools/add-program.ps1 -PortableFor Publisher.Program -Source github -Repo owner/repository -Asset 'program-1.2.3-win-x64.zip' -RunFile program.exe
 ```
 
 Page names: `essentials`, `office`, `education`, `developers`, `designers`, `media`, `engineers`, `internet`, `security`, `system`, `backup`, `mobile`, `ai`, `games`.
@@ -62,7 +62,7 @@ Page names: `essentials`, `office`, `education`, `developers`, `designers`, `med
 
 ## العربية
 
-انقر الملف `Free Toolkit Manager.cmd` في المجلد الرئيسي نقرًا مزدوجًا. وإذا لم يكن PowerShell 7 مثبَّتًا، فستعرض الأداة تثبيته. في النافذة أربعة تبويبات.
+انقر الملف `Free Toolkit Manager.cmd` في المجلد الرئيسي نقرًا مزدوجًا. وإذا لم يكن PowerShell 7 مثبَّتًا، فستعرض الأداة تثبيته. في النافذة أربعة تبويبات. وتستخدم الأداة البرامج المنزَّلة في المجلد `FreeToolkit-build` إذا كان بجوار مجلد الأداة، وإلا فتستخدم `C:\FreeToolkit-build`.
 
 ### 1. برنامج من WinGet
 
@@ -73,9 +73,9 @@ Page names: `essentials`, `office`, `education`, `developers`, `designers`, `med
 
 ### 2. من ملف على جهازك
 
-اسحب ملف `exe` أو `msi` أو `zip` إلى النافذة. تأكد من أنه من الموقع الرسمي: تعرض الأداة بصمته وتوقيعه الرقمي، لكنها لا تعرف من أين حصلت عليه. وإذا كان البرنامج يعمل دون تثبيت فحدّد خانة البرنامج المحمول.
+اسحب ملف `exe` أو `msi` أو `zip` إلى النافذة. تأكد من أنه من الموقع الرسمي: تعرض الأداة بصمته وتوقيعه الرقمي، لكنها لا تستطيع أن تعرف من أي موقع نُزِّل. وإذا كان البرنامج يعمل دون تثبيت فحدّد خانة البرنامج المحمول.
 
-تبقى الملفات المضافة بهذه الطريقة في المجلد `local-packages` على جهازك، ويتجاهله Git. لذلك لا ترفع إلى المستودع برنامجًا يعتمد عليه.
+تبقى الملفات المضافة بهذه الطريقة في المجلد `local-packages` على جهازك، ويتجاهل Git هذا المجلد. لذلك لا ترفع إلى المستودع تعديلًا في قائمة البرامج (`catalog/catalog.json`) يشير إلى ملف داخل `local-packages`.
 
 ### 3. نسخة محمولة لبرنامج على الأسطوانة
 
@@ -85,13 +85,13 @@ Page names: `essentials`, `office`, `education`, `developers`, `designers`, `med
 - **ملف محمول رسمي من صفحة البرنامج على GitHub:** لا تُقبل إلا الملفات التي لها بصمة منشورة.
 - **ملف لديك** من موقع الناشر.
 
-ثم اختر ملف `exe` الرئيسي واحفظ. تجرّب الأداة تشغيل البرنامج بمحرك الأسطوانة نفسه، وإذا فشلت التجربة أعادت الإعداد السابق.
+ثم اختر ملف `exe` الرئيسي واحفظ. تجرّب الأداة فك النسخة المحمولة كما تُفك عند تشغيلها من الأسطوانة، لكنها لا تفتح البرنامج. وإذا فشلت التجربة أعادت الإعداد السابق.
 
 ### 4. البرامج التي أضفتها
 
 أزِل برنامجًا، أو أعد تجربة تنزيله.
 
-وعندما تنتهي، اضغط «إعادة بناء الأسطوانة» في الأسفل لإنشاء ملف ISO جديد.
+وعندما تنتهي، اضغط «إعادة بناء الأسطوانة» في الأسفل. يبني هذا الزر الأسطوانة الكاملة الشخصية دائمًا (تنزيل نحو 50 غيغابايت في المرة الأولى، ونحو 110 غيغابايت من المساحة الفارغة)، ويحفظ ملف ISO في مجلد الفيديو. أما الأسطوانة الصغيرة فابنِها بالأمر `pwsh ./build.ps1 -Profile basic`، ولا يدخلها برنامج أضفته إلا إذا وضعته في صفحة «الأساسيات».
 
 ### من سطر الأوامر
 

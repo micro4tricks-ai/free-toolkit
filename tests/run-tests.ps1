@@ -2,8 +2,8 @@
 <#
   Free Toolkit tests (no installs happen on this PC).
     1. every script parses
-    2. catalog: 229+ programs, 14 pages, page counts, unique ids, every program reachable
-    3. engine (under Windows PowerShell 5.1): version compare, name matching, installed detection
+    2. catalog: 229+ programs, 14 pages, page counts, unique ids, every program reachable, readme numbers
+    3. engine (under Windows PowerShell 5.1): version compare, name matching, installed detection, search
     4. disc folder: SHA256SUMS matches, every on-disc package has an install recipe with a silent switch
     5. UI under Windows PowerShell 5.1: renders, dry-run install queue, integrity check
   Usage: ./tests/run-tests.ps1 [-Disc C:\FreeToolkit-build\disc-basic-personal]
@@ -48,6 +48,26 @@ Check 'add-program helpers (asset pattern, portable kind, repo detection)' {
     @((Get-Content -Raw "$Repo\catalog\catalog.json" | ConvertFrom-Json).programs | Where-Object { $_.portable -and -not $_.portable.resolver }).Count -eq 0
 }
 Check 'profiles reference real pages' { -not ($c.profiles.pages | Where-Object { @($c.pages.id) -notcontains $_ }) }
+Check 'no broken characters (UTF-8 read with an old code page)' {
+    $broken = "$([char]0x0393)$([char]0x00C7)", "$([char]0x252C)", "$([char]0x00C3)", "$([char]0x00E2)$([char]0x20AC)", "$([char]0xFFFD)"
+    $bad = foreach ($n in 'catalog', 'tips', 'alternatives', 'extensions') {
+        $text = [IO.File]::ReadAllText("$Repo\catalog\$n.json")
+        foreach ($b in $broken) { if ($text.Contains($b)) { "$n.json: $($text.Substring([Math]::Max(0, $text.IndexOf($b) - 25), 40) -replace '\s+', ' ')" } }
+    }
+    if ($bad) { throw ($bad -join ' | ') }
+}
+Check 'the numbers in the readme match the catalog' {
+    # A program counts when one of its pages is in the profile and there is a file to download; "may share" is what -Edition public keeps.
+    $readme = [IO.File]::ReadAllText("$Repo\README.md")
+    $bad = foreach ($size in $c.buildProfiles.Keys) {
+        $in = @($c.programs | Where-Object { $_.source.resolver -ne 'manual' -and ($_.pages | Where-Object { $c.buildProfiles[$size] -contains $_ }) })
+        $share = @($in | Where-Object { if ($_.ContainsKey('redistributable_override')) { $_.redistributable_override } else { $_.redistributable } })
+        $rows = [regex]::Matches($readme, '(?m)^\| `' + $size + '`[^|]*\|[^|]*\| (\d+) \| (\d+) \|')
+        if ($rows.Count -ne 2) { "$size`: expected one row in each language, found $($rows.Count)" }
+        foreach ($m in $rows) { if ($m.Groups[1].Value -ne $in.Count -or $m.Groups[2].Value -ne $share.Count) { "$size`: the readme says $($m.Groups[1].Value) and $($m.Groups[2].Value), the catalog has $($in.Count) and $($share.Count)" } }
+    }
+    if ($bad) { throw ($bad -join ' | ') }
+}
 
 Write-Host '3. Engine (Windows PowerShell 5.1)'
 $engineTest = @'
@@ -84,6 +104,30 @@ $r -join ','
 $tmp = Join-Path $env:TEMP 'ft-engine-test.ps1'; Set-Content $tmp $engineTest -Encoding utf8BOM
 $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
 Check "engine unit checks ($out)" { $out -and $out -notmatch 'False' }
+
+# The window's own search, without opening the window: exact names, and one letter missing in a free or a paid name.
+$searchTest = @'
+. '__REPO__\app\Engine.ps1'
+$src = [IO.File]::ReadAllText('__REPO__\app\FreeToolkit.ps1', [Text.Encoding]::UTF8)
+$ast = [Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+Add-Type -TypeDefinition ('namespace FreeToolkit { ' + [regex]::Match($src, '(?s)public static class TextUtil \{.*?\n    \}').Value + ' }')
+foreach ($f in 'Get-Norm', 'Find-Items') { . ([scriptblock]::Create($ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $f }, $true).Extent.Text)) }
+Add-Type -AssemblyName System.Web.Extensions
+$js = New-Object Web.Script.Serialization.JavaScriptSerializer; $js.MaxJsonLength = 50MB
+$programs = $js.DeserializeObject([IO.File]::ReadAllText('__REPO__\catalog\catalog.json', [Text.Encoding]::UTF8))['programs']
+$Catalog = @{ alternatives = $js.DeserializeObject([IO.File]::ReadAllText('__REPO__\catalog\alternatives.json', [Text.Encoding]::UTF8)) }
+$Items = foreach ($p in $programs) {
+    [pscustomobject]@{ Id = $p['id']; Data = @{ safeId = $p['id'] }; Order = [int]$p['order']; IsOss = ($p['licenseType'] -eq 'oss')
+        NameNorm = Get-Norm $p['name']; SearchNorm = Get-Norm (@($p['name'], $p['id'], $p['description']['ar'], $p['description']['en']) -join ' ') }
+}
+$bad = foreach ($t in @(@('firefox', 'Mozilla.Firefox'), @('fierfox', 'Mozilla.Firefox'), @('photoshop', 'KDE.Krita'), @('photshop', 'KDE.Krita'), @('camtasia', 'OBSProject.OBSStudio'), @('camtesia', 'OBSProject.OBSStudio'))) {
+    if (@(Find-Items $t[0] | ForEach-Object { $_.Id }) -notcontains $t[1]) { "$($t[0]) does not find $($t[1])" }
+}
+if ($bad) { $bad -join '; ' } else { 'OK' }
+'@ -replace '__REPO__', $Repo
+$tmp = Join-Path $env:TEMP 'ft-search-test.ps1'; Set-Content $tmp $searchTest -Encoding utf8BOM
+$found = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
+Check 'search finds free and paid names, also with a typo' { if ("$found" -ne 'OK') { throw "$found" } }
 
 if (Test-Path $Disc) {
     Write-Host "4. Disc folder $Disc"

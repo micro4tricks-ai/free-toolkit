@@ -326,7 +326,7 @@ foreach ($p in $programs) {
 
     $dp = [ordered]@{
         id = $p.id; safeId = $safe; name = $p.name
-        description = @{ ar = $p.description.ar; en = $(if ($p.description.en) { $p.description.en } elseif ($e) { $e.descriptionEn } else { $null }) }
+        description = @{ ar = $p.description.ar; en = $(if ($p.description.en) { $p.description.en } elseif ($e -and $e.descriptionEn) { $e.descriptionEn } elseif ($tips[$p.id]) { @($tips[$p.id].en)[0] } else { $null }) }
         license = $p.license; licenseType = $p.licenseType; pages = $p.pages; order = $p.order
         source = $p.source; suggested = $p.suggested
         version = $(if ($e) { $e.version } else { $p.specVersion }); onDisc = [bool]$onDisc
@@ -533,3 +533,9 @@ $(if ($unsigned) { ($unsigned | ForEach-Object { "- $($_.name): $($_.signature.s
 $reportPath = Join-Path (Split-Path $IsoPath) ([IO.Path]::GetFileNameWithoutExtension($IsoPath) + '.build-report.md')
 Set-Content $reportPath $report -Encoding utf8NoBOM
 Write-Host "== Done. ISO: $IsoPath  Report: $reportPath" -ForegroundColor Green
+# A failed download does not stop the build: say so at the end too, where it is seen.
+$left = @($missing | Where-Object { $_.source.resolver -ne 'manual' })
+if ($left) {
+    Write-Host "== Not on this disc, because the download failed: $(@($left | ForEach-Object { $_.name }) -join ', ')" -ForegroundColor Yellow
+    Write-Host '   Run the same command again: only what is missing is downloaded.' -ForegroundColor Yellow
+}

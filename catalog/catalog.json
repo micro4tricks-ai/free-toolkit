@@ -5835,7 +5835,7 @@
       "name": "Miniconda3",
       "description": {
         "ar": "بايثون لعلوم البيانات (conda)",
-        "en": "Miniconda is a free minimal installer for conda. It is a small bootstrap version of Anaconda that includes only conda, Python, the packages they both depend on, and a small number of other useful packages (like pip, zlib, and a few others). If you need more packages, use the conda install command to install from thousands of packages available by default in AnacondaΓÇÖs public repo, or from other channels, like conda-forge or bioconda."
+        "en": "Miniconda is a free minimal installer for conda. It is a small bootstrap version of Anaconda that includes only conda, Python, the packages they both depend on, and a small number of other useful packages (like pip, zlib, and a few others). If you need more packages, use the conda install command to install from thousands of packages available by default in Anaconda’s public repo, or from other channels, like conda-forge or bioconda."
       },
       "license": "Proprietary",
       "licenseType": "freeware",
@@ -5938,7 +5938,7 @@
         "en": "Laragon is a portable, isolated, fast & powerful universal development environment for PHP, Node.js, Python, Java, Go, Ruby.",
         "ar": "بيئة PHP و Laravel جاهزة"
       },
-      "license": "Copyright ┬⌐ 2019 by Le Ngoc Khoa",
+      "license": "Copyright © 2019 by Le Ngoc Khoa",
       "licenseType": "freeware",
       "pages": [
         "developers"
@@ -6271,7 +6271,7 @@
       "name": "LTspice",
       "description": {
         "ar": "محاكاة الدوائر الإلكترونية",
-        "en": "LTspice┬« is a powerful, fast, and free SPICE simulator software, schematic capture and waveform viewer with enhancements and models for improving the simulation of analog circuits. Its graphical schematic capture interface allows you to probe schematics and produce simulation results, which can be explored further through the built-in waveform viewer."
+        "en": "LTspice® is a powerful, fast, and free SPICE simulator software, schematic capture and waveform viewer with enhancements and models for improving the simulation of analog circuits. Its graphical schematic capture interface allows you to probe schematics and produce simulation results, which can be explored further through the built-in waveform viewer."
       },
       "license": "Freeware",
       "licenseType": "freeware",
@@ -6343,7 +6343,7 @@
       "id": "Vivaldi.Vivaldi",
       "name": "Vivaldi",
       "description": {
-        "en": "Vivaldi is a web browser. But fun. It comes with a bunch of clever features built-in. ItΓÇÖs super flexible and does not track you.",
+        "en": "Vivaldi is a web browser. But fun. It comes with a bunch of clever features built-in. It’s super flexible and does not track you.",
         "ar": "متصفح غني بالمميزات"
       },
       "license": "Freeware",
@@ -6390,7 +6390,7 @@
       "id": "QL-Win.QuickLook",
       "name": "QuickLook",
       "description": {
-        "en": "Bring macOS ΓÇ£Quick LookΓÇ¥ feature to Windows",
+        "en": "Bring macOS “Quick Look” feature to Windows",
         "ar": "معاينة أي ملف بمفتاح المسافة"
       },
       "license": "GPL-3.0",
@@ -6414,7 +6414,7 @@
       "id": "CPUID.HWMonitor",
       "name": "CPUID HWMonitor",
       "description": {
-        "en": "HWMonitor for Windows┬« x86/x64 is a hardware monitoring program that reads PC systems main health sensors : voltages, temperatures, powers, currents, fans speed, utilizations, clock speeds ...",
+        "en": "HWMonitor for Windows® x86/x64 is a hardware monitoring program that reads PC systems main health sensors : voltages, temperatures, powers, currents, fans speed, utilizations, clock speeds ...",
         "ar": "مراقبة حرارة القطع وجهدها"
       },
       "license": "Freeware",
@@ -6626,7 +6626,7 @@
         "en": "User data can be transferred to Galaxy phones using Smart Switch from Windows, iOS, etc.",
         "ar": "نسخ احتياطي لهواتف سامسونج ونقل بياناتها"
       },
-      "license": "┬⌐ Samsung Electronics, Co., Ltd.",
+      "license": "© Samsung Electronics, Co., Ltd.",
       "licenseType": "freeware",
       "pages": [
         "mobile",
@@ -6647,7 +6647,7 @@
       "id": "Apple.iTunes",
       "name": "iTunes",
       "description": {
-        "en": "iTunes is the easiest way to enjoy everything you need to be entertained ΓÇö music, films and TV programmes ΓÇö and keep it all easily organised. Rent or buy films, download your favourite TV programmes and more.",
+        "en": "iTunes is the easiest way to enjoy everything you need to be entertained — music, films and TV programmes — and keep it all easily organised. Rent or buy films, download your favourite TV programmes and more.",
         "ar": "إدارة الآيفون والنسخ الاحتياطي"
       },
       "license": "Proprietary",
