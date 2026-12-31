@@ -1,0 +1,19 @@
+[
+  { "name": "uBlock Origin", "ar": "حجب الإعلانات والمتتبعات", "en": "Blocks ads and trackers", "license": "GPL-3.0",
+    "firefox": "https://addons.mozilla.org/firefox/addon/ublock-origin/",
+    "chrome": "https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh", "chromeNote": "uBlock Origin Lite" },
+  { "name": "Bitwarden", "ar": "مدير كلمات المرور داخل المتصفح", "en": "Password manager in your browser", "license": "GPL-3.0",
+    "firefox": "https://addons.mozilla.org/firefox/addon/bitwarden-password-manager/",
+    "chrome": "https://chromewebstore.google.com/detail/nngceckbapebfimnlniiiahkandclblb" },
+  { "name": "Dark Reader", "ar": "وضع ليلي لأي موقع", "en": "Dark mode for every website", "license": "MIT",
+    "firefox": "https://addons.mozilla.org/firefox/addon/darkreader/",
+    "chrome": "https://chromewebstore.google.com/detail/eimadpbcbfnmbkopoojfekhnkhdbieeh" },
+  { "name": "Privacy Badger", "ar": "يمنع المواقع من تتبّعك", "en": "Stops invisible trackers", "license": "GPL-3.0",
+    "firefox": "https://addons.mozilla.org/firefox/addon/privacy-badger17/",
+    "chrome": "https://chromewebstore.google.com/detail/pkehgijcmpdhfbdbbnkijodmdjhbjlgp" },
+  { "name": "SponsorBlock", "ar": "يتخطّى الفقرات الإعلانية داخل فيديوهات يوتيوب", "en": "Skips sponsor segments on YouTube", "license": "GPL-3.0",
+    "firefox": "https://addons.mozilla.org/firefox/addon/sponsorblock/",
+    "chrome": "https://chromewebstore.google.com/detail/mnjggcdmjocbbbhaepdhchncahnbgone" },
+  { "name": "ClearURLs", "ar": "يزيل رموز التتبع من الروابط", "en": "Removes tracking parameters from links", "license": "LGPL-3.0",
+    "firefox": "https://addons.mozilla.org/firefox/addon/clearurls/" }
+]

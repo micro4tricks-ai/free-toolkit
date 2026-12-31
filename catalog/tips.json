@@ -1,0 +1,2792 @@
+{
+  "Microsoft.DotNet.DesktopRuntime.10": {
+    "ar": [
+      "مكتبات تشغيل دوت نت 10 من مايكروسوفت.",
+      "كثير من البرامج الحديثة لا تعمل بدونها، وتُثبَّت تلقائيًا إذا احتاجها برنامج."
+    ],
+    "en": [
+      "Microsoft .NET 10 desktop runtime.",
+      "Many modern apps won't start without it. Installed automatically when needed."
+    ]
+  },
+  "Microsoft.DotNet.DesktopRuntime.8": {
+    "ar": [
+      "مكتبات تشغيل دوت نت 8 من مايكروسوفت.",
+      "تحتاجها البرامج المبنية على هذا الإصدار من دوت نت."
+    ],
+    "en": [
+      "Microsoft .NET 8 desktop runtime.",
+      "Required by .NET apps built for this version."
+    ]
+  },
+  "7zip.7zip": {
+    "ar": [
+      "برنامج لضغط الملفات وفكّها.",
+      "يفك zip و rar و 7z وكل الصيغ تقريبًا، ويضغط بنسبة عالية."
+    ],
+    "en": [
+      "File archiver.",
+      "Extracts zip, rar, 7z and nearly every format, with high compression."
+    ]
+  },
+  "Brave.Brave": {
+    "ar": [
+      "متصفح سريع بحاجب إعلانات مدمج.",
+      "تصفّح دون إعلانات أو متتبِّعين، مع دعم إضافات كروم."
+    ],
+    "en": [
+      "Fast browser with a built-in ad blocker.",
+      "Browse without ads or trackers; supports Chrome extensions."
+    ]
+  },
+  "hluk.CopyQ": {
+    "ar": [
+      "سجل للحافظة (النسخ واللصق).",
+      "يحفظ كل ما نسخته، فتستطيع لصق ما نسخته منذ وقت طويل."
+    ],
+    "en": [
+      "Clipboard history manager.",
+      "Keeps everything you copy so you can paste older items later."
+    ]
+  },
+  "voidtools.Everything": {
+    "ar": [
+      "بحث فوري عن الملفات.",
+      "اكتب جزءًا من اسم الملف لتجده في جزء من الثانية في الجهاز كله."
+    ],
+    "en": [
+      "Instant file search.",
+      "Type part of a file name and find it across the whole PC instantly."
+    ]
+  },
+  "Mozilla.Firefox": {
+    "ar": [
+      "متصفح حر يحترم الخصوصية.",
+      "سريع، وفيه حماية من التتبع، وإضافات كثيرة."
+    ],
+    "en": [
+      "Free, privacy-respecting web browser.",
+      "Fast, with tracking protection and many add-ons."
+    ]
+  },
+  "KeePassXCTeam.KeePassXC": {
+    "ar": [
+      "خزنة كلمات مرور على جهازك.",
+      "تحفظ كل كلمات مرورك في ملف واحد مشفّر وتولّد كلمات مرور قوية، دون سحابة."
+    ],
+    "en": [
+      "Local password vault.",
+      "Keeps all passwords in one encrypted file and generates strong ones — no cloud."
+    ]
+  },
+  "TheDocumentFoundation.LibreOffice": {
+    "ar": [
+      "حزمة مكتبية متكاملة بديلة عن مايكروسوفت أوفيس.",
+      "تفتح برامج Writer و Calc و Impress ملفات Word و Excel و PowerPoint وتحفظها."
+    ],
+    "en": [
+      "Complete office suite, a Microsoft Office alternative.",
+      "Writer, Calc and Impress open and save Word, Excel and PowerPoint files."
+    ]
+  },
+  "Notepad++.Notepad++": {
+    "ar": [
+      "محرر نصوص وأكواد خفيف.",
+      "تبويبات وتلوين للأكواد وبحث واستبدال قوي، وهو أفضل بكثير من المفكرة."
+    ],
+    "en": [
+      "Lightweight text and code editor.",
+      "Tabs, syntax highlighting and powerful find/replace — far better than Notepad."
+    ]
+  },
+  "Rizonesoft.Notepad3": {
+    "ar": [
+      "بديل سريع للمفكرة.",
+      "يفتح فورًا، وفيه تلوين للأكواد وترقيم للأسطر."
+    ],
+    "en": [
+      "Fast Notepad replacement.",
+      "Opens instantly, with syntax highlighting and line numbers."
+    ]
+  },
+  "Giorgiotani.Peazip": {
+    "ar": [
+      "برنامج ضغط وفك بواجهة سهلة.",
+      "يدعم أكثر من 200 صيغة، ويشفّر الأرشيف بكلمة مرور قوية."
+    ],
+    "en": [
+      "Archive manager with a friendly UI.",
+      "Handles 200+ formats and strong password encryption."
+    ]
+  },
+  "Microsoft.PowerToys": {
+    "ar": [
+      "أدوات مايكروسوفت الإضافية لويندوز.",
+      "تقسيم الشاشة (FancyZones)، وتغيير مقاسات الصور، ونسخ النص من الصور، والتقاط الألوان."
+    ],
+    "en": [
+      "Microsoft's extra utilities for Windows.",
+      "Window layouts (FancyZones), image resizing, text-from-image, color picker and more."
+    ]
+  },
+  "ShareX.ShareX": {
+    "ar": [
+      "برنامج لتصوير الشاشة وتسجيلها.",
+      "صوّر جزءًا من الشاشة أو سجّله، وعدّله وأضف أسهمًا، وارفعه بضغطة واحدة."
+    ],
+    "en": [
+      "Screenshot and screen recording tool.",
+      "Capture or record any area, annotate and share in one click."
+    ]
+  },
+  "SumatraPDF.SumatraPDF": {
+    "ar": [
+      "قارئ PDF و EPUB صغير وسريع جدًا.",
+      "يفتح الكتب والملفات فورًا دون إعلانات أو بطء."
+    ],
+    "en": [
+      "Tiny, very fast PDF and EPUB reader.",
+      "Opens documents and e-books instantly, no bloat."
+    ]
+  },
+  "VideoLAN.VLC": {
+    "ar": [
+      "مشغّل فيديو وصوت.",
+      "يشغّل أي صيغة تقريبًا دون برامج ترميز إضافية، ويدعم الترجمات والبث."
+    ],
+    "en": [
+      "Video and audio player.",
+      "Plays nearly any format without extra codecs, plus subtitles and streams."
+    ]
+  },
+  "Microsoft.DirectX": {
+    "ar": [
+      "مكتبات DirectX القديمة للألعاب.",
+      "كثير من الألعاب القديمة لا تعمل بدونها (أخطاء d3dx9 dll)."
+    ],
+    "en": [
+      "Legacy DirectX runtime libraries.",
+      "Many older games need it (fixes missing d3dx9 DLL errors)."
+    ]
+  },
+  "SoftDeluxe.FreeDownloadManager": {
+    "ar": [
+      "مدير تنزيلات مجاني بديل عن IDM.",
+      "يسرّع التنزيل ويستأنفه إذا انقطع الإنترنت، وينزّل الفيديوهات والتورنت."
+    ],
+    "en": [
+      "Free download manager, an IDM alternative.",
+      "Speeds up downloads, resumes after drops, grabs videos and torrents."
+    ]
+  },
+  "Google.Chrome": {
+    "ar": [
+      "متصفح جوجل.",
+      "سريع، ومتزامن مع حساب جوجل وكلمات المرور والإضافات."
+    ],
+    "en": [
+      "Google's web browser.",
+      "Fast and synced with your Google account, passwords and extensions."
+    ]
+  },
+  "geeksoftwareGmbH.PDF24Creator": {
+    "ar": [
+      "مجموعة أدوات PDF شاملة.",
+      "دمج وتقسيم وضغط، وتحويل PDF إلى Word وصور، وطباعة أي ملف بصيغة PDF، دون إنترنت."
+    ],
+    "en": [
+      "All-in-one PDF toolbox.",
+      "Merge, split, compress, convert PDFs and print anything to PDF — offline."
+    ]
+  },
+  "Microsoft.VCRedist.2015+.x64": {
+    "ar": [
+      "مكتبات تشغيل Visual C++‎ ‏(64 بت).",
+      "تحتاجها أغلب البرامج والألعاب، وإذا كانت ناقصة تظهر رسالة «ملف DLL غير موجود»."
+    ],
+    "en": [
+      "Visual C++ runtime libraries (64-bit).",
+      "Most apps and games need it; missing-DLL errors usually mean it's absent."
+    ]
+  },
+  "Microsoft.VCRedist.2015+.x86": {
+    "ar": [
+      "مكتبات تشغيل Visual C++‎ ‏(32 بت).",
+      "للبرامج والألعاب القديمة المبنية بنظام 32 بت."
+    ],
+    "en": [
+      "Visual C++ runtime libraries (32-bit).",
+      "For older 32-bit programs and games."
+    ]
+  },
+  "calibre.calibre": {
+    "ar": [
+      "مكتبة للكتب الإلكترونية.",
+      "تنظّم كتبك، وتحوّل بين EPUB و PDF و MOBI، وترسلها إلى قارئ الكتب."
+    ],
+    "en": [
+      "E-book library manager.",
+      "Organize books and convert between EPUB, PDF and MOBI, send to e-readers."
+    ]
+  },
+  "Freeplane.Freeplane": {
+    "ar": [
+      "برنامج للخرائط الذهنية.",
+      "تنظّم أفكارك ومذاكرتك ومشاريعك في شكل شجرة واضحة."
+    ],
+    "en": [
+      "Mind-mapping software.",
+      "Organize ideas, study notes and projects as clear trees."
+    ]
+  },
+  "xiaoyifang.GoldenDict-ng": {
+    "ar": [
+      "قاموس يعمل دون إنترنت.",
+      "يفتح قواميس كثيرة (عربية وإنجليزية وغيرها) ويترجم الكلمة بمجرد تحديدها."
+    ],
+    "en": [
+      "Offline dictionary app.",
+      "Use many dictionaries (Arabic, English and more) and look up selected words."
+    ]
+  },
+  "Joplin.Joplin": {
+    "ar": [
+      "برنامج ملاحظات بصيغة Markdown.",
+      "تنظّم ملاحظاتك في دفاتر، مع مزامنة مشفّرة مع السحابة والهاتف."
+    ],
+    "en": [
+      "Markdown note-taking app.",
+      "Organize notes in notebooks with encrypted sync to cloud and phone."
+    ]
+  },
+  "ksnip.ksnip": {
+    "ar": [
+      "برنامج لقطات شاشة مع تعليقات.",
+      "تصوّر الشاشة وتضيف أسهمًا ونصوصًا وتظليلًا قبل إرسالها."
+    ],
+    "en": [
+      "Screenshot tool with annotations.",
+      "Capture the screen and add arrows, text and highlights before sharing."
+    ]
+  },
+  "Logseq.Logseq": {
+    "ar": [
+      "برنامج ملاحظات مترابطة وتدوين يومي.",
+      "تربط الأفكار ببعضها وتكتب يومياتك، والملفات محفوظة على جهازك."
+    ],
+    "en": [
+      "Linked notes and daily journal.",
+      "Connect ideas and journal daily, with files stored locally."
+    ]
+  },
+  "Cyanfish.NAPS2": {
+    "ar": [
+      "برنامج للمسح الضوئي (Scanner).",
+      "تمسح الأوراق وتحوّلها إلى PDF، وتجعل النص قابلًا للبحث (OCR)."
+    ],
+    "en": [
+      "Document scanning app.",
+      "Scan papers to PDF and make the text searchable with OCR."
+    ]
+  },
+  "OBSProject.OBSStudio": {
+    "ar": [
+      "برنامج لتسجيل الشاشة والبث المباشر.",
+      "تسجّل الشروحات وتبث على يوتيوب وفيسبوك بجودة عالية."
+    ],
+    "en": [
+      "Screen recording and live streaming.",
+      "Record tutorials and stream to YouTube or Facebook in high quality."
+    ]
+  },
+  "ONLYOFFICE.DesktopEditors": {
+    "ar": [
+      "حزمة مكتبية قريبة الشكل من أوفيس.",
+      "شديدة التوافق مع ملفات Word و Excel و PowerPoint، وفيها تحرير لملفات PDF."
+    ],
+    "en": [
+      "Office suite with an MS Office-like interface.",
+      "Highly compatible with Word, Excel and PowerPoint files, plus PDF editing."
+    ]
+  },
+  "PDFsam.PDFsam": {
+    "ar": [
+      "أداة لتقسيم ملفات PDF ودمجها.",
+      "تدمج ملفات PDF وتقسّمها، وتدوّر صفحاتها وتعيد ترتيبها."
+    ],
+    "en": [
+      "PDF split and merge tool.",
+      "Merge, split, rotate and reorder PDF pages."
+    ]
+  },
+  "Qalculate.Qalculate": {
+    "ar": [
+      "آلة حاسبة علمية متقدمة.",
+      "تحسب المعادلات والوحدات والعملات والتفاضل، وتكتب العملية كما تُكتب عادةً."
+    ],
+    "en": [
+      "Advanced scientific calculator.",
+      "Handles equations, unit and currency conversion and calculus in natural input."
+    ]
+  },
+  "Scribus.Scribus": {
+    "ar": [
+      "برنامج لتنسيق المطبوعات والمجلات، بديل عن InDesign.",
+      "تصمم الكتيّبات والنشرات والمجلات جاهزةً للطباعة."
+    ],
+    "en": [
+      "Desktop publishing, an InDesign alternative.",
+      "Lay out booklets, brochures and magazines ready for print."
+    ]
+  },
+  "Mozilla.Thunderbird": {
+    "ar": [
+      "برنامج بريد إلكتروني وتقويم.",
+      "يجمع كل حسابات بريدك (Gmail و Outlook وغيرها) في برنامج واحد."
+    ],
+    "en": [
+      "Email client and calendar.",
+      "Manage all your email accounts (Gmail, Outlook…) in one place."
+    ]
+  },
+  "Xournal++.Xournal++": {
+    "ar": [
+      "برنامج للكتابة بخط اليد على PDF.",
+      "تكتب وتعلّق على المحاضرات بالقلم الضوئي أو اللوح الرقمي."
+    ],
+    "en": [
+      "Handwriting and PDF annotation app.",
+      "Write and annotate lecture PDFs with a pen or tablet."
+    ]
+  },
+  "DigitalScholar.Zotero": {
+    "ar": [
+      "برنامج لتنظيم المراجع والأبحاث.",
+      "يجمع المراجع من الإنترنت، ويضيف الاقتباسات وقائمة المراجع في Word تلقائيًا."
+    ],
+    "en": [
+      "Reference and research manager.",
+      "Collect sources and insert citations and bibliographies into Word automatically."
+    ]
+  },
+  "Zoom.Zoom": {
+    "ar": [
+      "برنامج لاجتماعات الفيديو.",
+      "اجتماعات ومحاضرات عبر الإنترنت ومشاركة الشاشة."
+    ],
+    "en": [
+      "Video meetings app.",
+      "Online meetings, classes and screen sharing."
+    ]
+  },
+  "Anki.Anki": {
+    "ar": [
+      "برنامج بطاقات مراجعة بالتكرار المتباعد.",
+      "يساعدك على حفظ الكلمات والقواعد والمعلومات بمراجعتها في الوقت المناسب قبل أن تنساها."
+    ],
+    "en": [
+      "Spaced-repetition flashcards.",
+      "Memorize vocabulary and facts; it schedules reviews just before you forget."
+    ]
+  },
+  "ArduinoSA.IDE.stable": {
+    "ar": [
+      "البيئة الرسمية لبرمجة لوحات الأردوينو.",
+      "تكتب الكود وترفعه على اللوحة وترى القراءات في Serial Monitor."
+    ],
+    "en": [
+      "Official Arduino IDE.",
+      "Write sketches, upload them to the board and read the Serial Monitor."
+    ]
+  },
+  "Audacity.Audacity": {
+    "ar": [
+      "برنامج لتسجيل الصوت وتحريره.",
+      "تسجّل وتقص وتزيل الضوضاء وتعدّل الصوت للبودكاست والدروس."
+    ],
+    "en": [
+      "Audio recorder and editor.",
+      "Record, cut, remove noise and polish audio for podcasts and lessons."
+    ]
+  },
+  "BlueJTeam.BlueJ": {
+    "ar": [
+      "بيئة لتعليم جافا للمبتدئين.",
+      "توضّح الفئات والكائنات بشكل مرئي، وهي مناسبة للمبتدئين في البرمجة."
+    ],
+    "en": [
+      "Java IDE designed for beginners.",
+      "Shows classes and objects visually — ideal for learning OOP."
+    ]
+  },
+  "Celestia.Celestia": {
+    "ar": [
+      "محاكي فضاء ثلاثي الأبعاد.",
+      "تتجول بين الكواكب والنجوم والمجرات، وتتعلم الفلك بطريقة ممتعة."
+    ],
+    "en": [
+      "3D space simulator.",
+      "Fly between planets, stars and galaxies and learn astronomy."
+    ]
+  },
+  "joncampbell123.DOSBox-X": {
+    "ar": [
+      "محاكي لنظام DOS.",
+      "يشغّل ألعاب DOS وبرامجه القديمة التي لا تعمل على ويندوز الحديث."
+    ],
+    "en": [
+      "DOS emulator.",
+      "Run old DOS games and programs that no longer work on modern Windows."
+    ]
+  },
+  "Embarcadero.Dev-C++": {
+    "ar": [
+      "بيئة C و C++‎ خفيفة.",
+      "سهلة للطلاب لكتابة برامج C++‎ وتشغيلها بسرعة على أي جهاز."
+    ],
+    "en": [
+      "Lightweight C/C++ IDE.",
+      "Easy for students to write and run C++ programs on any PC."
+    ]
+  },
+  "KDE.GCompris": {
+    "ar": [
+      "أكثر من 100 نشاط تعليمي للأطفال.",
+      "ألعاب لتعليم الحروف والأرقام والحساب والعلوم واستخدام الفأرة للأطفال من سن 2 إلى 10 سنوات."
+    ],
+    "en": [
+      "100+ educational activities for children.",
+      "Games teaching letters, numbers, math, science and mouse skills for ages 2–10."
+    ]
+  },
+  "GNU.Octave": {
+    "ar": [
+      "برنامج للحسابات الرياضية والهندسية، بديل عن MATLAB.",
+      "مصفوفات ورسوم بيانية ومحاكاة، ومعظم أكواد MATLAB تعمل عليه."
+    ],
+    "en": [
+      "Numerical computing, a MATLAB alternative.",
+      "Matrices, plots and simulations; most MATLAB code runs on it."
+    ]
+  },
+  "gnuplot.gnuplot": {
+    "ar": [
+      "برنامج لرسم المنحنيات والبيانات.",
+      "ترسم الدوال وبيانات التجارب برسوم دقيقة للأبحاث والتقارير."
+    ],
+    "en": [
+      "Function and data plotting tool.",
+      "Create precise graphs of functions and experimental data for reports."
+    ]
+  },
+  "FelipeEFdeCastro.Klavaro": {
+    "ar": [
+      "برنامج لتعليم الكتابة على لوحة المفاتيح.",
+      "تتعلم الكتابة بجميع أصابعك دون النظر إلى لوحة المفاتيح، وتزيد سرعتك."
+    ],
+    "en": [
+      "Touch-typing tutor.",
+      "Learn to type with all fingers without looking and build speed."
+    ]
+  },
+  "KDE.Krita": {
+    "ar": [
+      "برنامج احترافي للرسم الرقمي.",
+      "الرسم الرقمي والقصص المصوّرة والفن التشكيلي بالقلم الضوئي، مع فُرَش متنوعة."
+    ],
+    "en": [
+      "Professional digital painting app.",
+      "Digital art, comics and illustration with a pen tablet and many brushes."
+    ]
+  },
+  "logisim-evolution.logisim-evolution": {
+    "ar": [
+      "برنامج لتصميم الدوائر المنطقية ومحاكاتها.",
+      "تبني دوائر البوابات المنطقية وتجرّبها، وهو مناسب لمواد الإلكترونيات الرقمية."
+    ],
+    "en": [
+      "Digital logic circuit designer and simulator.",
+      "Build and test logic-gate circuits — great for digital design courses."
+    ]
+  },
+  "MaximaTeam.Maxima": {
+    "ar": [
+      "برنامج للجبر الحاسوبي بواجهة wxMaxima.",
+      "يحل المعادلات ويفاضل ويكامل ويبسّط التعبيرات الرياضية خطوة بخطوة."
+    ],
+    "en": [
+      "Computer algebra system with the wxMaxima interface.",
+      "Solve equations, differentiate, integrate and simplify expressions symbolically."
+    ]
+  },
+  "Musescore.Musescore": {
+    "ar": [
+      "برنامج لكتابة النوتة الموسيقية.",
+      "تكتب النوتة وتستمع إليها وتطبعها لأي آلة أو فرقة."
+    ],
+    "en": [
+      "Music notation software.",
+      "Write, play back and print sheet music for any instrument."
+    ]
+  },
+  "ProcessingFoundation.Processing": {
+    "ar": [
+      "بيئة برمجة إبداعية للرسوم والفنون.",
+      "تتعلم البرمجة وأنت تصنع رسومًا ورسومًا متحركة تفاعلية."
+    ],
+    "en": [
+      "Creative coding environment.",
+      "Learn programming by making interactive graphics and animation."
+    ]
+  },
+  "Scilab.Scilab": {
+    "ar": [
+      "برنامج للحسابات العلمية والمحاكاة.",
+      "حسابات هندسية ومعالجة إشارات ومحاكاة أنظمة (Xcos)."
+    ],
+    "en": [
+      "Scientific computing and simulation software.",
+      "Engineering math, signal processing and system simulation (Xcos)."
+    ]
+  },
+  "scratch": {
+    "ar": [
+      "برنامج لتعليم البرمجة للأطفال بالكتل.",
+      "يصنع الطفل ألعابًا وقصصًا متحركة بسحب الكتل دون كتابة كود."
+    ],
+    "en": [
+      "Block-based programming for kids.",
+      "Children build games and animated stories by snapping blocks together."
+    ]
+  },
+  "Stellarium.Stellarium": {
+    "ar": [
+      "قبة سماوية على جهازك.",
+      "ترى النجوم والكواكب في سمائك في أي وقت ومكان كما هي تمامًا."
+    ],
+    "en": [
+      "A planetarium on your computer.",
+      "See the exact night sky — stars and planets — for any place and time."
+    ]
+  },
+  "NewBreedSoftware.TuxPaint": {
+    "ar": [
+      "برنامج رسم للأطفال.",
+      "رسم بالأصوات والأختام وأدوات سهلة مناسبة للصغار."
+    ],
+    "en": [
+      "Drawing program for kids.",
+      "Fun tools, stamps and sounds that young children can use easily."
+    ]
+  },
+  "GeoGebra.Classic": {
+    "ar": [
+      "برنامج رياضيات تفاعلي.",
+      "ترسم الدوال والأشكال الهندسية وترى التغيير أثناء تحريك القيم، وهو ممتاز للمذاكرة والشرح."
+    ],
+    "en": [
+      "Interactive math software.",
+      "Graph functions and geometry and see changes live — great for study and teaching."
+    ]
+  },
+  "Google.PlatformTools": {
+    "ar": [
+      "أدوات adb و fastboot الرسمية من جوجل.",
+      "تتحكم في هاتف أندرويد من الحاسوب: تثبيت التطبيقات، والتفليش، وفتح محمّل الإقلاع."
+    ],
+    "en": [
+      "Google's official adb and fastboot tools.",
+      "Control Android phones from the PC: install apps, flash images, unlock bootloaders."
+    ]
+  },
+  "AutoHotkey.AutoHotkey": {
+    "ar": [
+      "لغة بسيطة لإنشاء اختصارات لوحة المفاتيح وأتمتة المهام.",
+      "تجعل زرًّا واحدًا يكتب جملة أو يفتح برنامجًا أو يكرر عملًا مملًّا."
+    ],
+    "en": [
+      "Scripting language for hotkeys and automation.",
+      "Make one key type text, launch apps or repeat boring tasks."
+    ]
+  },
+  "Bruno.Bruno": {
+    "ar": [
+      "برنامج لتجربة واجهات API يعمل دون إنترنت، بديل عن Postman.",
+      "ترسل طلبات HTTP وتحفظها ملفاتٍ داخل مشروعك على Git."
+    ],
+    "en": [
+      "Offline API client, a Postman alternative.",
+      "Send HTTP requests and keep collections as files in your Git repo."
+    ]
+  },
+  "Kitware.CMake": {
+    "ar": [
+      "أداة لبناء مشاريع C و C++‎.",
+      "تجهّز ملفات البناء لأي مترجم أو بيئة تطوير من ملف واحد."
+    ],
+    "en": [
+      "Build system generator for C and C++.",
+      "Generates build files for any compiler or IDE from one project file."
+    ]
+  },
+  "CodeBlocks.CodeBlocks": {
+    "ar": [
+      "بيئة تطوير لـ C و C++‎.",
+      "تكتب برامج C++‎ وتشغّلها وتتتبع أخطاءها، وهي مشهورة في الكليات."
+    ],
+    "en": [
+      "IDE for C and C++.",
+      "Write, run and debug C/C++ programs — popular in universities."
+    ]
+  },
+  "CudaText.CudaText": {
+    "ar": [
+      "محرر أكواد سريع يعمل دون تثبيت.",
+      "يدعم لغات برمجة وإضافات كثيرة، وخفيف على الأجهزة الضعيفة."
+    ],
+    "en": [
+      "Fast, portable code editor.",
+      "Supports many languages and plugins, light on older PCs."
+    ]
+  },
+  "DBBrowserForSQLite.DBBrowserForSQLite": {
+    "ar": [
+      "برنامج لفتح قواعد بيانات SQLite وتعديلها.",
+      "تعرض الجداول وتعدّل البيانات وتكتب الاستعلامات بواجهة سهلة."
+    ],
+    "en": [
+      "Visual editor for SQLite database files.",
+      "Browse tables, edit data and run queries in a simple UI."
+    ]
+  },
+  "DBeaver.DBeaver.Community": {
+    "ar": [
+      "أداة لإدارة أي قاعدة بيانات بواجهة رسومية.",
+      "تتصل بـ MySQL و PostgreSQL و SQL Server وغيرها، وتكتب الاستعلامات وتعرض الجداول."
+    ],
+    "en": [
+      "Universal database management tool.",
+      "Connect to MySQL, PostgreSQL, SQL Server and more to query and browse data."
+    ]
+  },
+  "DevToys-app.DevToys": {
+    "ar": [
+      "مجموعة أدوات صغيرة للمبرمج في برنامج واحد.",
+      "تنسيق JSON، و Base64، وحساب Hash، وتحويلات كثيرة دون مواقع على الإنترنت."
+    ],
+    "en": [
+      "A Swiss-army knife of small developer tools.",
+      "Format JSON, Base64, hashes and many conversions without online sites."
+    ]
+  },
+  "Gyan.FFmpeg": {
+    "ar": [
+      "أقوى أداة لتحويل الصوت والفيديو (من سطر الأوامر).",
+      "تحوّل من أي صيغة إلى أي صيغة، وتقص وتدمج، وتعتمد عليها برامج كثيرة."
+    ],
+    "en": [
+      "The most powerful audio/video converter (command line).",
+      "Convert any format, cut and merge — many apps rely on it."
+    ]
+  },
+  "Git.Git": {
+    "ar": [
+      "نظام إدارة إصدارات الأكواد (Version Control).",
+      "يحفظ كل تعديل في مشروعك، وتعود به إلى أي نسخة، وتعمل مع فريقك على GitHub."
+    ],
+    "en": [
+      "Version control system for code.",
+      "Track every change, roll back, and collaborate via GitHub."
+    ]
+  },
+  "GitHub.GitHubDesktop": {
+    "ar": [
+      "واجهة رسومية لـ Git و GitHub.",
+      "تنفّذ commit و push وتدير الفروع دون أوامر، وهو سهل للمبتدئين."
+    ],
+    "en": [
+      "Graphical app for Git and GitHub.",
+      "Commit, push and branch without commands — beginner friendly."
+    ]
+  },
+  "GoLang.Go": {
+    "ar": [
+      "لغة البرمجة Go من جوجل.",
+      "لبناء الخوادم والأدوات السريعة وبرامج سطر الأوامر."
+    ],
+    "en": [
+      "Google's Go programming language.",
+      "Build fast servers, tools and command-line apps."
+    ]
+  },
+  "HeidiSQL.HeidiSQL": {
+    "ar": [
+      "برنامج خفيف لإدارة قواعد البيانات.",
+      "يتعامل مع MySQL و MariaDB و SQL Server و PostgreSQL بسرعة وسهولة."
+    ],
+    "en": [
+      "Lightweight database manager.",
+      "Work with MySQL, MariaDB, SQL Server and PostgreSQL quickly."
+    ]
+  },
+  "icsharpcode.ILSpy": {
+    "ar": [
+      "أداة لقراءة كود برامج دوت نت (Decompiler).",
+      "تفهم ما يفعله البرنامج من الداخل، أو تبحث عن مشكلة في مكتبة."
+    ],
+    "en": [
+      ".NET decompiler.",
+      "See how a .NET program works inside or debug a third-party library."
+    ]
+  },
+  "JRSoftware.InnoSetup": {
+    "ar": [
+      "أداة لإنشاء برامج تثبيت (Setup) لبرامجك.",
+      "تجمع برنامجك في ملف تثبيت واحد احترافي بسكربت بسيط."
+    ],
+    "en": [
+      "Installer builder for Windows apps.",
+      "Package your program into one professional setup file with a simple script."
+    ]
+  },
+  "EclipseAdoptium.Temurin.21.JDK": {
+    "ar": [
+      "جافا (JDK 21) مفتوحة المصدر من Eclipse.",
+      "مطلوبة لبرمجة جافا ولتشغيل برامج مثل NetBeans."
+    ],
+    "en": [
+      "Open-source Java 21 JDK from Eclipse Adoptium.",
+      "Needed to write Java and to run apps such as NetBeans."
+    ]
+  },
+  "KDE.Kate": {
+    "ar": [
+      "محرر أكواد خفيف من KDE.",
+      "تبويبات وتلوين للأكواد وبحث في المشروع كله، وهو أسرع من بيئات التطوير الكبيرة."
+    ],
+    "en": [
+      "Lightweight code editor from KDE.",
+      "Tabs, syntax highlighting and project-wide search — quicker than big IDEs."
+    ]
+  },
+  "Lazarus.Lazarus": {
+    "ar": [
+      "بيئة برمجة باسكال (Free Pascal) بواجهات رسومية.",
+      "تبني برامج ويندوز بالسحب والإفلات، وهي قريبة من Delphi."
+    ],
+    "en": [
+      "Free Pascal IDE with a visual form designer.",
+      "Build desktop apps with drag-and-drop, similar to Delphi."
+    ]
+  },
+  "MSYS2.MSYS2": {
+    "ar": [
+      "بيئة فيها GCC وأدوات لينكس على ويندوز.",
+      "تبني برامج C و C++‎ وتستخدم أوامر لينكس دون لينكس."
+    ],
+    "en": [
+      "GCC and Linux tools on Windows.",
+      "Build C/C++ software and use Linux commands without Linux."
+    ]
+  },
+  "Oracle.MySQL": {
+    "ar": [
+      "قاعدة بيانات MySQL الرسمية من أوراكل.",
+      "لتعلّم SQL وتشغيل المواقع والتطبيقات التي تحتاج قاعدة بيانات على جهازك."
+    ],
+    "en": [
+      "Oracle's official MySQL database server.",
+      "Learn SQL and run sites and apps that need a local database."
+    ]
+  },
+  "Neovim.Neovim": {
+    "ar": [
+      "محرر أكواد يعمل داخل الطرفية (مبني على Vim).",
+      "سريع جدًا ويُستخدم كله بلوحة المفاتيح، ويمكن تخصيصه بإضافات كثيرة."
+    ],
+    "en": [
+      "Terminal-based code editor (based on Vim).",
+      "Very fast, keyboard-driven and highly extensible."
+    ]
+  },
+  "Apache.NetBeans": {
+    "ar": [
+      "بيئة تطوير لجافا و PHP.",
+      "تكتب مشاريع جافا وتشغّلها وتتتبع أخطاءها، وهي مستخدمة كثيرًا في التعليم."
+    ],
+    "en": [
+      "IDE for Java and PHP.",
+      "Write, run and debug Java projects — widely used in teaching."
+    ]
+  },
+  "OpenJS.NodeJS.LTS": {
+    "ar": [
+      "تشغيل جافاسكربت على الجهاز (الإصدار طويل الدعم).",
+      "تبني الخوادم والمواقع والأدوات، ومعه npm لتثبيت المكتبات."
+    ],
+    "en": [
+      "JavaScript runtime (long-term support release).",
+      "Build servers, websites and tools; comes with npm for packages."
+    ]
+  },
+  "NSIS.NSIS": {
+    "ar": [
+      "أداة لإنشاء برامج تثبيت (Setup).",
+      "تنشئ ملف تثبيت صغيرًا ومرنًا لبرامجك بسكربت."
+    ],
+    "en": [
+      "Installer creation system.",
+      "Script small, flexible setup programs for your software."
+    ]
+  },
+  "Ollama.Ollama": {
+    "ar": [
+      "أداة لتشغيل نماذج الذكاء الاصطناعي على جهازك بأمر واحد.",
+      "يشغّل Llama و Qwen وغيرهما دون إنترنت، ويربطها ببرامجك."
+    ],
+    "en": [
+      "Run AI models locally with a single command.",
+      "Run Llama, Qwen and more offline and connect them to your apps."
+    ]
+  },
+  "ShiningLight.OpenSSL.Light": {
+    "ar": [
+      "أدوات التشفير والشهادات OpenSSL.",
+      "تنشئ شهادات SSL ومفاتيح، وتشفّر الملفات وتفحصها."
+    ],
+    "en": [
+      "OpenSSL cryptography and certificate tools.",
+      "Create SSL certificates and keys, encrypt and inspect files."
+    ]
+  },
+  "RedHat.Podman-Desktop": {
+    "ar": [
+      "برنامج حاويات (Containers) بديل عن Docker Desktop.",
+      "يشغّل الحاويات والتطبيقات المعزولة، ومجاني حتى للشركات."
+    ],
+    "en": [
+      "Container tool, an alternative to Docker Desktop.",
+      "Run containers and pods — free even for companies."
+    ]
+  },
+  "PostgreSQL.PostgreSQL.17": {
+    "ar": [
+      "قاعدة بيانات PostgreSQL المتقدمة.",
+      "قاعدة بيانات قوية للمشاريع الكبيرة والتطبيقات الفعلية."
+    ],
+    "en": [
+      "Advanced PostgreSQL database server.",
+      "A robust database for serious projects and production apps."
+    ]
+  },
+  "Microsoft.PowerShell": {
+    "ar": [
+      "سطر أوامر PowerShell 7 الحديث من مايكروسوفت.",
+      "أتمتة مهام ويندوز وإدارة الأجهزة بالسكربتات."
+    ],
+    "en": [
+      "Microsoft's modern PowerShell 7 shell.",
+      "Automate Windows tasks and manage systems with scripts."
+    ]
+  },
+  "PuTTY.PuTTY": {
+    "ar": [
+      "برنامج بسيط للاتصال عبر SSH و Telnet.",
+      "تدخل إلى خادم أو موجّه أو جهاز شبكة عن بُعد."
+    ],
+    "en": [
+      "Simple SSH and Telnet client.",
+      "Connect remotely to servers, routers and network devices."
+    ]
+  },
+  "Python.Python.3.14": {
+    "ar": [
+      "لغة البرمجة بايثون.",
+      "لغة سهلة للمبتدئين وقوية في الذكاء الاصطناعي وتحليل البيانات والأتمتة."
+    ],
+    "en": [
+      "The Python programming language.",
+      "Beginner-friendly and powerful for AI, data analysis and automation."
+    ]
+  },
+  "Rustlang.Rustup": {
+    "ar": [
+      "مثبِّت لغة البرمجة Rust.",
+      "لغة سريعة وآمنة لبرامج النظام. يحتاج إلى الإنترنت أثناء التثبيت."
+    ],
+    "en": [
+      "Installer for the Rust programming language.",
+      "Fast, memory-safe systems language. Needs internet during setup."
+    ]
+  },
+  "TortoiseGit.TortoiseGit": {
+    "ar": [
+      "Git من قائمة النقر بالزر الأيمن في مستكشف ويندوز.",
+      "تنفّذ commit وترى التغييرات بأيقونات على الملفات دون أوامر."
+    ],
+    "en": [
+      "Git from the Windows Explorer right-click menu.",
+      "Commit and view changes with file overlay icons, no commands needed."
+    ]
+  },
+  "Oracle.VirtualBox": {
+    "ar": [
+      "برنامج للأجهزة الافتراضية (Virtual Machines).",
+      "تشغّل لينكس أو نسخة ويندوز أخرى داخل جهازك لتجرّب فيها بحرية."
+    ],
+    "en": [
+      "Virtual machine software.",
+      "Run Linux or another Windows inside your PC to test safely."
+    ]
+  },
+  "VSCodium.VSCodium": {
+    "ar": [
+      "نسخة مفتوحة المصدر من VS Code دون تتبع مايكروسوفت.",
+      "المحرر نفسه والإضافات نفسها تقريبًا، مع خصوصية أكبر."
+    ],
+    "en": [
+      "Open-source build of VS Code without Microsoft telemetry.",
+      "Same editor and most extensions, with more privacy."
+    ]
+  },
+  "wez.wezterm": {
+    "ar": [
+      "طرفية سريعة تستخدم بطاقة الرسوميات.",
+      "تبويبات وتقسيم للشاشة وإعدادات بلغة Lua."
+    ],
+    "en": [
+      "Fast, GPU-accelerated terminal.",
+      "Tabs, split panes and Lua-based configuration."
+    ]
+  },
+  "Microsoft.WindowsTerminal": {
+    "ar": [
+      "الطرفية الرسمية من مايكروسوفت.",
+      "تفتح CMD و PowerShell و WSL في تبويبات داخل نافذة واحدة."
+    ],
+    "en": [
+      "Microsoft's official terminal app.",
+      "Run CMD, PowerShell and WSL in tabs in one window."
+    ]
+  },
+  "WinMerge.WinMerge": {
+    "ar": [
+      "برنامج لمقارنة الملفات والمجلدات.",
+      "يعرض الفروق بين نسختين من ملف أو مجلد، ويدمج التغييرات."
+    ],
+    "en": [
+      "File and folder comparison tool.",
+      "Shows differences between two files or folders and merges changes."
+    ]
+  },
+  "WinSCP.WinSCP": {
+    "ar": [
+      "برنامج لنقل الملفات بين جهازك والخادم (SFTP و FTP).",
+      "ترفع ملفات موقعك أو خادمك وتنزّلها بالسحب والإفلات."
+    ],
+    "en": [
+      "File transfer client (SFTP, FTP).",
+      "Upload and download files to servers with drag-and-drop."
+    ]
+  },
+  "x64dbg.x64dbg": {
+    "ar": [
+      "أداة لتتبع البرامج وتحليلها (Debugger).",
+      "ترى ما يفعله البرنامج خطوة بخطوة، وهي مفيدة في تحليل البرامج والهندسة العكسية."
+    ],
+    "en": [
+      "Open-source debugger for Windows programs.",
+      "Step through programs instruction by instruction for analysis and reverse engineering."
+    ]
+  },
+  "ApacheFriends.Xampp.8.2": {
+    "ar": [
+      "خادم محلي فيه Apache و PHP و MySQL.",
+      "تشغّل مواقع PHP مثل WordPress على جهازك للتجربة والتعلّم."
+    ],
+    "en": [
+      "Local server bundle with Apache, PHP and MySQL.",
+      "Run PHP sites such as WordPress on your PC for testing and learning."
+    ]
+  },
+  "ZedIndustries.Zed": {
+    "ar": [
+      "محرر أكواد حديث وسريع جدًا.",
+      "يفتح المشاريع الكبيرة بسرعة، وفيه مساعد ذكاء اصطناعي وعمل جماعي."
+    ],
+    "en": [
+      "Modern, very fast code editor.",
+      "Opens large projects instantly, with AI assistance and collaboration."
+    ]
+  },
+  "Google.AndroidStudio": {
+    "ar": [
+      "البيئة الرسمية لبرمجة تطبيقات أندرويد.",
+      "تصمم تطبيقات الهاتف وتبرمجها وتجرّبها على محاكٍ."
+    ],
+    "en": [
+      "The official IDE for Android apps.",
+      "Design, code and test mobile apps on an emulator."
+    ]
+  },
+  "Docker.DockerDesktop": {
+    "ar": [
+      "برنامج حاويات Docker (مجاني للأفراد).",
+      "يشغّل قواعد البيانات والتطبيقات المعزولة بأمر واحد. يحتاج إلى WSL 2 وإعادة التشغيل."
+    ],
+    "en": [
+      "Docker containers on Windows (free for individuals).",
+      "Run databases and apps in isolated containers. Needs WSL 2 and a restart."
+    ]
+  },
+  "Mobatek.MobaXterm": {
+    "ar": [
+      "طرفية للشبكات تجمع SSH و X11 و SFTP.",
+      "تدخل إلى الخوادم، وتنقل الملفات، وتفتح برامج لينكس الرسومية من برنامج واحد."
+    ],
+    "en": [
+      "Network terminal with SSH, X11 and SFTP in one.",
+      "Manage servers, transfer files and run remote Linux GUI apps from one tool."
+    ]
+  },
+  "MongoDB.Server": {
+    "ar": [
+      "قاعدة بيانات MongoDB (NoSQL).",
+      "تحفظ البيانات مستنداتِ JSON، وهي شائعة مع Node.js."
+    ],
+    "en": [
+      "MongoDB NoSQL database server.",
+      "Stores data as JSON-like documents — popular with Node.js."
+    ]
+  },
+  "Perforce.P4Merge": {
+    "ar": [
+      "أداة مرئية لمقارنة الملفات ودمجها.",
+      "تحل تعارضات Git وتقارن الصور والنصوص بوضوح."
+    ],
+    "en": [
+      "Visual diff and merge tool.",
+      "Resolve Git conflicts and compare text or images clearly."
+    ]
+  },
+  "Postman.Postman": {
+    "ar": [
+      "أشهر برنامج لتجربة واجهات API.",
+      "ترسل طلبات HTTP وتجرّب خادمك وتنظّم الطلبات في مجموعات."
+    ],
+    "en": [
+      "The best-known API testing app.",
+      "Send HTTP requests, test your backend and organize requests in collections."
+    ]
+  },
+  "Microsoft.VisualStudioCode": {
+    "ar": [
+      "أشهر محرر أكواد من مايكروسوفت.",
+      "يدعم كل لغات البرمجة بالإضافات، وفيه طرفية و Git وأداة تتبع الأخطاء."
+    ],
+    "en": [
+      "Microsoft's popular code editor.",
+      "Supports every language via extensions, with terminal, Git and debugging."
+    ]
+  },
+  "BlenderFoundation.Blender": {
+    "ar": [
+      "برنامج احترافي للتصميم ثلاثي الأبعاد.",
+      "نمذجة وتحريك وتصيير ومؤثرات ومونتاج، ويستخدمه المحترفون في الأفلام والألعاب."
+    ],
+    "en": [
+      "Professional 3D creation suite.",
+      "Modeling, animation, rendering, VFX and video editing used in films and games."
+    ]
+  },
+  "SaeraSoft.CaesiumImageCompressor": {
+    "ar": [
+      "برنامج لضغط الصور.",
+      "يقلّل حجم الصور كثيرًا بفرق ضئيل جدًا في الجودة، وهو مفيد للمواقع والبريد."
+    ],
+    "en": [
+      "Image compressor.",
+      "Shrinks photo file sizes a lot with barely visible quality loss — great for web and email."
+    ]
+  },
+  "darktable.darktable": {
+    "ar": [
+      "برنامج لتحميض صور RAW للمصورين، بديل عن Lightroom.",
+      "تعدّل الإضاءة والألوان وتنظّم مكتبة صورك دون المساس بالأصل."
+    ],
+    "en": [
+      "RAW photo developer and library, a Lightroom alternative.",
+      "Adjust exposure and color and organize your photos non-destructively."
+    ]
+  },
+  "FreeCAD.FreeCAD": {
+    "ar": [
+      "برنامج للتصميم الميكانيكي ثلاثي الأبعاد (CAD).",
+      "تصمم القطع والأجزاء بمقاسات دقيقة للتصنيع أو الطباعة ثلاثية الأبعاد."
+    ],
+    "en": [
+      "Parametric 3D CAD modeler.",
+      "Design precise mechanical parts for manufacturing or 3D printing."
+    ]
+  },
+  "GIMP.GIMP.3": {
+    "ar": [
+      "برنامج قوي لتحرير الصور، بديل مجاني عن فوتوشوب.",
+      "تحرير الصور وتركيبها وتصحيح ألوانها، والعمل بالطبقات والمرشحات."
+    ],
+    "en": [
+      "Powerful image editor, a free Photoshop alternative.",
+      "Retouch, composite and color-correct photos with layers and filters."
+    ]
+  },
+  "DuongDieuPhap.ImageGlass": {
+    "ar": [
+      "عارض صور خفيف وحديث.",
+      "يفتح الصور بسرعة ويدعم صيغًا كثيرة مثل WEBP و HEIC و SVG."
+    ],
+    "en": [
+      "Lightweight, modern image viewer.",
+      "Opens images fast and supports many formats like WEBP, HEIC and SVG."
+    ]
+  },
+  "ImageMagick.ImageMagick": {
+    "ar": [
+      "أداة سطر أوامر لتحويل الصور وتعديلها.",
+      "تغيّر مقاس مئات الصور أو صيغتها دفعة واحدة بأمر واحد."
+    ],
+    "en": [
+      "Command-line image conversion and editing toolkit.",
+      "Resize or convert hundreds of images at once with one command."
+    ]
+  },
+  "Inkscape.Inkscape": {
+    "ar": [
+      "برنامج للرسم المتجه، بديل عن Illustrator.",
+      "تصميم الشعارات والأيقونات والملصقات التي تُكبَّر دون أن تفقد جودتها."
+    ],
+    "en": [
+      "Vector graphics editor, an Illustrator alternative.",
+      "Design logos, icons and posters that scale without losing quality."
+    ]
+  },
+  "KDE.Kdenlive": {
+    "ar": [
+      "برنامج احترافي لمونتاج الفيديو.",
+      "قص وتركيب ومؤثرات وانتقالات وتصحيح ألوان على عدة مسارات."
+    ],
+    "en": [
+      "Professional multi-track video editor.",
+      "Cut, combine, add effects, transitions and color correction."
+    ]
+  },
+  "MyPaint.MyPaint": {
+    "ar": [
+      "برنامج للرسم الحر بفُرَش طبيعية.",
+      "الرسم والتخطيط بالقلم الضوئي على مساحة بلا حدود."
+    ],
+    "en": [
+      "Freehand painting app with natural brushes.",
+      "Sketch and paint with a pen tablet on an unlimited canvas."
+    ]
+  },
+  "DWANGO.OpenToonz": {
+    "ar": [
+      "برنامج احترافي للرسوم المتحركة ثنائية الأبعاد (صُنعت به أفلام Ghibli).",
+      "تصنع رسومًا متحركة بالرسم إطارًا بإطار أو بالتحريك."
+    ],
+    "en": [
+      "Professional 2D animation software (used for Studio Ghibli films).",
+      "Create frame-by-frame or cut-out cartoon animation."
+    ]
+  },
+  "Pinta.Pinta": {
+    "ar": [
+      "برنامج بسيط للرسم وتحرير الصور، بديل عن Paint.",
+      "قص وتعديل سريع ورسم بالطبقات دون تعقيد."
+    ],
+    "en": [
+      "Simple paint and photo editor, a Paint alternative.",
+      "Quick crops, edits and drawing with layers — no complexity."
+    ]
+  },
+  "RawTherapee.RawTherapee": {
+    "ar": [
+      "برنامج لتحميض صور RAW بدقة عالية.",
+      "تتحكم بدقة في الألوان والتفاصيل والتشويش في صور الكاميرا."
+    ],
+    "en": [
+      "High-quality RAW photo processor.",
+      "Fine control over color, detail and noise in camera photos."
+    ]
+  },
+  "stability-matrix": {
+    "ar": [
+      "مدير لبرامج توليد الصور بالذكاء الاصطناعي (Stable Diffusion).",
+      "يثبّت واجهات مثل ComfyUI و Forge ويشغّلها بضغطة، ويولّد الصور على جهازك."
+    ],
+    "en": [
+      "Manager for local AI image generation (Stable Diffusion).",
+      "One-click install of ComfyUI, Forge and more to generate images on your PC."
+    ]
+  },
+  "eTeks.SweetHome3D": {
+    "ar": [
+      "برنامج لتصميم الديكور وتخطيط الشقق.",
+      "ترسم الشقة وتضع الأثاث وتراها ثلاثية الأبعاد قبل التنفيذ."
+    ],
+    "en": [
+      "Interior design and home planning app.",
+      "Draw a floor plan, place furniture and preview it in 3D."
+    ]
+  },
+  "Synfig.SynfigStudio": {
+    "ar": [
+      "برنامج للرسوم المتحركة ثنائية الأبعاد بالرسم المتجه.",
+      "تصنع الرسوم المتحركة، ويكمل البرنامج الحركة بين الإطارات تلقائيًا."
+    ],
+    "en": [
+      "Vector-based 2D animation tool.",
+      "Animate with automatic in-betweening between keyframes."
+    ]
+  },
+  "Ultimaker.Cura": {
+    "ar": [
+      "برنامج لتجهيز النماذج للطابعة ثلاثية الأبعاد (Slicer).",
+      "يحوّل ملف STL إلى أوامر للطابعة، ويضبط الجودة والدعامات."
+    ],
+    "en": [
+      "3D printing slicer.",
+      "Turns STL models into printer instructions with quality and support settings."
+    ]
+  },
+  "Upscayl.Upscayl": {
+    "ar": [
+      "برنامج لتكبير الصور بالذكاء الاصطناعي على جهازك.",
+      "يكبّر الصور الصغيرة أو القديمة ويوضّحها دون رفعها إلى أي موقع."
+    ],
+    "en": [
+      "AI image upscaler that runs locally.",
+      "Enlarge and sharpen small or old photos without uploading them."
+    ]
+  },
+  "Canva.Affinity": {
+    "ar": [
+      "حزمة تصميم احترافية (صور ورسم متجه ونشر) أصبحت مجانية من Canva.",
+      "بديل قوي عن فوتوشوب و Illustrator و InDesign في برنامج واحد."
+    ],
+    "en": [
+      "Professional design suite (photo, vector, layout), now free from Canva.",
+      "A strong alternative to Photoshop, Illustrator and InDesign in one app."
+    ]
+  },
+  "FastStone.Viewer": {
+    "ar": [
+      "عارض صور سريع جدًا مع أدوات تعديل.",
+      "تتصفح صورك وتقصها وتغيّر مقاسها وتعرضها شرائح بسهولة."
+    ],
+    "en": [
+      "Very fast image viewer with editing tools.",
+      "Browse, crop, resize and slideshow your photos easily."
+    ]
+  },
+  "Figma.Figma": {
+    "ar": [
+      "أداة لتصميم واجهات المواقع والتطبيقات.",
+      "تصمم الشاشات، وتنشئ نماذج تفاعلية، وتعمل مع فريقك في الملف نفسه."
+    ],
+    "en": [
+      "UI/UX design tool for websites and apps.",
+      "Design screens, build clickable prototypes and collaborate in real time."
+    ]
+  },
+  "dotPDN.PaintDotNet": {
+    "ar": [
+      "برنامج سهل وسريع لتحرير الصور.",
+      "أقوى من Paint وأسهل من فوتوشوب: طبقات ومؤثرات وإضافات."
+    ],
+    "en": [
+      "Easy, fast image editor.",
+      "More capable than Paint, simpler than Photoshop: layers, effects and plugins."
+    ]
+  },
+  "XnSoft.XnViewMP": {
+    "ar": [
+      "عارض صور وأداة للتحويل الجماعي.",
+      "يفتح أكثر من 500 صيغة، ويغيّر أسماء صور كثيرة ومقاساتها وصيغها دفعة واحدة."
+    ],
+    "en": [
+      "Image viewer and batch converter.",
+      "Opens 500+ formats and batch renames, resizes and converts images."
+    ]
+  },
+  "Avidemux.Avidemux": {
+    "ar": [
+      "برنامج بسيط وسريع لقص الفيديو.",
+      "تقص أجزاء من الفيديو في ثوانٍ دون إعادة ترميزه، فلا تقل الجودة."
+    ],
+    "en": [
+      "Simple, fast video cutter.",
+      "Trim videos in seconds without re-encoding, so quality stays the same."
+    ]
+  },
+  "ChidiWilliams.Buzz": {
+    "ar": [
+      "تحويل الكلام إلى نص بالذكاء الاصطناعي (Whisper) على جهازك.",
+      "تفرّغ المحاضرات والاجتماعات والفيديوهات نصًّا وتترجمها، دون إنترنت ومع دعم العربية."
+    ],
+    "en": [
+      "Speech-to-text with Whisper AI on your PC.",
+      "Transcribe and translate lectures, meetings and videos offline, Arabic included."
+    ]
+  },
+  "equalizer-apo": {
+    "ar": [
+      "معادل صوتي (Equalizer) لصوت الجهاز كله.",
+      "يحسّن صوت السماعات لجميع البرامج. يطلب منك اختيار بطاقة الصوت ويحتاج إلى إعادة التشغيل."
+    ],
+    "en": [
+      "System-wide audio equalizer.",
+      "Improve speaker and headphone sound for every app. Asks you to pick devices and needs a restart."
+    ]
+  },
+  "HandBrake.HandBrake": {
+    "ar": [
+      "برنامج لتحويل الفيديو وضغطه.",
+      "تقلّل حجم الفيديو أو تحوّله إلى صيغة تعمل على الهاتف والتلفاز."
+    ],
+    "en": [
+      "Video converter and compressor.",
+      "Shrink videos or convert them for phones and TVs."
+    ]
+  },
+  "XBMCFoundation.Kodi": {
+    "ar": [
+      "مركز وسائط للأفلام والمسلسلات.",
+      "ينظّم أفلامك ومسلسلاتك بملصقاتها، وهو مثالي لحاسوب موصول بالتلفاز."
+    ],
+    "en": [
+      "Media center for movies and TV.",
+      "Organizes your library with posters — perfect for a TV-connected PC."
+    ]
+  },
+  "LMMS.LMMS": {
+    "ar": [
+      "برنامج لتأليف الموسيقى وإنتاجها.",
+      "تصنع الإيقاعات والألحان بآلات افتراضية، بديل عن FL Studio."
+    ],
+    "en": [
+      "Music production software.",
+      "Make beats and melodies with virtual instruments, an FL Studio alternative."
+    ]
+  },
+  "ch.LosslessCut": {
+    "ar": [
+      "قص الفيديو والصوت دون فقد في الجودة.",
+      "تقص المقاطع من الفيديوهات الطويلة وتدمجها بسرعة كبيرة."
+    ],
+    "en": [
+      "Lossless video and audio cutter.",
+      "Quickly trim and join clips from long recordings."
+    ]
+  },
+  "MoritzBunkus.MKVToolNix": {
+    "ar": [
+      "أدوات لتعديل ملفات MKV.",
+      "تضيف الترجمات ومسارات الصوت أو تحذفها، وتدمج دون إعادة ترميز."
+    ],
+    "en": [
+      "MKV editing tools.",
+      "Add or remove subtitles and audio tracks and merge without re-encoding."
+    ]
+  },
+  "clsid2.mpc-hc": {
+    "ar": [
+      "مشغّل فيديو خفيف وكلاسيكي.",
+      "يشغّل كل الصيغ تقريبًا، وخفيف جدًا على الأجهزة الضعيفة."
+    ],
+    "en": [
+      "Lightweight classic video player.",
+      "Plays almost everything and is very light on older PCs."
+    ]
+  },
+  "shinchiro.mpv": {
+    "ar": [
+      "مشغّل فيديو بسيط وقوي.",
+      "جودة صورة عالية وأداء ممتاز، ويُضبط بملف إعدادات."
+    ],
+    "en": [
+      "Minimal yet powerful video player.",
+      "Excellent image quality and performance, configured via a text file."
+    ]
+  },
+  "OpenShot.OpenShot": {
+    "ar": [
+      "برنامج مونتاج فيديو سهل للمبتدئين.",
+      "تقص الفيديوهات وتركّبها وتضيف العناوين والانتقالات بسهولة."
+    ],
+    "en": [
+      "Easy video editor for beginners.",
+      "Cut and combine clips, add titles and transitions easily."
+    ]
+  },
+  "Meltytech.Shotcut": {
+    "ar": [
+      "برنامج لمونتاج الفيديو.",
+      "مونتاج متعدد المسارات ومرشحات وتصحيح ألوان، ويدعم صيغًا كثيرة."
+    ],
+    "en": [
+      "Video editor.",
+      "Multi-track editing, filters and color grading with wide format support."
+    ]
+  },
+  "Nikse.SubtitleEdit": {
+    "ar": [
+      "برنامج لإنشاء الترجمات وتعديلها.",
+      "تكتب الترجمة وتضبط توقيتها وتحوّل صيغها، وفيه ترجمة آلية."
+    ],
+    "en": [
+      "Subtitle editor.",
+      "Create subtitles, sync timings, convert formats and auto-translate."
+    ]
+  },
+  "yt-dlp.yt-dlp": {
+    "ar": [
+      "أداة لتنزيل الفيديوهات من المواقع (سطر أوامر).",
+      "تنزّل الفيديو أو الصوت من يوتيوب ومواقع كثيرة بأعلى جودة."
+    ],
+    "en": [
+      "Command-line video downloader.",
+      "Download video or audio from YouTube and many sites in top quality."
+    ]
+  },
+  "davinci-resolve-free": {
+    "ar": [
+      "برنامج احترافي للمونتاج والتلوين (النسخة المجانية).",
+      "مستوى هوليوود في المونتاج وتصحيح الألوان والصوت. يُنزَّل من موقعه بعد التسجيل."
+    ],
+    "en": [
+      "Professional editing and color grading (free edition).",
+      "Hollywood-grade editing, color and audio. Download from the official site after registering."
+    ]
+  },
+  "PeterPawlowski.foobar2000": {
+    "ar": [
+      "مشغّل صوت خفيف وقوي.",
+      "لمكتبات الموسيقى الكبيرة والصيغ عالية الجودة مثل FLAC."
+    ],
+    "en": [
+      "Lightweight, powerful audio player.",
+      "Great for large music libraries and lossless formats like FLAC."
+    ]
+  },
+  "CodecGuide.K-LiteCodecPack.Standard": {
+    "ar": [
+      "حزمة برامج ترميز لتشغيل جميع صيغ الفيديو والصوت.",
+      "تجعل مشغّل ويندوز وأي برنامج يشغّل الصيغ التي لا تفتح."
+    ],
+    "en": [
+      "Codec pack for all audio and video formats.",
+      "Lets Windows players and other apps play formats they normally can't."
+    ]
+  },
+  "FlorianHeidenreich.Mp3tag": {
+    "ar": [
+      "برنامج لتعديل بيانات ملفات الصوت.",
+      "تعدّل اسم الأغنية والمطرب والألبوم والصورة لملفات كثيرة دفعة واحدة."
+    ],
+    "en": [
+      "Audio tag editor.",
+      "Edit title, artist, album and cover art for many files at once."
+    ]
+  },
+  "Stacher.Stacher": {
+    "ar": [
+      "واجهة رسومية سهلة لـ yt-dlp.",
+      "تنزّل الفيديوهات دون أوامر: الصق الرابط واختر الجودة."
+    ],
+    "en": [
+      "Easy graphical front-end for yt-dlp.",
+      "Download videos without commands — paste a link and pick quality."
+    ]
+  },
+  "KiCad.KiCad": {
+    "ar": [
+      "برنامج لتصميم الدوائر واللوحات الإلكترونية (PCB).",
+      "ترسم الدائرة وتصمم اللوحة وتستخرج ملفات التصنيع."
+    ],
+    "en": [
+      "Electronics schematic and PCB design suite.",
+      "Draw schematics, lay out boards and export manufacturing files."
+    ]
+  },
+  "LibreCAD.LibreCAD": {
+    "ar": [
+      "برنامج للرسم الهندسي ثنائي الأبعاد، بديل عن AutoCAD.",
+      "رسومات معمارية وميكانيكية، ويفتح ملفات DXF ويحفظها."
+    ],
+    "en": [
+      "2D CAD drafting, an AutoCAD alternative.",
+      "Architectural and mechanical drawings with DXF support."
+    ]
+  },
+  "OpenSCAD.OpenSCAD": {
+    "ar": [
+      "النمذجة ثلاثية الأبعاد بكتابة الكود.",
+      "تصمم قطعًا بمقاسات دقيقة تتغير بتغيير الأرقام، وهو ممتاز للطباعة ثلاثية الأبعاد."
+    ],
+    "en": [
+      "Script-based 3D modeling.",
+      "Design precise parametric parts by code — ideal for 3D printing."
+    ]
+  },
+  "Kitware.ParaView": {
+    "ar": [
+      "برنامج لعرض البيانات العلمية الضخمة وتحليلها.",
+      "يعرض نتائج المحاكاة (ديناميكا الموائع والإنشاءات) برسوم ثلاثية الأبعاد."
+    ],
+    "en": [
+      "Scientific data visualization tool.",
+      "Visualize large simulation results (CFD, structural) in 3D."
+    ]
+  },
+  "OSGeo.QGIS": {
+    "ar": [
+      "برنامج لنظم المعلومات الجغرافية (GIS).",
+      "تنشئ الخرائط والطبقات الجغرافية وصور الأقمار الصناعية وتحللها."
+    ],
+    "en": [
+      "Geographic information system (GIS).",
+      "Create and analyze maps, spatial layers and satellite imagery."
+    ]
+  },
+  "TheQucsTeam.Qucs-S": {
+    "ar": [
+      "برنامج لمحاكاة الدوائر الكهربائية.",
+      "ترسم الدائرة وترى الجهود والتيارات والاستجابة قبل تنفيذها."
+    ],
+    "en": [
+      "Electronic circuit simulator.",
+      "Draw circuits and simulate voltages, currents and frequency response."
+    ]
+  },
+  "Iterate.Cyberduck": {
+    "ar": [
+      "برنامج لنقل الملفات إلى الخوادم والسحابة.",
+      "FTP و SFTP و Amazon S3 و Google Drive و Dropbox من برنامج واحد."
+    ],
+    "en": [
+      "File transfer for servers and cloud storage.",
+      "FTP, SFTP, Amazon S3, Google Drive and Dropbox in one app."
+    ]
+  },
+  "Element.Element": {
+    "ar": [
+      "برنامج مراسلة مشفّرة على شبكة Matrix.",
+      "محادثات ومجموعات ومكالمات مشفّرة، ويمكنك إنشاء خادمك الخاص."
+    ],
+    "en": [
+      "Encrypted messaging on the Matrix network.",
+      "Encrypted chats, groups and calls; you can even host your own server."
+    ]
+  },
+  "LibreWolf.LibreWolf": {
+    "ar": [
+      "نسخة من فايرفوكس تركّز على الخصوصية.",
+      "تأتي جاهزة بحجب الإعلانات والتتبع، ودون أي تتبع لك."
+    ],
+    "en": [
+      "Privacy-focused build of Firefox.",
+      "Comes with ad and tracker blocking and no telemetry."
+    ]
+  },
+  "LocalSend.LocalSend": {
+    "ar": [
+      "نقل الملفات بين الأجهزة على الشبكة نفسها.",
+      "ترسل الصور والملفات من الهاتف إلى الحاسوب والعكس دون إنترنت أو كابل."
+    ],
+    "en": [
+      "Share files between devices on the same network.",
+      "Send photos and files between phone and PC without internet or cables."
+    ]
+  },
+  "Mega.MEGASync": {
+    "ar": [
+      "مزامنة تخزين MEGA السحابي.",
+      "مجلد على جهازك يتزامن مع حسابك في MEGA (‏20 جيجابايت مجانًا)."
+    ],
+    "en": [
+      "MEGA cloud storage sync.",
+      "A folder on your PC that syncs with your MEGA account (20 GB free)."
+    ]
+  },
+  "Nextcloud.NextcloudDesktop": {
+    "ar": [
+      "برنامج مزامنة لسحابة Nextcloud الخاصة.",
+      "يزامن ملفاتك مع خادم Nextcloud الخاص بك أو بجهة عملك."
+    ],
+    "en": [
+      "Sync client for a private Nextcloud cloud.",
+      "Sync files with your own or your workplace's Nextcloud server."
+    ]
+  },
+  "Proton.ProtonVPN": {
+    "ar": [
+      "شبكة VPN مجانية موثوقة من سويسرا.",
+      "تخفي اتصالك وتحميه على شبكات الواي فاي العامة، والنسخة المجانية بلا حد للبيانات."
+    ],
+    "en": [
+      "Trusted free VPN from Switzerland.",
+      "Hides and protects your connection on public Wi-Fi; free tier has no data cap."
+    ]
+  },
+  "qBittorrent.qBittorrent": {
+    "ar": [
+      "برنامج تورنت دون إعلانات.",
+      "تنزّل ملفات التورنت بسهولة، وفيه بحث مدمج."
+    ],
+    "en": [
+      "Ad-free BitTorrent client.",
+      "Download torrents easily, with built-in search."
+    ]
+  },
+  "rustdesk": {
+    "ar": [
+      "برنامج تحكم عن بُعد مفتوح المصدر، بديل عن TeamViewer.",
+      "تدخل إلى جهاز شخص آخر لتساعده، أو تصل إلى جهازك من أي مكان."
+    ],
+    "en": [
+      "Open-source remote desktop, a TeamViewer alternative.",
+      "Help someone remotely or reach your own PC from anywhere."
+    ]
+  },
+  "OpenWhisperSystems.Signal": {
+    "ar": [
+      "برنامج مراسلة مشفّرة بالكامل.",
+      "رسائل ومكالمات مشفّرة من طرف إلى طرف، لا يقرؤها أحد غيرك."
+    ],
+    "en": [
+      "End-to-end encrypted messenger.",
+      "Private messages and calls that only you and the recipient can read."
+    ]
+  },
+  "SyncTrayzor.SyncTrayzor": {
+    "ar": [
+      "Syncthing لمزامنة الملفات بين أجهزتك.",
+      "يزامن المجلدات بين الحاسوب المكتبي والمحمول والهاتف مباشرة دون سحابة."
+    ],
+    "en": [
+      "Syncthing for syncing files between your devices.",
+      "Sync folders directly between PCs and phones — no cloud involved."
+    ]
+  },
+  "Telegram.TelegramDesktop": {
+    "ar": [
+      "برنامج تيليجرام للحاسوب.",
+      "رسائل ومجموعات وقنوات وإرسال ملفات كبيرة."
+    ],
+    "en": [
+      "Telegram for desktop.",
+      "Messages, groups, channels and large file sharing."
+    ]
+  },
+  "TorProject.TorBrowser": {
+    "ar": [
+      "متصفح Tor للتصفح المجهول الهوية.",
+      "يخفي موقعك وهويتك، ويوصلك إلى المواقع المحجوبة."
+    ],
+    "en": [
+      "Tor Browser for anonymous browsing.",
+      "Hides your location and identity and bypasses censorship."
+    ]
+  },
+  "WireGuard.WireGuard": {
+    "ar": [
+      "برنامج VPN سريع وآمن.",
+      "تتصل بشبكة عملك أو منزلك أو بخادم VPN بإعدادات بسيطة."
+    ],
+    "en": [
+      "Fast, secure VPN client.",
+      "Connect to your work, home or VPN server with simple configs."
+    ]
+  },
+  "WiresharkFoundation.Wireshark": {
+    "ar": [
+      "برنامج لتحليل الشبكات.",
+      "يعرض كل الحزم الصادرة والواردة، وهو مفيد لحل مشكلات الشبكة وتعلّمها."
+    ],
+    "en": [
+      "Network protocol analyzer.",
+      "Shows every packet on the network — for troubleshooting and learning."
+    ]
+  },
+  "AnyDesk.AnyDesk": {
+    "ar": [
+      "برنامج للتحكم عن بُعد.",
+      "تدخل إلى أي جهاز وتساعد صاحبه بسرعة، ومجاني للاستخدام الشخصي."
+    ],
+    "en": [
+      "Remote desktop app.",
+      "Quickly access and support another PC; free for personal use."
+    ]
+  },
+  "Discord.Discord": {
+    "ar": [
+      "برنامج للمجتمعات والدردشة الصوتية.",
+      "خوادم ومجموعات ومكالمات صوت وفيديو ومشاركة الشاشة."
+    ],
+    "en": [
+      "Communities and voice chat.",
+      "Servers, groups, voice/video calls and screen sharing."
+    ]
+  },
+  "Google.GoogleDrive": {
+    "ar": [
+      "برنامج جوجل درايف للحاسوب.",
+      "تظهر ملفاتك على جوجل درايف كقرص على جهازك وتتزامن تلقائيًا."
+    ],
+    "en": [
+      "Google Drive for desktop.",
+      "Your Drive appears as a disk on your PC and syncs automatically."
+    ]
+  },
+  "Bitwarden.Bitwarden": {
+    "ar": [
+      "مدير كلمات مرور يتزامن على جميع أجهزتك.",
+      "يحفظ كلمات مرورك مشفّرة لتجدها على الهاتف والحاسوب والمتصفح."
+    ],
+    "en": [
+      "Password manager that syncs across devices.",
+      "Encrypted passwords available on phone, PC and browser."
+    ]
+  },
+  "BleachBit.BleachBit": {
+    "ar": [
+      "برنامج لتنظيف الجهاز.",
+      "يحذف الملفات المؤقتة والذاكرة المؤقتة وسجل التصفح ويوفّر المساحة."
+    ],
+    "en": [
+      "System cleaner.",
+      "Removes temp files, caches and browsing history to free space."
+    ]
+  },
+  "Cryptomator.Cryptomator": {
+    "ar": [
+      "تشفير الملفات قبل رفعها إلى السحابة.",
+      "تنشئ خزنة مشفّرة داخل Google Drive أو Dropbox لا يقرؤها أحد غيرك."
+    ],
+    "en": [
+      "Encrypts files before they go to the cloud.",
+      "Creates an encrypted vault inside Google Drive or Dropbox only you can read."
+    ]
+  },
+  "GnuPG.Gpg4win": {
+    "ar": [
+      "أدوات لتشفير الرسائل والملفات وتوقيعها (PGP).",
+      "تشفّر الملفات وتوقّعها رقميًا، وتتحقق من توقيع الملفات التي تنزّلها."
+    ],
+    "en": [
+      "Email and file encryption and signing (PGP).",
+      "Encrypt and sign files and verify signatures of downloads."
+    ]
+  },
+  "Safing.Portmaster": {
+    "ar": [
+      "برنامج لمراقبة اتصالات البرامج.",
+      "يعرض الجهات التي يتصل بها كل برنامج على الإنترنت، ويمنع المتتبعين والإعلانات."
+    ],
+    "en": [
+      "Network monitor and privacy firewall.",
+      "Shows which app talks to whom and blocks trackers and ads."
+    ]
+  },
+  "Sandboxie.Plus": {
+    "ar": [
+      "تشغيل البرامج في بيئة معزولة.",
+      "تجرّب برنامجًا لا تثق به دون أن يؤثر على جهازك."
+    ],
+    "en": [
+      "Runs programs in an isolated sandbox.",
+      "Try untrusted software without letting it change your system."
+    ]
+  },
+  "Henry++.simplewall": {
+    "ar": [
+      "جدار حماية بسيط.",
+      "تتحكم في البرامج المسموح لها بالاتصال بالإنترنت والممنوعة منه."
+    ],
+    "en": [
+      "Simple firewall.",
+      "Decide which programs are allowed to access the internet."
+    ]
+  },
+  "IDRIX.VeraCrypt": {
+    "ar": [
+      "برنامج لتشفير الأقراص وذاكرات USB.",
+      "تشفّر قرصًا أو ذاكرة USB بالكامل، أو تنشئ خزنة مشفّرة بكلمة مرور."
+    ],
+    "en": [
+      "Disk encryption software.",
+      "Encrypt whole drives, USB sticks or create password-protected vaults."
+    ]
+  },
+  "OO-Software.ShutUp10": {
+    "ar": [
+      "التحكم في خصوصية ويندوز.",
+      "توقف التتبع والإعلانات وإرسال البيانات إلى مايكروسوفت بنقرات بسيطة."
+    ],
+    "en": [
+      "Windows privacy settings tool.",
+      "Turn off tracking, ads and telemetry with a few clicks."
+    ]
+  },
+  "Balena.Etcher": {
+    "ar": [
+      "كتابة ملفات ISO على ذاكرة USB.",
+      "تنشئ ذاكرة إقلاع للينكس أو Raspberry Pi بخطوتين، ويتحقق من سلامة الكتابة."
+    ],
+    "en": [
+      "Flash ISO images to USB drives.",
+      "Create bootable Linux or Raspberry Pi media in two steps, with verification."
+    ]
+  },
+  "Klocman.BulkCrapUninstaller": {
+    "ar": [
+      "إزالة برامج كثيرة دفعة واحدة.",
+      "يحذف البرامج التي لا تحتاجها وبقاياها، حتى البرامج المستعصية."
+    ],
+    "en": [
+      "Bulk program uninstaller.",
+      "Remove many programs and their leftovers at once, even stubborn ones."
+    ]
+  },
+  "CrystalDewWorld.CrystalDiskInfo": {
+    "ar": [
+      "فحص صحة القرص الصلب و SSD.",
+      "يعرض حالة القرص وحرارته وينبّهك قبل أن يتعطل."
+    ],
+    "en": [
+      "HDD and SSD health monitor.",
+      "Shows drive health and temperature and warns before failure."
+    ]
+  },
+  "CrystalDewWorld.CrystalDiskMark": {
+    "ar": [
+      "قياس سرعة القرص الصلب و SSD.",
+      "تعرف سرعة القراءة والكتابة الفعلية للقرص أو ذاكرة USB."
+    ],
+    "en": [
+      "Drive speed benchmark.",
+      "Measure real read and write speeds of drives and USB sticks."
+    ]
+  },
+  "alexx2000.DoubleCommander": {
+    "ar": [
+      "مدير ملفات بلوحتين.",
+      "تنقل الملفات وتنسخها وتقارنها بين مجلدين متجاورين بسرعة."
+    ],
+    "en": [
+      "Dual-pane file manager.",
+      "Move, copy and compare files between two side-by-side folders."
+    ]
+  },
+  "File-New-Project.EarTrumpet": {
+    "ar": [
+      "التحكم في صوت كل برنامج على حدة.",
+      "من أيقونة الصوت ترفع صوت كل برنامج أو تخفضه، وتغيّر السماعات بسهولة."
+    ],
+    "en": [
+      "Per-app volume control.",
+      "Adjust each app's volume and switch output devices from the tray."
+    ]
+  },
+  "Rem0o.FanControl": {
+    "ar": [
+      "التحكم في سرعة المراوح.",
+      "تضبط المراوح حسب الحرارة، فيصبح الجهاز أهدأ أو أبرد."
+    ],
+    "en": [
+      "Fan speed controller.",
+      "Set fan curves by temperature for a quieter or cooler PC."
+    ]
+  },
+  "FilesCommunity.Files": {
+    "ar": [
+      "مدير ملفات حديث بتبويبات.",
+      "بديل عن مستكشف ويندوز بتبويبات ولوحتين ومعاينة للملفات."
+    ],
+    "en": [
+      "Modern tabbed file manager.",
+      "An Explorer alternative with tabs, dual panes and file previews."
+    ]
+  },
+  "Flow-Launcher.Flow-Launcher": {
+    "ar": [
+      "تشغيل أي برنامج أو ملف بكتابة اسمه.",
+      "اضغط Alt+Space واكتب، فيفتح لك البرامج والملفات والحسابات والبحث بسرعة."
+    ],
+    "en": [
+      "Launch apps and files by typing.",
+      "Press Alt+Space and type to open apps, files, calculations and searches."
+    ]
+  },
+  "Open-Shell.Open-Shell-Menu": {
+    "ar": [
+      "قائمة ابدأ كلاسيكية.",
+      "تعيد قائمة ابدأ بشكل ويندوز 7 إذا لم ترتح للقائمة الجديدة."
+    ],
+    "en": [
+      "Classic Start menu.",
+      "Brings back a Windows 7-style Start menu."
+    ]
+  },
+  "Rufus.Rufus": {
+    "ar": [
+      "إنشاء ذاكرة USB قابلة للإقلاع.",
+      "يكتب ملف ISO على ذاكرة USB لتثبيت ويندوز أو لينكس منها."
+    ],
+    "en": [
+      "Bootable USB creator.",
+      "Write a Windows or Linux ISO to a USB stick to install from."
+    ]
+  },
+  "GlennDelahoy.SnappyDriverInstallerOrigin": {
+    "ar": [
+      "مثبِّت للتعريفات.",
+      "يجد التعريفات الناقصة ويثبّتها. استخدم زر «تعريفات الشبكة والصوت» ليعمل دون إنترنت."
+    ],
+    "en": [
+      "Driver installer.",
+      "Finds and installs missing drivers. Use the “Network & sound drivers” button to work offline."
+    ]
+  },
+  "WinsiderSS.SystemInformer": {
+    "ar": [
+      "مدير مهام متقدم (اسمه السابق Process Hacker).",
+      "ترى ما تفعله كل عملية، وتغلق البرامج المعلّقة والبرمجيات الخبيثة المختبئة."
+    ],
+    "en": [
+      "Advanced task manager (formerly Process Hacker).",
+      "Inspect every process and kill hung or hidden programs."
+    ]
+  },
+  "xanderfrangos.twinkletray": {
+    "ar": [
+      "التحكم في سطوع الشاشة.",
+      "تغيّر سطوع شاشة الحاسوب والشاشات الخارجية من شريط المهام."
+    ],
+    "en": [
+      "Monitor brightness control.",
+      "Adjust brightness of laptop and external monitors from the taskbar."
+    ]
+  },
+  "Devolutions.UniGetUI": {
+    "ar": [
+      "واجهة رسومية لتحديث جميع البرامج.",
+      "تعرض البرامج التي لها تحديثات وتحدّثها كلها بضغطة (يحتاج إلى الإنترنت)."
+    ],
+    "en": [
+      "Graphical updater for all your apps.",
+      "Shows available updates and installs them in one click (needs internet)."
+    ]
+  },
+  "Ventoy.Ventoy": {
+    "ar": [
+      "ذاكرة USB تُقلع منها أكثر من ملف ISO.",
+      "تضع ملفات ISO كثيرة على ذاكرة واحدة وتختار بينها عند الإقلاع."
+    ],
+    "en": [
+      "Multi-ISO bootable USB.",
+      "Copy many ISO files to one USB and pick one at boot."
+    ]
+  },
+  "WinDirStat.WinDirStat": {
+    "ar": [
+      "تحليل مساحة القرص.",
+      "يعرض برسم ملوّن الملفات والمجلدات التي تستهلك المساحة."
+    ],
+    "en": [
+      "Disk usage analyzer.",
+      "A colorful map of which files and folders use your space."
+    ]
+  },
+  "CPUID.CPU-Z": {
+    "ar": [
+      "معلومات المعالج والذاكرة واللوحة الأم.",
+      "تعرف طراز المعالج ونوع الذاكرة وسرعتها دون فتح الجهاز."
+    ],
+    "en": [
+      "CPU, RAM and motherboard info.",
+      "Identify processor model and RAM type and speed without opening the PC."
+    ]
+  },
+  "GeekUninstaller.GeekUninstaller": {
+    "ar": [
+      "إزالة البرامج وبقاياها.",
+      "يحذف البرنامج ويبحث عن الملفات ومفاتيح السجل المتبقية بعده."
+    ],
+    "en": [
+      "Uninstaller with leftover cleanup.",
+      "Removes programs and scans for leftover files and registry entries."
+    ]
+  },
+  "TechPowerUp.GPU-Z": {
+    "ar": [
+      "معلومات بطاقة الرسوميات.",
+      "طراز البطاقة والذاكرة والحرارة والسرعة، ويكشف البطاقات المزيفة."
+    ],
+    "en": [
+      "Graphics card information.",
+      "Model, memory, temperature and clocks — also spots fake cards."
+    ]
+  },
+  "REALiX.HWiNFO": {
+    "ar": [
+      "معلومات الجهاز وحساساته كلها.",
+      "تقرير كامل عن كل قطعة، وحرارة كل شيء وجهده لحظة بلحظة."
+    ],
+    "en": [
+      "Complete hardware info and sensors.",
+      "Detailed report on every component plus live temperatures and voltages."
+    ]
+  },
+  "Microsoft.Sysinternals.Suite": {
+    "ar": [
+      "أدوات مايكروسوفت المتقدمة لفحص النظام.",
+      "Autoruns للبرامج التي تعمل مع ويندوز، و Process Explorer، وأدوات كثيرة للفنيين."
+    ],
+    "en": [
+      "Microsoft's advanced troubleshooting tools.",
+      "Autoruns, Process Explorer and dozens of tools for technicians."
+    ]
+  },
+  "CodeSector.TeraCopy": {
+    "ar": [
+      "نسخ أسرع للملفات مع التحقق.",
+      "ينسخ أسرع ويكمل عند حدوث خطأ، ويتحقق من مطابقة النسخة للأصل."
+    ],
+    "en": [
+      "Faster file copying with verification.",
+      "Copies faster, skips errors and verifies the copy matches the original."
+    ]
+  },
+  "AntibodySoftware.WizTree": {
+    "ar": [
+      "تحليل مساحة القرص في ثوانٍ.",
+      "أسرع برنامج يعرض أكبر الملفات والمجلدات على القرص."
+    ],
+    "en": [
+      "Disk space analyzer in seconds.",
+      "The fastest way to find the biggest files and folders on a drive."
+    ]
+  },
+  "Duplicati.Duplicati": {
+    "ar": [
+      "برنامج نسخ احتياطي يعمل تلقائيًا في المواعيد التي تحددها.",
+      "يحفظ ملفاتك مشفّرة على قرص خارجي أو سحابة (Google Drive و OneDrive وغيرهما)."
+    ],
+    "en": [
+      "Scheduled backup software that runs on its own.",
+      "Keeps encrypted copies of your files on an external drive or cloud storage."
+    ]
+  },
+  "freefilesync": {
+    "ar": [
+      "برنامج لمقارنة المجلدات ومزامنتها.",
+      "ينسخ مجلداتك إلى ذاكرة USB أو قرص آخر، وينقل ما تغيّر فقط فينتهي بسرعة."
+    ],
+    "en": [
+      "Folder comparison and synchronization tool.",
+      "Mirror folders to a USB or another drive, copying only what changed."
+    ]
+  },
+  "Kopia.KopiaUI": {
+    "ar": [
+      "برنامج نسخ احتياطي حديث يشفّر الملفات ويضغطها.",
+      "يأخذ نسخًا متكررة دون تكرار الملفات التي لم تتغير، ويمكنك العودة إلى أي نسخة سابقة."
+    ],
+    "en": [
+      "Modern encrypted, compressed backup tool.",
+      "Takes repeated snapshots without duplicating unchanged data; restore any past version."
+    ]
+  },
+  "CGSecurity.TestDisk": {
+    "ar": [
+      "أداتان: TestDisk تستعيد الأقسام، و PhotoRec تستعيد الملفات المحذوفة.",
+      "عندما يختفي قسم من القرص أو تُهيَّأ ذاكرة USB بالخطأ، يستعيد لك الصور والملفات."
+    ],
+    "en": [
+      "Two tools: TestDisk recovers lost partitions, PhotoRec recovers deleted files.",
+      "Rescue photos and files after a lost partition or an accidental format."
+    ]
+  },
+  "LIGHTNINGUK.ImgBurn": {
+    "ar": [
+      "برنامج لنسخ أسطوانات CD و DVD و Blu-ray.",
+      "تكتب ملف ISO على أسطوانة، أو تنشئ ملف ISO من أسطوانة لديك."
+    ],
+    "en": [
+      "CD, DVD and Blu-ray burning tool.",
+      "Burn ISO images to discs or create an ISO from a disc."
+    ]
+  },
+  "Piriform.Recuva": {
+    "ar": [
+      "برنامج لاستعادة الملفات المحذوفة بواجهة بسيطة.",
+      "إذا حذفت ملفًا من سلة المحذوفات أو من ذاكرة USB، يبحث عنه ويستعيده."
+    ],
+    "en": [
+      "Simple deleted-file recovery tool.",
+      "Finds and restores files emptied from the Recycle Bin or deleted from a USB."
+    ]
+  },
+  "Veeam.VeeamAgent": {
+    "ar": [
+      "نسخة احتياطية كاملة لويندوز والأقسام (Image).",
+      "إذا تعطل القرص أو فسد ويندوز، تعيد الجهاز كله كما كان."
+    ],
+    "en": [
+      "Full image backup of Windows and partitions.",
+      "If the drive fails or Windows breaks, restore the whole PC as it was."
+    ]
+  },
+  "KDE.KDEConnect": {
+    "ar": [
+      "ربط هاتف أندرويد بالحاسوب.",
+      "إشعارات الهاتف على الحاسوب، ونقل الملفات، وحافظة مشتركة، وتحكم عن بُعد."
+    ],
+    "en": [
+      "Connects your Android phone to your PC.",
+      "Phone notifications on the PC, file transfer, shared clipboard and remote control."
+    ]
+  },
+  "Genymobile.scrcpy": {
+    "ar": [
+      "عرض شاشة هاتف أندرويد والتحكم فيه من الحاسوب.",
+      "ترى الهاتف وتتحكم فيه بالفأرة ولوحة المفاتيح عبر الكابل أو الواي فاي."
+    ],
+    "en": [
+      "Mirror and control an Android phone from your PC.",
+      "See and control the phone with mouse and keyboard over USB or Wi-Fi."
+    ]
+  },
+  "nomic.gpt4all": {
+    "ar": [
+      "برنامج يشغّل نماذج ذكاء اصطناعي (مثل ChatGPT) على جهازك دون إنترنت.",
+      "تسأله وتكتب به وتلخّص ملفاتك وتسأل عن محتواها، وبياناتك لا تغادر جهازك."
+    ],
+    "en": [
+      "Runs AI chat models (like ChatGPT) locally on your PC, offline.",
+      "Ask questions, write, and chat with your own documents without sending data anywhere."
+    ]
+  },
+  "Jan.Jan": {
+    "ar": [
+      "تطبيق محادثة بالذكاء الاصطناعي يشبه ChatGPT ويعمل على جهازك.",
+      "تنزّل نموذجًا مرة واحدة، ثم تستخدمه دون إنترنت للكتابة والأسئلة والبرمجة."
+    ],
+    "en": [
+      "A ChatGPT-style AI chat app that runs on your own computer.",
+      "Download a model once, then use it offline for writing, questions and coding help."
+    ]
+  },
+  "ElementLabs.LMStudio": {
+    "ar": [
+      "واجهة سهلة لتنزيل نماذج الذكاء الاصطناعي المفتوحة وتشغيلها (Llama و Qwen وغيرها).",
+      "تجرّب نماذج كثيرة وتقارن بينها، وتشغّلها خادمًا محليًا لبرامجك."
+    ],
+    "en": [
+      "An easy app to download and run open AI models (Llama, Qwen and more).",
+      "Try and compare models, or serve them as a local API for your own apps."
+    ]
+  },
+  "WildfireGames.0AD": {
+    "ar": [
+      "لعبة استراتيجية حربية تاريخية.",
+      "تبني حضارة وجيشًا من الحضارات القديمة، مثل Age of Empires."
+    ],
+    "en": [
+      "Historical real-time strategy game.",
+      "Build an ancient civilization and army, similar to Age of Empires."
+    ]
+  },
+  "HeroicGamesLauncher.HeroicGamesLauncher": {
+    "ar": [
+      "مشغّل لألعاب Epic و GOG و Amazon.",
+      "تشغّل ألعابك المجانية والمشتراة دون المشغّل الرسمي الثقيل."
+    ],
+    "en": [
+      "Launcher for Epic, GOG and Amazon games.",
+      "Play your free and purchased games without the heavy official launchers."
+    ]
+  },
+  "LuantiTeam.Luanti": {
+    "ar": [
+      "لعبة عالم مكعبات مفتوح، تشبه ماينكرافت.",
+      "بناء واستكشاف وتعديلات كثيرة، ومجانية بالكامل."
+    ],
+    "en": [
+      "Open voxel sandbox game, similar to Minecraft.",
+      "Build, explore and add many mods — completely free."
+    ]
+  },
+  "OpenTTD.OpenTTD": {
+    "ar": [
+      "لعبة إدارة شركة نقل.",
+      "تبني القطارات والطرق والموانئ، وتنقل البضائع والركاب، وتحقق الأرباح."
+    ],
+    "en": [
+      "Transport company simulation game.",
+      "Build railways, roads and ports and profit from moving goods and people."
+    ]
+  },
+  "Playnite.Playnite": {
+    "ar": [
+      "مكتبة واحدة لجميع ألعابك.",
+      "تجمع ألعاب Steam و Epic و GOG وغيرها في مكان واحد."
+    ],
+    "en": [
+      "One library for all your games.",
+      "Brings Steam, Epic, GOG and more together in one place."
+    ]
+  },
+  "Libretro.RetroArch": {
+    "ar": [
+      "محاكٍ لأجهزة الألعاب القديمة.",
+      "تلعب ألعاب أتاري ونينتندو وسيجا وبلايستيشن 1 وغيرها من برنامج واحد."
+    ],
+    "en": [
+      "Emulator front-end for classic consoles.",
+      "Play Atari, Nintendo, Sega, PlayStation 1 games and more in one app."
+    ]
+  },
+  "SuperTuxKart.SuperTuxKart": {
+    "ar": [
+      "لعبة سباق سيارات كرتونية.",
+      "سباق ممتع للعائلة والأطفال، ويُلعب عبر الإنترنت أو على الجهاز نفسه."
+    ],
+    "en": [
+      "Cartoon kart racing game.",
+      "Family-friendly racing, online or split-screen on one PC."
+    ]
+  },
+  "Valve.Steam": {
+    "ar": [
+      "منصة الألعاب ومتجرها الأشهر.",
+      "تشتري ألعابك وتنزّلها وتلعب عبر الإنترنت مع أصدقائك. يحتاج إلى الإنترنت في المرة الأولى."
+    ],
+    "en": [
+      "The biggest PC game store and platform.",
+      "Buy, download and play games online with friends. Needs internet first run."
+    ]
+  },
+  "Microsoft.WindowsAppRuntime.2": {
+    "ar": [
+      "مكتبات تشغيل برامج ويندوز الحديثة (Windows App SDK).",
+      "مطلوبة لبرامج مثل Files، وتُثبَّت تلقائيًا عند الحاجة إليها."
+    ],
+    "en": [
+      "Windows App SDK runtime.",
+      "Required by apps such as Files; installed automatically when needed."
+    ]
+  },
+  "RProject.R": {
+    "ar": [
+      "لغة برمجة مخصصة للإحصاء وتحليل البيانات.",
+      "تحليل الاستبيانات والأبحاث، والرسوم البيانية، والنماذج الإحصائية."
+    ],
+    "en": [
+      "A language built for statistics and data analysis.",
+      "Survey and research analysis, charts and statistical models."
+    ]
+  },
+  "Posit.RStudio": {
+    "ar": [
+      "بيئة عمل متكاملة للغة R (تحتاج إلى تثبيت R قبلها).",
+      "تكتب كود R وترى الجداول والرسوم في الشاشة نفسها."
+    ],
+    "en": [
+      "A full workspace for the R language (needs R).",
+      "Write R code and see data and plots side by side."
+    ]
+  },
+  "Microsoft.DotNet.SDK.10": {
+    "ar": [
+      "العُدّة الرسمية من مايكروسوفت لبرمجة C#‎ و دوت نت.",
+      "تبني برامج ويندوز والمواقع وواجهات API بلغة C#‎ من سطر الأوامر أو VS Code."
+    ],
+    "en": [
+      "Microsoft's official kit for C# and .NET development.",
+      "Build desktop apps, websites and APIs in C# from the command line or VS Code."
+    ]
+  },
+  "Microsoft.Edit": {
+    "ar": [
+      "محرر نصوص صغير من مايكروسوفت يعمل داخل الطرفية.",
+      "تعدّل ملفات الإعدادات والسكربتات بسرعة دون فتح برنامج ثقيل."
+    ],
+    "en": [
+      "Microsoft's small open-source text editor for the terminal.",
+      "Quick edits to config files and scripts without leaving the terminal."
+    ]
+  },
+  "Microsoft.WSL": {
+    "ar": [
+      "نظام مايكروسوفت لتشغيل لينكس داخل ويندوز.",
+      "تشغّل أوامر لينكس وبرامجه دون جهاز آخر (التوزيعة نفسها تُنزَّل من الإنترنت)."
+    ],
+    "en": [
+      "Microsoft's Windows Subsystem for Linux.",
+      "Run Linux tools and shells inside Windows (the distro itself downloads online)."
+    ]
+  },
+  "Microsoft.PowerBI": {
+    "ar": [
+      "برنامج مايكروسوفت المجاني للتقارير ولوحات البيانات.",
+      "تحوّل جداول Excel إلى لوحات معلومات بالرسوم البيانية والمرشحات."
+    ],
+    "en": [
+      "Microsoft's free desktop app for reports and dashboards.",
+      "Turn Excel sheets into interactive dashboards with charts and filters."
+    ]
+  },
+  "Google.EarthPro": {
+    "ar": [
+      "خريطة الكرة الأرضية ثلاثية الأبعاد من جوجل.",
+      "تستكشف الأماكن، وتقيس المسافات والمساحات، وترى صورًا قديمة للمكان."
+    ],
+    "en": [
+      "Google's 3D globe for the desktop.",
+      "Explore places, measure distances and areas, view historical imagery."
+    ]
+  },
+  "Google.QuickShare": {
+    "ar": [
+      "Quick Share من جوجل لنقل الملفات دون كابل.",
+      "ترسل الصور والملفات بين هاتف أندرويد والحاسوب عبر الواي فاي والبلوتوث."
+    ],
+    "en": [
+      "Google's Quick Share for wireless file transfer.",
+      "Send photos and files between Android phones and the PC over Wi-Fi/Bluetooth."
+    ]
+  },
+  "Google.Antigravity": {
+    "ar": [
+      "محرر أكواد من جوجل فيه وكلاء ذكاء اصطناعي (يحتاج إلى الإنترنت وحساب جوجل).",
+      "تطلب ميزة أو إصلاحًا، فيكتب الذكاء الاصطناعي الكود ويجرّبه."
+    ],
+    "en": [
+      "Google's AI-agent code editor (needs internet and a Google account).",
+      "Describe a feature or fix and AI agents write and test the code."
+    ]
+  },
+  "GodotEngine.GodotEngine": {
+    "ar": [
+      "محرك ألعاب مفتوح المصدر وخفيف.",
+      "تصنع ألعابًا ثنائية وثلاثية الأبعاد وتصدّرها إلى ويندوز وأندرويد والويب."
+    ],
+    "en": [
+      "A lightweight open-source game engine.",
+      "Make 2D and 3D games and export them to Windows, Android and the web."
+    ]
+  },
+  "JetBrains.IntelliJIDEA.Community": {
+    "ar": [
+      "بيئة JetBrains الشهيرة لبرمجة Java و Kotlin (النسخة المجانية).",
+      "مشاريع Java والجامعة و Spring، مع إكمال ممتاز للكود وتتبع للأخطاء."
+    ],
+    "en": [
+      "JetBrains' IDE for Java and Kotlin (free Community edition).",
+      "Java, university and Spring projects with excellent completion and debugging."
+    ]
+  },
+  "JetBrains.PyCharm.Community": {
+    "ar": [
+      "بيئة JetBrains لبرمجة بايثون (النسخة المجانية).",
+      "مشاريع بايثون الكبيرة، مع إكمال الكود وتتبع الأخطاء والبيئات الافتراضية."
+    ],
+    "en": [
+      "JetBrains' Python IDE (free Community edition).",
+      "Larger Python projects with completion, debugging and virtual environments."
+    ]
+  },
+  "AivarAnnamaa.Thonny": {
+    "ar": [
+      "بيئة بايثون بسيطة مصممة للمبتدئين، وبايثون مضمّنة فيها.",
+      "تتعلم البرمجة وترى الكود يُنفَّذ خطوة بخطوة."
+    ],
+    "en": [
+      "A simple Python IDE for beginners, Python included.",
+      "Learn programming and watch code run step by step."
+    ]
+  },
+  "Anaconda.Miniconda3": {
+    "ar": [
+      "بايثون مع مدير البيئات conda.",
+      "تنشئ بيئات منفصلة لمشاريع علوم البيانات والذكاء الاصطناعي."
+    ],
+    "en": [
+      "Python with the conda environment manager.",
+      "Separate environments for data-science and AI projects."
+    ]
+  },
+  "Oracle.MySQLWorkbench": {
+    "ar": [
+      "الأداة الرسمية من MySQL لإدارة قواعد البيانات.",
+      "تكتب الاستعلامات، وتصمم الجداول بالرسم، وتأخذ نسخًا احتياطية."
+    ],
+    "en": [
+      "The official MySQL database tool.",
+      "Run queries, design tables visually and back up databases."
+    ]
+  },
+  "PostgreSQL.pgAdmin": {
+    "ar": [
+      "أداة الإدارة الرسمية لـ PostgreSQL.",
+      "تتصفح الجداول وتكتب الاستعلامات وتدير الخادم."
+    ],
+    "en": [
+      "The official PostgreSQL admin tool.",
+      "Browse tables, run queries and manage the server."
+    ]
+  },
+  "MongoDB.Compass.Full": {
+    "ar": [
+      "الواجهة الرسمية لقواعد بيانات MongoDB.",
+      "تتصفح المستندات وتكتب الاستعلامات وتحلل البيانات."
+    ],
+    "en": [
+      "The official GUI for MongoDB.",
+      "Browse documents, build queries and analyze data."
+    ]
+  },
+  "LeNgocKhoa.Laragon": {
+    "ar": [
+      "بيئة جاهزة فيها Apache و PHP و MySQL.",
+      "تشغّل مواقع PHP و Laravel على جهازك بضغطة واحدة."
+    ],
+    "en": [
+      "A ready PHP stack with Apache, PHP and MySQL.",
+      "Run PHP and Laravel sites locally with one click."
+    ]
+  },
+  "WerWolv.ImHex": {
+    "ar": [
+      "محرر Hex حديث لفحص الملفات من الداخل.",
+      "تحليل صيغ الملفات، والهندسة العكسية، وإصلاح الملفات التالفة."
+    ],
+    "en": [
+      "A modern hex editor for reverse engineers.",
+      "Inspect file formats, reverse engineering and repairing broken files."
+    ]
+  },
+  "MHNexus.HxD": {
+    "ar": [
+      "محرر Hex خفيف وسريع.",
+      "تفتح أي ملف أو قرص، وتعدّل البايتات، وتقارن الملفات."
+    ],
+    "en": [
+      "A fast, lightweight hex editor.",
+      "Open any file or disk, edit bytes and compare files."
+    ]
+  },
+  "Eugeny.Tabby": {
+    "ar": [
+      "طرفية حديثة فيها SSH و Serial.",
+      "تتصل بالخوادم وتحفظ الاتصالات وتفتح تبويبات كثيرة."
+    ],
+    "en": [
+      "A modern terminal with SSH and serial support.",
+      "Connect to servers, save connections and work in many tabs."
+    ]
+  },
+  "Obsidian.Obsidian": {
+    "ar": [
+      "برنامج ملاحظات يحفظ كل شيء ملفاتٍ على جهازك.",
+      "تنظّم المذاكرة والأفكار والمشاريع، وتربط الملاحظات ببعضها."
+    ],
+    "en": [
+      "A note-taking app that keeps everything as local files.",
+      "Organize study notes, ideas and projects with linked notes."
+    ]
+  },
+  "JGraph.Draw": {
+    "ar": [
+      "draw.io لرسم المخططات دون إنترنت.",
+      "مخططات انسيابية، وهياكل تنظيمية، ومخططات للشبكات وقواعد البيانات."
+    ],
+    "en": [
+      "draw.io diagrams, fully offline.",
+      "Flowcharts, org charts, network and database diagrams."
+    ]
+  },
+  "EDRLab.Thorium": {
+    "ar": [
+      "قارئ كتب إلكترونية EPUB مفتوح المصدر.",
+      "تقرأ الكتب العربية والإنجليزية، مع القراءة الصوتية وخيارات تسهيل الوصول."
+    ],
+    "en": [
+      "An open-source EPUB e-book reader.",
+      "Read Arabic and English e-books, with read-aloud and accessibility."
+    ]
+  },
+  "OpenEducationFoundation.OpenBoard": {
+    "ar": [
+      "سبورة إلكترونية للشرح.",
+      "تشرح وتكتب على الشاشة أو جهاز العرض، وتسجّل الدرس."
+    ],
+    "en": [
+      "An interactive whiteboard for teaching.",
+      "Teach and write on screen or a projector, and record the lesson."
+    ]
+  },
+  "OpenChemistry.Avogadro2": {
+    "ar": [
+      "برنامج لرسم الجزيئات والتراكيب الكيميائية.",
+      "تبني الجزيئات وتراها ثلاثية الأبعاد لمذاكرة الكيمياء والأبحاث."
+    ],
+    "en": [
+      "A molecule editor and 3D viewer.",
+      "Build and view molecules in 3D for chemistry study and research."
+    ]
+  },
+  "KDE.digiKam": {
+    "ar": [
+      "برنامج احترافي لتنظيم آلاف الصور.",
+      "تصنيف حسب الوجوه والأماكن والتواريخ، وتعديلات سريعة، ودعم لصيغة RAW."
+    ],
+    "en": [
+      "A professional photo library manager.",
+      "Sort by faces, places and dates, quick edits and RAW support."
+    ]
+  },
+  "Pencil2D.Pencil": {
+    "ar": [
+      "برنامج بسيط للرسوم المتحركة اليدوية.",
+      "ترسم إطارًا بإطار وتصنع رسومًا متحركة قصيرة."
+    ],
+    "en": [
+      "A simple hand-drawn 2D animation app.",
+      "Draw frame by frame and make short cartoons."
+    ]
+  },
+  "FontForge.FontForge": {
+    "ar": [
+      "محرر خطوط مفتوح المصدر.",
+      "تصمم خطًّا عربيًا أو لاتينيًا، أو تعدّل خطًّا موجودًا."
+    ],
+    "en": [
+      "An open-source font editor.",
+      "Design Arabic or Latin fonts, or modify existing ones."
+    ]
+  },
+  "MediaArea.MediaInfo.GUI": {
+    "ar": [
+      "يعرض كل تفاصيل ملف الفيديو أو الصوت.",
+      "تعرف برنامج الترميز والدقة ومعدل البت قبل التحويل أو الرفع."
+    ],
+    "en": [
+      "Shows every technical detail of a media file.",
+      "Check codec, resolution and bitrate before converting or uploading."
+    ]
+  },
+  "PaulPacifico.ShutterEncoder": {
+    "ar": [
+      "محوّل فيديو وصوت مبني على FFmpeg بواجهة سهلة.",
+      "تضغط الفيديو، وتغيّر صيغته، وتقصه، وتدمج الترجمة فيه."
+    ],
+    "en": [
+      "An FFmpeg-based video and audio converter with an easy UI.",
+      "Compress, convert, trim and burn in subtitles."
+    ]
+  },
+  "AnalogDevices.LTspice": {
+    "ar": [
+      "برنامج مجاني لمحاكاة الدوائر من Analog Devices.",
+      "ترسم الدائرة وترى الجهود والتيارات قبل تنفيذها."
+    ],
+    "en": [
+      "Free circuit simulator from Analog Devices.",
+      "Draw a circuit and see voltages and currents before building it."
+    ]
+  },
+  "Prusa3D.PrusaSlicer": {
+    "ar": [
+      "برنامج Slicer للطابعات ثلاثية الأبعاد.",
+      "تحوّل النموذج STL إلى ملف G-code جاهز للطباعة."
+    ],
+    "en": [
+      "A slicer for 3D printers.",
+      "Turn STL models into ready-to-print G-code."
+    ]
+  },
+  "SoftFever.OrcaSlicer": {
+    "ar": [
+      "برنامج Slicer مفتوح المصدر لطابعات كثيرة (Bambu و Prusa و Creality).",
+      "إعدادات متقدمة ومعايرة للطابعة وتجهيز للطباعة."
+    ],
+    "en": [
+      "An open-source slicer for many printers (Bambu, Prusa, Creality).",
+      "Advanced settings, printer calibration and print preparation."
+    ]
+  },
+  "Vivaldi.Vivaldi": {
+    "ar": [
+      "متصفح مبني على Chromium وغني بالأدوات.",
+      "تبويبات متجاورة، وحاجب إعلانات، وبريد وتقويم داخل المتصفح."
+    ],
+    "en": [
+      "A feature-packed Chromium-based browser.",
+      "Tab tiling, built-in ad blocker, mail and calendar."
+    ]
+  },
+  "OpenVPNTechnologies.OpenVPN": {
+    "ar": [
+      "برنامج OpenVPN الرسمي.",
+      "تتصل بشبكة العمل أو بأي شبكة VPN بملف من نوع ovpn."
+    ],
+    "en": [
+      "The official OpenVPN client.",
+      "Connect to work or any VPN with an .ovpn profile."
+    ]
+  },
+  "QL-Win.QuickLook": {
+    "ar": [
+      "معاينة سريعة للملفات كما في نظام ماك.",
+      "حدّد ملفًا واضغط Space لتراه دون فتح برنامجه."
+    ],
+    "en": [
+      "Mac-style quick file preview.",
+      "Select a file and press Space to preview it without opening an app."
+    ]
+  },
+  "CPUID.HWMonitor": {
+    "ar": [
+      "يعرض حرارة الجهاز وجهده وسرعة مراوحه.",
+      "تعرف إن كان المعالج أو بطاقة الرسوميات يسخن."
+    ],
+    "en": [
+      "Shows temperatures, voltages and fan speeds.",
+      "Spot an overheating CPU or graphics card."
+    ]
+  },
+  "Guru3D.Afterburner": {
+    "ar": [
+      "MSI Afterburner للتحكم في بطاقة الرسوميات.",
+      "تراقب الأداء في الألعاب، وتتحكم في المراوح وسرعة البطاقة."
+    ],
+    "en": [
+      "MSI Afterburner graphics card control.",
+      "Monitor in-game performance and control fans and clocks."
+    ]
+  },
+  "Wagnardsoft.DisplayDriverUninstaller": {
+    "ar": [
+      "يزيل تعريف بطاقة الرسوميات بكل بقاياه.",
+      "قبل تثبيت تعريف جديد عندما تظهر مشكلات في الشاشة."
+    ],
+    "en": [
+      "Completely removes graphics drivers.",
+      "Clean up before installing a new driver when the display misbehaves."
+    ]
+  },
+  "Rainmeter.Rainmeter": {
+    "ar": [
+      "برنامج لإضافة أدوات وتصاميم على سطح المكتب.",
+      "ساعة، وطقس، واستهلاك الجهاز، وسمات كاملة."
+    ],
+    "en": [
+      "Desktop widgets and skins.",
+      "Clocks, weather, system meters and complete themes."
+    ]
+  },
+  "CharlesMilette.TranslucentTB": {
+    "ar": [
+      "يجعل شريط المهام شفافًا أو ضبابيًا.",
+      "مظهر أنظف لسطح المكتب."
+    ],
+    "en": [
+      "Makes the taskbar transparent or blurred.",
+      "A cleaner-looking desktop."
+    ]
+  },
+  "RamenSoftware.Windhawk": {
+    "ar": [
+      "متجر لتعديلات صغيرة على ويندوز.",
+      "تعيد مميزات قديمة، أو تغيّر شكل شريط المهام وقائمة ابدأ."
+    ],
+    "en": [
+      "A store of small Windows mods.",
+      "Bring back old features or restyle the taskbar and Start menu."
+    ]
+  },
+  "Greenshot.Greenshot": {
+    "ar": [
+      "برنامج خفيف للقطات الشاشة.",
+      "تصوّر جزءًا من الشاشة وتكتب عليه أو تخفي بيانات قبل إرساله."
+    ],
+    "en": [
+      "A lightweight screenshot tool.",
+      "Capture part of the screen, annotate it or blur details before sharing."
+    ]
+  },
+  "OO-Software.AppBuster": {
+    "ar": [
+      "يزيل تطبيقات ويندوز المرفقة مع النظام.",
+      "تحذف التطبيقات التي لا تحتاجها من نسخة ويندوز جديدة."
+    ],
+    "en": [
+      "Removes apps bundled with Windows.",
+      "Strip unneeded built-in apps from a fresh Windows."
+    ]
+  },
+  "Rclone.Rclone": {
+    "ar": [
+      "أداة سطر أوامر تتعامل مع أكثر من 70 خدمة تخزين سحابي.",
+      "نسخ احتياطي ومزامنة مع Google Drive و OneDrive وغيرهما."
+    ],
+    "en": [
+      "A command-line tool for 70+ cloud storage services.",
+      "Back up and sync with Google Drive, OneDrive and more."
+    ]
+  },
+  "Samsung.SmartSwitch": {
+    "ar": [
+      "برنامج سامسونج الرسمي للهواتف.",
+      "تأخذ نسخة احتياطية من هاتفك وتستعيدها، أو تنقل بياناتك إلى هاتف جديد."
+    ],
+    "en": [
+      "Samsung's official phone companion.",
+      "Back up and restore your phone, or move to a new one."
+    ]
+  },
+  "Apple.iTunes": {
+    "ar": [
+      "برنامج أبل لإدارة الآيفون والآيباد.",
+      "نسخة احتياطية للآيفون، وتحديثه، ونقل الملفات والأغاني."
+    ],
+    "en": [
+      "Apple's iPhone and iPad manager.",
+      "Back up and update an iPhone, and transfer files and music."
+    ]
+  },
+  "Wesnoth.BattleForWesnoth": {
+    "ar": [
+      "لعبة استراتيجية خيالية مفتوحة المصدر.",
+      "حملات طويلة، ولعب ضد الحاسوب أو ضد أصدقائك."
+    ],
+    "en": [
+      "An open-source turn-based fantasy strategy game.",
+      "Long campaigns, play against the AI or friends."
+    ]
+  },
+  "Google.Chrome.Canary": {
+    "ar": [
+      "النسخة التجريبية اليومية من متصفح كروم.",
+      "لتجربة ميزات كروم الجديدة قبل صدورها، وليست للاستخدام اليومي."
+    ],
+    "en": [
+      "The daily test build of Chrome.",
+      "To try new Chrome features early; not for everyday use."
+    ]
+  }
+}

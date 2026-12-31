@@ -1,0 +1,6 @@
+# A Windows project: every text file keeps Windows line ends,
+# in a clone and in the ZIP that GitHub serves.
+* text=auto eol=crlf
+*.png binary
+*.ico binary
+*.ttf binary

@@ -1,0 +1,95 @@
+#requires -Version 7
+# Writes docs\اقرأني.html on the disc: how to use it, and every program with its license and official site.
+param([Parameter(Mandatory)][string]$Catalog, [Parameter(Mandatory)][string]$Out)
+$ErrorActionPreference = 'Stop'
+$c = Get-Content -Raw $Catalog | ConvertFrom-Json -AsHashtable
+function Enc([string]$s) { [System.Net.WebUtility]::HtmlEncode($s) }
+function Size($b) { if (-not $b) { '' } elseif ($b -ge 1GB) { '{0:0.0} GB' -f ($b / 1GB) } else { '{0:0} MB' -f [Math]::Max(1, $b / 1MB) } }
+
+$onDisc = @($c.programs | Where-Object onDisc).Count
+$sections = foreach ($pg in $c.pages) {
+    $rows = $c.programs | Where-Object { $_.pages -contains $pg.id } |
+        Sort-Object @{ e = { if ($_.licenseType -eq 'oss') { 0 } else { 1 } } }, order | ForEach-Object {
+            $badge = if ($_.licenseType -eq 'oss') { '<span class="b oss">مفتوح المصدر</span>' } else { '<span class="b free">مجاني</span>' }
+            $where = if ($_.onDisc) { 'على الأسطوانة' } else { '<span class="dl">يُنزَّل عند التثبيت</span>' }
+            $site = if ($_.homepage) { "<a href=""$(Enc $_.homepage)"">الموقع الرسمي</a>" } else { '' }
+            $lic = if ($_.licenseUrl) { "<a href=""$(Enc $_.licenseUrl)"">$(Enc $_.license)</a>" } else { Enc $_.license }
+            "<tr><td dir=""ltr"" class=""n"">$(Enc $_.name)</td><td>$(Enc $_.description.ar)</td><td>$badge $lic</td><td dir=""ltr"">$(Enc $_.version)</td><td>$(Size $_.size)</td><td>$where</td><td>$site</td></tr>"
+        }
+    @"
+<h2 id="$($pg.id)">$($pg.icon) $(Enc $pg.title.ar) <small>$(Enc $pg.description.ar)</small></h2>
+<table><thead><tr><th>البرنامج</th><th>الاستخدام</th><th>الرخصة</th><th>الإصدار</th><th>الحجم</th><th>المكان</th><th></th></tr></thead><tbody>
+$($rows -join "`n")
+</tbody></table>
+"@
+}
+$toc = ($c.pages | ForEach-Object { "<a href=""#$($_.id)"">$($_.icon) $(Enc $_.title.ar)</a>" }) -join ' '
+
+$html = @"
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حقيبة البرامج الحرّة — اقرأني</title>
+<style>
+@font-face { font-family: Plex; src: url("../app/fonts/IBMPlexSansArabic-Regular.ttf"); }
+@font-face { font-family: Plex; font-weight: 700; src: url("../app/fonts/IBMPlexSansArabic-Bold.ttf"); }
+:root { --bg:#f4f6fa; --s:#fff; --t:#16202e; --m:#5b6778; --l:#dce2ea; --a:#1e4e8c; --g:#1e7f48; --gs:#ddf3e6; --bs:#e3ecf8; --am:#8a5200; }
+@media (prefers-color-scheme: dark) { :root { --bg:#10151d; --s:#18202b; --t:#e8edf4; --m:#9aa6b6; --l:#2c3746; --a:#7fb0f0; --g:#5cd08f; --gs:#183526; --bs:#1d3352; --am:#f0b455; } }
+body { font-family: Plex, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--t); margin: 0; line-height: 1.7; }
+main { max-width: 1100px; margin: auto; padding: 24px 16px 60px; }
+header { display: flex; gap: 14px; align-items: center; }
+header img { width: 56px; height: 56px; }
+h1 { margin: 0; font-size: 28px; } h2 { margin-top: 36px; font-size: 21px; } h2 small { color: var(--m); font-size: 14px; font-weight: 400; margin-inline-start: 8px; }
+.card { background: var(--s); border: 1px solid var(--l); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+.toc a { display: inline-block; margin: 4px 0 4px 10px; color: var(--a); text-decoration: none; }
+table { width: 100%; border-collapse: collapse; background: var(--s); border: 1px solid var(--l); border-radius: 10px; overflow: hidden; font-size: 14px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--l); text-align: start; vertical-align: top; }
+th { background: var(--bs); font-weight: 700; }
+td.n { font-weight: 700; text-align: left; white-space: nowrap; }
+a { color: var(--a); }
+.b { display: inline-block; border-radius: 5px; padding: 0 6px; font-size: 12px; }
+.oss { background: var(--gs); color: var(--g); } .free { background: var(--bs); color: var(--a); } .dl { color: var(--am); }
+code { background: var(--bs); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: embed; }
+.wrap { overflow-x: auto; }
+</style></head><body><main>
+<header><img src="../app/logo.png" alt=""><div><h1>حقيبة البرامج الحرّة</h1><div style="color:var(--m)">Free Toolkit · إصدار $(Enc $c.release) · $($c.programs.Count) برنامج، منها $onDisc على الأسطوانة</div></div></header>
+
+<div class="card">
+<p>أسطوانة تضم برامج <b>مجانية ومفتوحة المصدر فقط</b>، وكل ملف فيها هو النسخة <b>الرسمية</b> من موقع الشركة أو المطوّر، نُزِّل عبر WinGet وتُحقِّق منه ببصمة SHA256. لا توجد أي برامج مقرصنة أو معدَّلة.</p>
+<h3>طريقة الاستخدام</h3>
+<ol>
+<li>افتح ملف ISO بالنقر المزدوج (يفتحه ويندوز كأنه أسطوانة)، ثم شغّل <code>Start.exe</code> ووافق على صلاحيات المسؤول مرة واحدة. <b>إذا منع برنامج الحماية تشغيل Start.exe</b> (وهو إنذار كاذب لأنه غير موقّع رقميًا)، فشغّل <code>Start.cmd</code> بدلًا منه، وسيفتح البرنامج نفسه.</li>
+<li>اختر البرامج من الصفحات في الشريط الجانبي، أو اضغط زرًّا جاهزًا مثل «جهاز جديد» أو «طالب».</li>
+<li>اضغط «تثبيت المحدد». تُثبَّت البرامج واحدًا تلو الآخر <b>دون الحاجة إلى الضغط على Next</b>، ودون إنترنت.</li>
+<li>يحدّث زر «تحديث جميع البرامج» البرامجَ من مواقعها الرسمية إذا توفر الإنترنت (<code>winget upgrade --all</code>)، أو من الأسطوانة إذا لم يتوفر. والأمر نفسه موجود في <code>tools\update-all.cmd</code>.</li>
+<li>البرامج المعلَّمة بـ «يُنزَّل عند التثبيت» ليست داخل الأسطوانة: تُنزَّل من موقعها الرسمي وقت التثبيت إذا توفر الإنترنت.</li>
+</ol>
+<h3>✨ أدوات تسهّل الاختيار</h3>
+<ul>
+<li><b>المعالج:</b> يظهر عند أول تشغيل، ويمكن فتحه من زر «✨ المعالج». يطرح ثلاثة أسئلة (لمن الجهاز، وماذا ستفعل عليه، وتفضيلاتك)، ثم يحدد البرامج المناسبة لتراجعها قبل التثبيت.</li>
+<li><b>لوحة التفاصيل:</b> اضغط ⓘ على أي بطاقة لترى الوصف الكامل والإصدار والحجم والرخصة والحالة، مع أزرار التحديد والتشغيل والموقع الرسمي.</li>
+<li><b>المفضلة:</b> اضغط ☆ على أي بطاقة لإضافتها إلى صفحة «المفضلة»، وتُحفظ على الجهاز.</li>
+<li><b>البحث الفوري:</b> تظهر النتائج أثناء الكتابة مع اقتراحات أسفل خانة البحث، ويتسامح البحث مع الأخطاء الإملائية البسيطة والتشكيل والهمزات.</li>
+<li><b>عدّاد المساحة:</b> يعرض المساحة التقريبية التي تحتاجها البرامج المحددة والمساحة المتاحة، وينبّهك إذا لم تكفِ.</li>
+<li><b>متابعة التثبيت:</b> الوقت المنقضي والمتبقي، وشريط التقدم على أيقونة شريط المهام، وإشعار من ويندوز عند الانتهاء.</li>
+</ul><h3>🎒 التشغيل دون تثبيت (البرامج المحمولة)</h3>
+<p>على البرامج المحمولة زر <b>«▶ تشغيل»</b>، وكلها مجمّعة في صفحة «التشغيل دون تثبيت». يفتح هذا الزر البرنامج مباشرة دون تثبيته: لا يُنسخ إلى Program Files، ولا يُنشأ له اختصار، ولا يظهر في «إزالة البرامج». يُفكّ البرنامج في مجلد مؤقت (<code>%ProgramFiles%\FreeToolkitWork\run</code>، لا يكتب فيه إلا المسؤول، حتى لا يستبدل أحد الملفات قبل تشغيلها)، ويُحذف هذا المجلد عند إغلاق الحقيبة. بعض البرامج مثل OBS و VS Code و Krita و PortableGit معها نسخة محمولة رسمية من المطوّر داخل الأسطوانة. وبرامج أخرى مثل LibreOffice و VLC و Inkscape و Blender يُفكّ ملف تثبيتها دون تثبيت (administrative install)، ويستغرق ذلك دقيقة أو دقيقتين في المرة الأولى. أدوات سطر الأوامر (adb و ffmpeg و yt-dlp) تُفتح في نافذة أوامر جاهزة. والمجموعات التي تضم أدوات كثيرة (Sysinternals و TestDisk) يُفتح مجلدها لتختار الأداة التي تريدها.</p>
+$(if ($c.drivers) { @"
+<h3>📶 تعريفات الشبكة والصوت (دون إنترنت)</h3>
+<p>لجهاز مُثبَّت حديثًا بلا إنترنت (بطاقة الشبكة أو الواي فاي بلا تعريف) أو بلا صوت: اضغط «تعريفات الشبكة والصوت» أسفل البرنامج. سيُفتح <b>Snappy Driver Installer Origin</b> من الأسطوانة، وهو يعمل دون إنترنت. حدّد تعريفات الشبكة (LAN / WLAN) والصوت التي تظهر ناقصة واضغط «تثبيت»، ثم أعد تشغيل الجهاز إذا طُلب منك ذلك.</p>
+<p>داخل الأسطوانة $(@($c.drivers.packs).Count) حزمة تعريفات ($($c.drivers.sizeGB) GB): بطاقات الشبكة السلكية (Intel و Realtek وغيرها)، والواي فاي، والبلوتوث، والصوت (Realtek و Intel Smart Sound و Conexant و IDT و VIA و C-Media و Creative و HDMI). ويمكنك تشغيله يدويًا أيضًا من <code>$(Enc ($c.drivers.app64 -replace '/', '\'))</code>.</p>
+"@ })
+<h3>التحقق من سلامة الأسطوانة</h3>
+<p>اضغط «التحقق من سلامة الأسطوانة» داخل البرنامج، أو قارن أي ملف بنفسك بالبصمة الموجودة في <code>SHA256SUMS.txt</code>:<br>
+<code>Get-FileHash -Algorithm SHA256 "packages\7zip.7zip\..."</code></p>
+<p>يُحفظ سجل التثبيت في <code>%ProgramData%\FreeToolkit\logs</code>. والبرامج التي لا تحتاج إلى ملف تثبيت (المحمولة) تُنسخ إلى <code>%ProgramFiles%\FreeToolkit</code> ويُنشأ لها اختصار في قائمة ابدأ تحت «Free Toolkit».</p>
+<p style="color:var(--m)">لكل برنامج رخصته الخاصة (مكتوبة في الجدول ورابطها بجانبها). <span class="b oss">مفتوح المصدر</span> يعني أن كوده متاح ويمكنك توزيعه، و<span class="b free">مجاني</span> يعني أنه مجاني للاستخدام لكنه ليس مفتوح المصدر. اعتمد اختيار البرامج على قوائم <a href="https://mutaz.net/free-programs/">موقع معتز</a> و SourceForge مرجعًا، وكل التنزيلات من المصادر الرسمية.</p>
+<p style="color:var(--m)">كود الأداة وسكربت بناء الأسطوانة على GitHub: <a href="https://github.com/micro4tricks-ai/free-toolkit" dir="ltr">github.com/micro4tricks-ai/free-toolkit</a></p>
+</div>
+
+<div class="toc card">$toc</div>
+<div class="wrap">
+$($sections -join "`n")
+</div>
+</main></body></html>
+"@
+Set-Content -LiteralPath $Out -Value $html -Encoding utf8

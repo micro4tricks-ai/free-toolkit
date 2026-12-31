@@ -1,0 +1,6694 @@
+{
+  "schema": 1,
+  "name": {
+    "en": "Free Toolkit",
+    "ar": "حقيبة البرامج الحرّة"
+  },
+  "pages": [
+    {
+      "id": "essentials",
+      "icon": "🏠",
+      "title": {
+        "en": "Essentials",
+        "ar": "الأساسيات"
+      },
+      "description": {
+        "en": "First things to install on any new PC",
+        "ar": "أول ما يُثبَّت على أي جهاز جديد"
+      }
+    },
+    {
+      "id": "office",
+      "icon": "📄",
+      "title": {
+        "en": "Office & Productivity",
+        "ar": "المكتب والإنتاجية"
+      },
+      "description": {
+        "en": "For employees, writers and anyone working with files",
+        "ar": "للموظفين والكتّاب وكل من يعمل على الملفات"
+      }
+    },
+    {
+      "id": "education",
+      "icon": "🎓",
+      "title": {
+        "en": "Education & Students",
+        "ar": "التعليم والطلاب"
+      },
+      "description": {
+        "en": "For students, teachers and kids",
+        "ar": "للطلاب والمعلمين والأطفال"
+      }
+    },
+    {
+      "id": "developers",
+      "icon": "💻",
+      "title": {
+        "en": "Developers",
+        "ar": "المبرمجون"
+      },
+      "description": {
+        "en": "Languages, IDEs and databases",
+        "ar": "لغات وبيئات تطوير وقواعد بيانات"
+      }
+    },
+    {
+      "id": "designers",
+      "icon": "🎨",
+      "title": {
+        "en": "Designers",
+        "ar": "المصممون"
+      },
+      "description": {
+        "en": "Photos, vectors, painting and 3D",
+        "ar": "صور ورسم متجه ورسم وتصميم ثلاثي الأبعاد"
+      }
+    },
+    {
+      "id": "media",
+      "icon": "🎬",
+      "title": {
+        "en": "Audio, Video & Editing",
+        "ar": "الصوت والفيديو والمونتاج"
+      },
+      "description": {
+        "en": "Playback, editing, conversion and music",
+        "ar": "تشغيل ومونتاج وتحويل وموسيقى"
+      }
+    },
+    {
+      "id": "engineers",
+      "icon": "📐",
+      "title": {
+        "en": "Engineers",
+        "ar": "المهندسون"
+      },
+      "description": {
+        "en": "CAD, electronics, simulation and maps",
+        "ar": "CAD وإلكترونيات ومحاكاة وخرائط"
+      }
+    },
+    {
+      "id": "internet",
+      "icon": "🌐",
+      "title": {
+        "en": "Internet & Communication",
+        "ar": "الإنترنت والتواصل"
+      },
+      "description": {
+        "en": "Browsers, messaging, file transfer and remote control",
+        "ar": "متصفحات ومراسلة ونقل ملفات وتحكم عن بُعد"
+      }
+    },
+    {
+      "id": "security",
+      "icon": "🛡️",
+      "title": {
+        "en": "Security & Privacy",
+        "ar": "الأمان والخصوصية"
+      },
+      "description": {
+        "en": "Passwords, encryption, VPN and firewall",
+        "ar": "كلمات مرور وتشفير و VPN وجدار حماية"
+      }
+    },
+    {
+      "id": "system",
+      "icon": "🛠️",
+      "title": {
+        "en": "System & Maintenance",
+        "ar": "أدوات النظام والصيانة"
+      },
+      "description": {
+        "en": "Hardware info, cleanup and file management",
+        "ar": "معلومات الجهاز وتنظيفه وإدارة الملفات"
+      }
+    },
+    {
+      "id": "backup",
+      "icon": "💾",
+      "title": {
+        "en": "Backup & Recovery",
+        "ar": "النسخ الاحتياطي والاستعادة"
+      },
+      "description": {
+        "en": "Backup, undelete and ISO burning",
+        "ar": "نسخ احتياطي واستعادة المحذوف ونسخ ملفات ISO"
+      }
+    },
+    {
+      "id": "mobile",
+      "icon": "📱",
+      "title": {
+        "en": "Mobile",
+        "ar": "الهاتف المحمول"
+      },
+      "description": {
+        "en": "Connect your phone to your PC",
+        "ar": "ربط الهاتف بالحاسوب"
+      }
+    },
+    {
+      "id": "ai",
+      "icon": "🤖",
+      "title": {
+        "en": "Artificial Intelligence",
+        "ar": "الذكاء الاصطناعي"
+      },
+      "description": {
+        "en": "Models that run on your PC without internet",
+        "ar": "نماذج تعمل على جهازك دون إنترنت"
+      }
+    },
+    {
+      "id": "games",
+      "icon": "🎮",
+      "title": {
+        "en": "Games & Fun",
+        "ar": "الألعاب والترفيه"
+      },
+      "description": {
+        "en": "Game launchers and open-source games",
+        "ar": "منصات ألعاب وألعاب مفتوحة المصدر"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "newpc",
+      "title": {
+        "en": "New PC",
+        "ar": "جهاز جديد"
+      },
+      "pages": [
+        "essentials"
+      ]
+    },
+    {
+      "id": "employee",
+      "title": {
+        "en": "Employee",
+        "ar": "موظف"
+      },
+      "pages": [
+        "essentials",
+        "office"
+      ]
+    },
+    {
+      "id": "student",
+      "title": {
+        "en": "Student",
+        "ar": "طالب"
+      },
+      "pages": [
+        "essentials",
+        "office",
+        "education"
+      ]
+    },
+    {
+      "id": "dev",
+      "title": {
+        "en": "Developer",
+        "ar": "مبرمج"
+      },
+      "pages": [
+        "essentials",
+        "developers"
+      ]
+    },
+    {
+      "id": "design",
+      "title": {
+        "en": "Designer",
+        "ar": "مصمم"
+      },
+      "pages": [
+        "essentials",
+        "designers",
+        "media"
+      ]
+    }
+  ],
+  "buildProfiles": {
+    "basic": [
+      "essentials"
+    ],
+    "student": [
+      "essentials",
+      "office",
+      "education"
+    ],
+    "dev": [
+      "essentials",
+      "developers"
+    ],
+    "design": [
+      "essentials",
+      "designers",
+      "media"
+    ],
+    "full": [
+      "essentials",
+      "office",
+      "education",
+      "developers",
+      "designers",
+      "media",
+      "engineers",
+      "internet",
+      "security",
+      "system",
+      "backup",
+      "mobile",
+      "ai",
+      "games"
+    ]
+  },
+  "programs": [
+    {
+      "id": "Microsoft.DotNet.DesktopRuntime.10",
+      "name": ".NET Desktop Runtime 10",
+      "description": {
+        "en": null,
+        "ar": "مطلوب لبرامج دوت نت الحديثة"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "essentials"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.DotNet.DesktopRuntime.10"
+      },
+      "specVersion": "10.0.12",
+      "suggested": true,
+      "redistributable": true,
+      "order": 0
+    },
+    {
+      "id": "Microsoft.DotNet.DesktopRuntime.8",
+      "name": ".NET Desktop Runtime 8",
+      "description": {
+        "en": null,
+        "ar": "مطلوب لبرامج دوت نت"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "essentials"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.DotNet.DesktopRuntime.8"
+      },
+      "specVersion": "8.0.31",
+      "suggested": true,
+      "redistributable": true,
+      "order": 1
+    },
+    {
+      "id": "7zip.7zip",
+      "name": "7-Zip",
+      "description": {
+        "en": null,
+        "ar": "ضغط وفك جميع صيغ الأرشيف (zip و 7z و rar)"
+      },
+      "license": "LGPL-2.1",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "7zip.7zip"
+      },
+      "specVersion": "26.04",
+      "suggested": false,
+      "redistributable": true,
+      "order": 2
+    },
+    {
+      "id": "Brave.Brave",
+      "name": "Brave",
+      "description": {
+        "en": null,
+        "ar": "متصفح بحاجب إعلانات مدمج"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Brave.Brave"
+      },
+      "specVersion": "155.1.97.56",
+      "suggested": false,
+      "redistributable": true,
+      "order": 3
+    },
+    {
+      "id": "hluk.CopyQ",
+      "name": "CopyQ",
+      "description": {
+        "en": null,
+        "ar": "سجل للحافظة (النسخ واللصق)"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "hluk.CopyQ"
+      },
+      "specVersion": "17.0.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 4
+    },
+    {
+      "id": "voidtools.Everything",
+      "name": "Everything",
+      "description": {
+        "en": null,
+        "ar": "بحث فوري عن أي ملف في الجهاز"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "voidtools.Everything"
+      },
+      "specVersion": "1.4.1.1032",
+      "suggested": false,
+      "redistributable": true,
+      "order": 5
+    },
+    {
+      "id": "Mozilla.Firefox",
+      "name": "Firefox",
+      "description": {
+        "en": null,
+        "ar": "متصفح حر يحترم الخصوصية"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Mozilla.Firefox"
+      },
+      "specVersion": "157.0.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 6
+    },
+    {
+      "id": "KeePassXCTeam.KeePassXC",
+      "name": "KeePassXC",
+      "description": {
+        "en": null,
+        "ar": "خزنة كلمات مرور محلية"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KeePassXCTeam.KeePassXC"
+      },
+      "specVersion": "2.7.12",
+      "suggested": true,
+      "redistributable": true,
+      "order": 7
+    },
+    {
+      "id": "TheDocumentFoundation.LibreOffice",
+      "name": "LibreOffice",
+      "description": {
+        "en": null,
+        "ar": "حزمة مكتبية متكاملة بديلة عن أوفيس، تفتح ملفات Word و Excel"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "TheDocumentFoundation.LibreOffice"
+      },
+      "specVersion": "26.8.1.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 8,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "soffice.exe",
+        "runArgs": "-env:UserInstallation=file:///{dirUrl}/profile"
+      }
+    },
+    {
+      "id": "Notepad++.Notepad++",
+      "name": "Notepad++",
+      "description": {
+        "en": null,
+        "ar": "محرر نصوص وأكواد خفيف"
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Notepad++.Notepad++"
+      },
+      "specVersion": "8.9.8.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 9,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "notepad++.exe"
+      }
+    },
+    {
+      "id": "Rizonesoft.Notepad3",
+      "name": "Notepad3",
+      "description": {
+        "en": null,
+        "ar": "بديل أسرع للمفكرة"
+      },
+      "license": "Freeware",
+      "licenseType": "oss",
+      "pages": [
+        "essentials"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Rizonesoft.Notepad3"
+      },
+      "specVersion": "7.26.602.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 10
+    },
+    {
+      "id": "Giorgiotani.Peazip",
+      "name": "PeaZip",
+      "description": {
+        "en": null,
+        "ar": "ضغط وفك بواجهة سهلة وتشفير قوي"
+      },
+      "license": "LGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Giorgiotani.Peazip"
+      },
+      "specVersion": "11.2.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 11,
+      "portable": {
+        "resolver": "github",
+        "repo": "peazip/PeaZip",
+        "assetPattern": "^peazip_portable-[\\d.]+\\.WIN64\\.zip$",
+        "kind": "zip",
+        "runFile": "peazip.exe"
+      }
+    },
+    {
+      "id": "Microsoft.PowerToys",
+      "name": "PowerToys",
+      "description": {
+        "en": null,
+        "ar": "أدوات مايكروسوفت الإضافية لويندوز"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.PowerToys"
+      },
+      "specVersion": "0.101.2362.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 12
+    },
+    {
+      "id": "ShareX.ShareX",
+      "name": "ShareX",
+      "description": {
+        "en": null,
+        "ar": "تصوير الشاشة وتسجيلها مع أدوات تعديل"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "office",
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ShareX.ShareX"
+      },
+      "specVersion": "21.0.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 13,
+      "portable": {
+        "resolver": "github",
+        "repo": "ShareX/ShareX",
+        "assetPattern": "^ShareX-[\\d.]+-portable-x64\\.zip$",
+        "kind": "zip",
+        "runFile": "ShareX.exe"
+      }
+    },
+    {
+      "id": "SumatraPDF.SumatraPDF",
+      "name": "SumatraPDF",
+      "description": {
+        "en": null,
+        "ar": "قارئ PDF و EPUB صغير وسريع جدًا"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SumatraPDF.SumatraPDF"
+      },
+      "specVersion": "3.6.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 14
+    },
+    {
+      "id": "VideoLAN.VLC",
+      "name": "VLC",
+      "description": {
+        "en": null,
+        "ar": "مشغّل لأي صيغة فيديو أو صوت"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "VideoLAN.VLC"
+      },
+      "specVersion": "3.0.24",
+      "suggested": false,
+      "redistributable": true,
+      "order": 15,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "vlc.exe"
+      }
+    },
+    {
+      "id": "Microsoft.DirectX",
+      "name": "DirectX",
+      "description": {
+        "en": null,
+        "ar": "مكتبات الألعاب والرسوميات"
+      },
+      "license": "Proprietary (Freeware)",
+      "licenseType": "freeware",
+      "pages": [
+        "essentials",
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.DirectX"
+      },
+      "specVersion": "9.29.1974.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 16,
+      "notes": "Microsoft package (appx) of the DirectX end-user runtime"
+    },
+    {
+      "id": "SoftDeluxe.FreeDownloadManager",
+      "name": "Free Download Manager",
+      "description": {
+        "en": null,
+        "ar": "مدير تنزيلات مجاني بديل عن IDM"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "essentials",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SoftDeluxe.FreeDownloadManager"
+      },
+      "specVersion": "6.35.1.7021",
+      "suggested": false,
+      "redistributable": false,
+      "order": 17
+    },
+    {
+      "id": "Google.Chrome",
+      "name": "Google Chrome",
+      "description": {
+        "en": null,
+        "ar": "متصفح جوجل"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "essentials",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.Chrome"
+      },
+      "specVersion": "155.0.8059.40",
+      "suggested": false,
+      "redistributable": false,
+      "order": 18
+    },
+    {
+      "id": "geeksoftwareGmbH.PDF24Creator",
+      "name": "PDF24 Creator",
+      "description": {
+        "en": null,
+        "ar": "دمج ملفات PDF وتقسيمها وضغطها وتحويلها"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "essentials",
+        "office"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "geeksoftwareGmbH.PDF24Creator"
+      },
+      "specVersion": "11.30.1",
+      "suggested": false,
+      "redistributable": false,
+      "order": 19
+    },
+    {
+      "id": "Microsoft.VCRedist.2015+.x64",
+      "name": "Visual C++ Runtime x64",
+      "description": {
+        "en": null,
+        "ar": "مكتبات تشغيل تحتاجها أغلب البرامج"
+      },
+      "license": "Proprietary (Freeware)",
+      "licenseType": "freeware",
+      "pages": [
+        "essentials"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.VCRedist.2015+.x64"
+      },
+      "specVersion": "14.51.36247.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 20
+    },
+    {
+      "id": "Microsoft.VCRedist.2015+.x86",
+      "name": "Visual C++ Runtime x86",
+      "description": {
+        "en": null,
+        "ar": "مكتبات تشغيل للبرامج ذات 32 بت"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "essentials"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.VCRedist.2015+.x86"
+      },
+      "specVersion": "14.51.36247.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 21
+    },
+    {
+      "id": "calibre.calibre",
+      "name": "calibre",
+      "description": {
+        "en": null,
+        "ar": "مكتبة للكتب الإلكترونية وتحويل صيغها"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "calibre.calibre"
+      },
+      "specVersion": "9.15.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 22,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "calibre.exe"
+      }
+    },
+    {
+      "id": "Freeplane.Freeplane",
+      "name": "Freeplane",
+      "description": {
+        "en": null,
+        "ar": "خرائط ذهنية لتنظيم الأفكار والمذاكرة"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Freeplane.Freeplane"
+      },
+      "specVersion": "1.13.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 23
+    },
+    {
+      "id": "xiaoyifang.GoldenDict-ng",
+      "name": "GoldenDict-ng",
+      "description": {
+        "en": null,
+        "ar": "قاموس يعمل دون إنترنت ويدعم قواميس كثيرة"
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "xiaoyifang.GoldenDict-ng"
+      },
+      "specVersion": "26.8.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 24
+    },
+    {
+      "id": "Joplin.Joplin",
+      "name": "Joplin",
+      "description": {
+        "en": null,
+        "ar": "تدوين الملاحظات بصيغة Markdown مع المزامنة"
+      },
+      "license": "AGPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Joplin.Joplin"
+      },
+      "specVersion": "3.7.21",
+      "suggested": false,
+      "redistributable": true,
+      "order": 25
+    },
+    {
+      "id": "ksnip.ksnip",
+      "name": "ksnip",
+      "description": {
+        "en": null,
+        "ar": "لقطات شاشة مع تعليقات"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ksnip.ksnip"
+      },
+      "specVersion": "1.10.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 26
+    },
+    {
+      "id": "Logseq.Logseq",
+      "name": "Logseq",
+      "description": {
+        "en": null,
+        "ar": "ملاحظات مترابطة وتدوين يومي"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Logseq.Logseq"
+      },
+      "specVersion": "2.0.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 27
+    },
+    {
+      "id": "Cyanfish.NAPS2",
+      "name": "NAPS2",
+      "description": {
+        "en": null,
+        "ar": "المسح الضوئي للأوراق وتحويلها إلى PDF مع التعرّف على النص"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Cyanfish.NAPS2"
+      },
+      "specVersion": "8.4.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 28
+    },
+    {
+      "id": "OBSProject.OBSStudio",
+      "name": "OBS Studio",
+      "description": {
+        "en": null,
+        "ar": "تسجيل الشاشة والبث المباشر"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OBSProject.OBSStudio"
+      },
+      "specVersion": "32.2.2",
+      "suggested": false,
+      "redistributable": true,
+      "order": 29,
+      "portable": {
+        "resolver": "github",
+        "repo": "obsproject/obs-studio",
+        "assetPattern": "^OBS-Studio-[\\d.]+-Windows-x64\\.zip$",
+        "kind": "zip",
+        "runFile": "obs64.exe",
+        "markerFiles": [
+          "portable_mode.txt"
+        ]
+      }
+    },
+    {
+      "id": "ONLYOFFICE.DesktopEditors",
+      "name": "ONLYOFFICE Desktop",
+      "description": {
+        "en": null,
+        "ar": "حزمة مكتبية قريبة الشكل من مايكروسوفت أوفيس وشديدة التوافق مع ملفاته"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ONLYOFFICE.DesktopEditors"
+      },
+      "specVersion": "9.4.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 30
+    },
+    {
+      "id": "PDFsam.PDFsam",
+      "name": "PDFsam Basic",
+      "description": {
+        "en": null,
+        "ar": "دمج صفحات PDF وتقسيمها وتدويرها"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "PDFsam.PDFsam"
+      },
+      "specVersion": "6.0.6.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 31,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "pdfsam.exe"
+      }
+    },
+    {
+      "id": "Qalculate.Qalculate",
+      "name": "Qalculate!",
+      "description": {
+        "en": null,
+        "ar": "آلة حاسبة علمية متقدمة"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://github.com/Qalculate/libqalculate/releases",
+        "resolver": "github",
+        "repo": "Qalculate/libqalculate",
+        "assetPattern": "^qalculate-[\\d.]+[a-z]?-x64\\.msi$",
+        "preferLast": true,
+        "installerType": "msi",
+        "args": "/qn /norestart",
+        "wingetId": "Qalculate.Qalculate"
+      },
+      "specVersion": "5.13.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 32,
+      "detect": {
+        "displayNames": [
+          "Qalculate!"
+        ],
+        "productCodes": []
+      }
+    },
+    {
+      "id": "Scribus.Scribus",
+      "name": "Scribus",
+      "description": {
+        "en": null,
+        "ar": "تنسيق المطبوعات والمجلات، بديل عن InDesign"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Scribus.Scribus"
+      },
+      "specVersion": "1.6.6",
+      "suggested": true,
+      "redistributable": true,
+      "order": 33
+    },
+    {
+      "id": "Mozilla.Thunderbird",
+      "name": "Thunderbird",
+      "description": {
+        "en": null,
+        "ar": "برنامج بريد إلكتروني وتقويم"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Mozilla.Thunderbird"
+      },
+      "specVersion": "157.0.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 34
+    },
+    {
+      "id": "Xournal++.Xournal++",
+      "name": "Xournal++",
+      "description": {
+        "en": null,
+        "ar": "الكتابة بخط اليد على PDF والتعليق عليه"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Xournal++.Xournal++"
+      },
+      "specVersion": "1.3.8",
+      "suggested": true,
+      "redistributable": true,
+      "order": 35
+    },
+    {
+      "id": "DigitalScholar.Zotero",
+      "name": "Zotero",
+      "description": {
+        "en": null,
+        "ar": "تنظيم المراجع والأبحاث والاقتباسات"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "DigitalScholar.Zotero"
+      },
+      "specVersion": "10.0.6",
+      "suggested": true,
+      "redistributable": true,
+      "order": 36
+    },
+    {
+      "id": "Zoom.Zoom",
+      "name": "Zoom",
+      "description": {
+        "en": null,
+        "ar": "اجتماعات الفيديو"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "office",
+        "education",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Zoom.Zoom"
+      },
+      "specVersion": "7.2.48556",
+      "suggested": false,
+      "redistributable": false,
+      "order": 37
+    },
+    {
+      "id": "Anki.Anki",
+      "name": "Anki",
+      "description": {
+        "en": null,
+        "ar": "بطاقات مراجعة ذكية للحفظ والمذاكرة"
+      },
+      "license": "AGPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Anki.Anki"
+      },
+      "specVersion": "26.09.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 38
+    },
+    {
+      "id": "ArduinoSA.IDE.stable",
+      "name": "Arduino IDE",
+      "description": {
+        "en": null,
+        "ar": "برمجة الأردوينو"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "developers",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ArduinoSA.IDE.stable"
+      },
+      "specVersion": "2.3.10",
+      "suggested": false,
+      "redistributable": true,
+      "order": 39
+    },
+    {
+      "id": "Audacity.Audacity",
+      "name": "Audacity",
+      "description": {
+        "en": null,
+        "ar": "تسجيل الصوت وتحريره"
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Audacity.Audacity"
+      },
+      "specVersion": "4.0.1.262721353",
+      "suggested": false,
+      "redistributable": true,
+      "order": 40,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "Audacity*.exe"
+      }
+    },
+    {
+      "id": "BlueJTeam.BlueJ",
+      "name": "BlueJ",
+      "description": {
+        "en": null,
+        "ar": "تعليم جافا للمبتدئين"
+      },
+      "license": "GNU General Public License version 2",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "BlueJTeam.BlueJ"
+      },
+      "specVersion": "6.0.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 41
+    },
+    {
+      "id": "Celestia.Celestia",
+      "name": "Celestia",
+      "description": {
+        "en": null,
+        "ar": "رحلة في الفضاء ثلاثية الأبعاد"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Celestia.Celestia"
+      },
+      "specVersion": "1.6.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 42
+    },
+    {
+      "id": "joncampbell123.DOSBox-X",
+      "name": "DOSBox-X",
+      "description": {
+        "en": null,
+        "ar": "تشغيل ألعاب وبرامج DOS القديمة"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "joncampbell123.DOSBox-X"
+      },
+      "specVersion": "2026.10.01",
+      "suggested": true,
+      "redistributable": true,
+      "order": 43
+    },
+    {
+      "id": "Embarcadero.Dev-C++",
+      "name": "Embarcadero Dev-C++",
+      "description": {
+        "en": null,
+        "ar": "بيئة C و C++‎ خفيفة للطلاب"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Embarcadero.Dev-C++"
+      },
+      "specVersion": "6.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 44
+    },
+    {
+      "id": "KDE.GCompris",
+      "name": "GCompris",
+      "description": {
+        "en": null,
+        "ar": "أكثر من 100 نشاط تعليمي للأطفال من سن 2 إلى 10 سنوات"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KDE.GCompris"
+      },
+      "specVersion": "26.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 45
+    },
+    {
+      "id": "GNU.Octave",
+      "name": "GNU Octave",
+      "description": {
+        "en": null,
+        "ar": "حسابات رياضية وهندسية، بديل عن MATLAB"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GNU.Octave"
+      },
+      "specVersion": "11.3.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 46
+    },
+    {
+      "id": "gnuplot.gnuplot",
+      "name": "gnuplot",
+      "description": {
+        "en": null,
+        "ar": "رسم المنحنيات والبيانات"
+      },
+      "license": "Gnuplot license",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "gnuplot.gnuplot"
+      },
+      "specVersion": "6.0 patchlevel 4",
+      "suggested": false,
+      "redistributable": true,
+      "order": 47
+    },
+    {
+      "id": "FelipeEFdeCastro.Klavaro",
+      "name": "Klavaro",
+      "description": {
+        "en": null,
+        "ar": "تعلّم الكتابة على لوحة المفاتيح دون النظر إليها"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "FelipeEFdeCastro.Klavaro"
+      },
+      "specVersion": "3.13",
+      "suggested": true,
+      "redistributable": true,
+      "order": 48
+    },
+    {
+      "id": "KDE.Krita",
+      "name": "Krita",
+      "description": {
+        "en": null,
+        "ar": "الرسم الرقمي والفن التشكيلي"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KDE.Krita"
+      },
+      "specVersion": "5.3.4.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 49,
+      "portable": {
+        "resolver": "scrape",
+        "page": "https://krita.org/en/download/",
+        "linkPattern": "https://download\\.kde\\.org/stable/krita/[\\d.]+/krita-x64-[\\d.]+\\.zip",
+        "versionPattern": "krita-x64-([\\d.]+)\\.zip",
+        "sha256Suffix": true,
+        "kind": "zip",
+        "runFile": "krita.exe"
+      }
+    },
+    {
+      "id": "logisim-evolution.logisim-evolution",
+      "name": "Logisim-evolution",
+      "description": {
+        "en": null,
+        "ar": "تصميم الدوائر المنطقية ومحاكاتها"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "logisim-evolution.logisim-evolution"
+      },
+      "specVersion": "5.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 50
+    },
+    {
+      "id": "MaximaTeam.Maxima",
+      "name": "Maxima + wxMaxima",
+      "description": {
+        "en": null,
+        "ar": "الجبر والتفاضل والتكامل بالحاسوب"
+      },
+      "license": "GNU General Public License (GPL)",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MaximaTeam.Maxima"
+      },
+      "specVersion": "5.49.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 51
+    },
+    {
+      "id": "Musescore.Musescore",
+      "name": "MuseScore",
+      "description": {
+        "en": null,
+        "ar": "كتابة النوتة الموسيقية"
+      },
+      "license": "GPL-3.0 License",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Musescore.Musescore"
+      },
+      "specVersion": "4.7.5.260831071",
+      "suggested": true,
+      "redistributable": true,
+      "order": 52
+    },
+    {
+      "id": "ProcessingFoundation.Processing",
+      "name": "Processing",
+      "description": {
+        "en": null,
+        "ar": "البرمجة الإبداعية والرسوم"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ProcessingFoundation.Processing"
+      },
+      "specVersion": "4.5.7",
+      "suggested": false,
+      "redistributable": true,
+      "order": 53
+    },
+    {
+      "id": "Scilab.Scilab",
+      "name": "Scilab",
+      "description": {
+        "en": null,
+        "ar": "الحسابات العلمية والمحاكاة"
+      },
+      "license": "GPL 2.0 only",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Scilab.Scilab"
+      },
+      "specVersion": "2025.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 54
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "description": {
+        "en": null,
+        "ar": "تعليم البرمجة للأطفال"
+      },
+      "license": "Open source",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "developers"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://scratch.mit.edu/download",
+        "resolver": "direct",
+        "downloadUrl": "https://downloads.scratch.mit.edu/desktop/Scratch%20Setup.exe",
+        "installerType": "nullsoft",
+        "args": "/S /allusers"
+      },
+      "specVersion": null,
+      "suggested": false,
+      "redistributable": true,
+      "order": 55
+    },
+    {
+      "id": "Stellarium.Stellarium",
+      "name": "Stellarium",
+      "description": {
+        "en": null,
+        "ar": "قبة سماوية: النجوم والكواكب في سمائك"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Stellarium.Stellarium"
+      },
+      "specVersion": "26.3",
+      "suggested": false,
+      "redistributable": true,
+      "order": 56
+    },
+    {
+      "id": "NewBreedSoftware.TuxPaint",
+      "name": "Tux Paint",
+      "description": {
+        "en": null,
+        "ar": "برنامج رسم للأطفال"
+      },
+      "license": "GPLv2",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "NewBreedSoftware.TuxPaint"
+      },
+      "specVersion": "0.9.35",
+      "suggested": true,
+      "redistributable": true,
+      "order": 57
+    },
+    {
+      "id": "GeoGebra.Classic",
+      "name": "GeoGebra",
+      "description": {
+        "en": null,
+        "ar": "رياضيات وهندسة تفاعلية"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GeoGebra.Classic"
+      },
+      "specVersion": "6.0.931",
+      "suggested": false,
+      "redistributable": false,
+      "order": 58
+    },
+    {
+      "id": "Google.PlatformTools",
+      "name": "Android Platform Tools",
+      "description": {
+        "en": null,
+        "ar": "أدوات adb و fastboot"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "mobile"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.PlatformTools"
+      },
+      "specVersion": "37.0.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 59,
+      "install": {
+        "addToPath": true,
+        "noShortcut": true
+      }
+    },
+    {
+      "id": "AutoHotkey.AutoHotkey",
+      "name": "AutoHotkey",
+      "description": {
+        "en": null,
+        "ar": "اختصارات لوحة المفاتيح وأتمتة المهام"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "AutoHotkey.AutoHotkey"
+      },
+      "specVersion": "2.0.29",
+      "suggested": true,
+      "redistributable": true,
+      "order": 60
+    },
+    {
+      "id": "Bruno.Bruno",
+      "name": "Bruno",
+      "description": {
+        "en": null,
+        "ar": "تجربة واجهات API دون إنترنت، بديل عن Postman"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Bruno.Bruno"
+      },
+      "specVersion": "4.2.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 61
+    },
+    {
+      "id": "Kitware.CMake",
+      "name": "CMake",
+      "description": {
+        "en": null,
+        "ar": "بناء مشاريع C++‎"
+      },
+      "license": "BSD-3-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Kitware.CMake"
+      },
+      "specVersion": "4.4.4",
+      "suggested": false,
+      "redistributable": true,
+      "order": 62
+    },
+    {
+      "id": "CodeBlocks.CodeBlocks",
+      "name": "Code::Blocks",
+      "description": {
+        "en": null,
+        "ar": "بيئة تطوير C و C++‎"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CodeBlocks.CodeBlocks"
+      },
+      "specVersion": "25.03",
+      "suggested": false,
+      "redistributable": true,
+      "order": 63
+    },
+    {
+      "id": "CudaText.CudaText",
+      "name": "CudaText",
+      "description": {
+        "en": null,
+        "ar": "محرر أكواد سريع ومحمول"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CudaText.CudaText"
+      },
+      "specVersion": "1.235.1.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 64
+    },
+    {
+      "id": "DBBrowserForSQLite.DBBrowserForSQLite",
+      "name": "DB Browser for SQLite",
+      "description": {
+        "en": null,
+        "ar": "فتح ملفات SQLite وتعديلها"
+      },
+      "license": "MPL-2.0 and GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "DBBrowserForSQLite.DBBrowserForSQLite"
+      },
+      "specVersion": "3.13.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 65,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "DB Browser for SQLite.exe"
+      }
+    },
+    {
+      "id": "DBeaver.DBeaver.Community",
+      "name": "DBeaver",
+      "description": {
+        "en": null,
+        "ar": "إدارة أي قاعدة بيانات بواجهة رسومية"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "DBeaver.DBeaver.Community"
+      },
+      "specVersion": "26.2.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 66,
+      "portable": {
+        "resolver": "github",
+        "repo": "dbeaver/dbeaver",
+        "assetPattern": "^dbeaver-ce-[\\d.]+-windows-x86_64\\.zip$",
+        "kind": "zip",
+        "runFile": "dbeaver.exe"
+      }
+    },
+    {
+      "id": "DevToys-app.DevToys",
+      "name": "DevToys",
+      "description": {
+        "en": null,
+        "ar": "أدوات صغيرة للمبرمج (JSON و Base64 و Hash)"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "DevToys-app.DevToys"
+      },
+      "specVersion": "2.0-preview.9",
+      "suggested": false,
+      "redistributable": true,
+      "order": 67
+    },
+    {
+      "id": "Gyan.FFmpeg",
+      "name": "FFmpeg",
+      "description": {
+        "en": null,
+        "ar": "محرك تحويل الصوت والفيديو من سطر الأوامر"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Gyan.FFmpeg"
+      },
+      "specVersion": "9.0.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 68,
+      "install": {
+        "addToPath": true,
+        "noShortcut": true
+      }
+    },
+    {
+      "id": "Git.Git",
+      "name": "Git",
+      "description": {
+        "en": null,
+        "ar": "نظام إدارة إصدارات الأكواد"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Git.Git"
+      },
+      "specVersion": "2.55.0.5",
+      "suggested": true,
+      "redistributable": true,
+      "order": 69,
+      "portable": {
+        "resolver": "github",
+        "repo": "git-for-windows/git",
+        "assetPattern": "^PortableGit-[\\d.]+-64-bit\\.7z\\.exe$",
+        "kind": "sfx7z",
+        "runFile": "git-bash.exe"
+      }
+    },
+    {
+      "id": "GitHub.GitHubDesktop",
+      "name": "GitHub Desktop",
+      "description": {
+        "en": null,
+        "ar": "التعامل مع Git و GitHub بواجهة رسومية"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GitHub.GitHubDesktop"
+      },
+      "specVersion": "3.6.7",
+      "suggested": false,
+      "redistributable": true,
+      "order": 70
+    },
+    {
+      "id": "GoLang.Go",
+      "name": "Go",
+      "description": {
+        "en": null,
+        "ar": "لغة Go"
+      },
+      "license": "BSD-3-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GoLang.Go"
+      },
+      "specVersion": "1.27.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 71
+    },
+    {
+      "id": "HeidiSQL.HeidiSQL",
+      "name": "HeidiSQL",
+      "description": {
+        "en": null,
+        "ar": "إدارة MySQL و MariaDB و SQL Server بسهولة"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "HeidiSQL.HeidiSQL"
+      },
+      "specVersion": "12.21.0.7344",
+      "suggested": true,
+      "redistributable": true,
+      "order": 72,
+      "portable": {
+        "resolver": "github",
+        "repo": "HeidiSQL/HeidiSQL",
+        "assetPattern": "^HeidiSQL_[\\d.]+_64_Portable\\.zip$",
+        "kind": "zip",
+        "runFile": "heidisql.exe"
+      }
+    },
+    {
+      "id": "icsharpcode.ILSpy",
+      "name": "ILSpy",
+      "description": {
+        "en": null,
+        "ar": "قراءة كود برامج دوت نت"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "icsharpcode.ILSpy"
+      },
+      "specVersion": "11.1.0.9782",
+      "suggested": false,
+      "redistributable": true,
+      "order": 73
+    },
+    {
+      "id": "JRSoftware.InnoSetup",
+      "name": "Inno Setup",
+      "description": {
+        "en": null,
+        "ar": "إنشاء برامج تثبيت احترافية"
+      },
+      "license": "Inno Setup License",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "JRSoftware.InnoSetup"
+      },
+      "specVersion": "6.7.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 74
+    },
+    {
+      "id": "EclipseAdoptium.Temurin.21.JDK",
+      "name": "Java JDK 21 (Temurin)",
+      "description": {
+        "en": null,
+        "ar": "جافا مفتوحة المصدر"
+      },
+      "license": "GPL-2.0 with Classpath Exception",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "EclipseAdoptium.Temurin.21.JDK"
+      },
+      "specVersion": "21.0.12.101",
+      "suggested": false,
+      "redistributable": true,
+      "order": 75
+    },
+    {
+      "id": "KDE.Kate",
+      "name": "Kate",
+      "description": {
+        "en": null,
+        "ar": "محرر أكواد خفيف"
+      },
+      "license": "LGPL-2.1-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KDE.Kate"
+      },
+      "specVersion": "26.08.1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 76
+    },
+    {
+      "id": "Lazarus.Lazarus",
+      "name": "Lazarus",
+      "description": {
+        "en": null,
+        "ar": "برمجة باسكال بواجهات رسومية"
+      },
+      "license": "Proprietary",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Lazarus.Lazarus"
+      },
+      "specVersion": "4.8",
+      "suggested": true,
+      "redistributable": true,
+      "order": 77
+    },
+    {
+      "id": "MSYS2.MSYS2",
+      "name": "MSYS2",
+      "description": {
+        "en": null,
+        "ar": "بيئة GCC وأدوات لينكس على ويندوز"
+      },
+      "license": "BSD-3-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MSYS2.MSYS2"
+      },
+      "specVersion": "20260611",
+      "suggested": true,
+      "redistributable": true,
+      "order": 78,
+      "detect": {
+        "displayNames": [
+          "MSYS2",
+          "MSYS2 Installer"
+        ],
+        "productCodes": []
+      }
+    },
+    {
+      "id": "Oracle.MySQL",
+      "name": "MySQL",
+      "description": {
+        "en": null,
+        "ar": "قاعدة بيانات"
+      },
+      "license": "GNU General Public License version 2",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Oracle.MySQL"
+      },
+      "specVersion": "8.4.9",
+      "suggested": false,
+      "redistributable": true,
+      "order": 79,
+      "install": {
+        "needsVBScript": true
+      },
+      "notes": "Its installer uses VBScript (a Windows optional feature that newer Windows versions remove)"
+    },
+    {
+      "id": "Neovim.Neovim",
+      "name": "Neovim",
+      "description": {
+        "en": null,
+        "ar": "محرر أكواد في الطرفية"
+      },
+      "license": "Apache-2.0 AND Vim",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Neovim.Neovim"
+      },
+      "specVersion": "0.12.5",
+      "suggested": true,
+      "redistributable": true,
+      "order": 80
+    },
+    {
+      "id": "Apache.NetBeans",
+      "name": "NetBeans",
+      "description": {
+        "en": null,
+        "ar": "بيئة تطوير جافا و PHP"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Apache.NetBeans"
+      },
+      "specVersion": "25",
+      "suggested": false,
+      "redistributable": true,
+      "order": 81,
+      "requires": [
+        "EclipseAdoptium.Temurin.21.JDK"
+      ],
+      "detect": {
+        "displayNames": [
+          "Apache NetBeans IDE"
+        ],
+        "productCodes": [],
+        "paths": [
+          "%ProgramFiles%\\NetBeans-*\\netbeans\\bin\\netbeans64.exe"
+        ]
+      }
+    },
+    {
+      "id": "OpenJS.NodeJS.LTS",
+      "name": "Node.js LTS",
+      "description": {
+        "en": null,
+        "ar": "تشغيل جافاسكربت على الجهاز"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenJS.NodeJS.LTS"
+      },
+      "specVersion": "24.20.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 82,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "node.exe",
+        "console": true
+      }
+    },
+    {
+      "id": "NSIS.NSIS",
+      "name": "NSIS",
+      "description": {
+        "en": null,
+        "ar": "إنشاء برامج تثبيت (Setup)"
+      },
+      "license": "zlib/libpng, bzip2, CPLv1",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "NSIS.NSIS"
+      },
+      "specVersion": "3.13",
+      "suggested": false,
+      "redistributable": true,
+      "order": 83
+    },
+    {
+      "id": "Ollama.Ollama",
+      "name": "Ollama",
+      "description": {
+        "en": null,
+        "ar": "تشغيل نماذج الذكاء الاصطناعي على جهازك"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Ollama.Ollama"
+      },
+      "specVersion": "0.40.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 84,
+      "notes": "AI models are downloaded separately after install"
+    },
+    {
+      "id": "ShiningLight.OpenSSL.Light",
+      "name": "OpenSSL",
+      "description": {
+        "en": null,
+        "ar": "أدوات التشفير والشهادات"
+      },
+      "license": "Freeware",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ShiningLight.OpenSSL.Light"
+      },
+      "specVersion": "4.0.3",
+      "suggested": false,
+      "redistributable": true,
+      "order": 85
+    },
+    {
+      "id": "RedHat.Podman-Desktop",
+      "name": "Podman Desktop",
+      "description": {
+        "en": null,
+        "ar": "حاويات، بديل مجاني للجميع عن Docker Desktop"
+      },
+      "license": "Apache License 2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "RedHat.Podman-Desktop"
+      },
+      "specVersion": "1.29.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 86
+    },
+    {
+      "id": "PostgreSQL.PostgreSQL.17",
+      "name": "PostgreSQL 17",
+      "description": {
+        "en": null,
+        "ar": "قاعدة بيانات متقدمة"
+      },
+      "license": "PostgreSQL",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "PostgreSQL.PostgreSQL.17"
+      },
+      "specVersion": "17.11-5",
+      "suggested": false,
+      "redistributable": true,
+      "order": 87
+    },
+    {
+      "id": "Microsoft.PowerShell",
+      "name": "PowerShell 7",
+      "description": {
+        "en": null,
+        "ar": "سطر أوامر حديث"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.PowerShell"
+      },
+      "specVersion": "7.6.6.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 88
+    },
+    {
+      "id": "PuTTY.PuTTY",
+      "name": "PuTTY",
+      "description": {
+        "en": null,
+        "ar": "اتصال SSH"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "PuTTY.PuTTY"
+      },
+      "specVersion": "0.85.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 89,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "putty.exe"
+      }
+    },
+    {
+      "id": "Python.Python.3.14",
+      "name": "Python 3.14",
+      "description": {
+        "en": null,
+        "ar": "لغة بايثون"
+      },
+      "license": "PSF-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Python.Python.3.14"
+      },
+      "specVersion": "3.14.7",
+      "suggested": false,
+      "redistributable": true,
+      "order": 90
+    },
+    {
+      "id": "Rustlang.Rustup",
+      "name": "Rustup",
+      "description": {
+        "en": null,
+        "ar": "لغة Rust"
+      },
+      "license": "Apache-2.0 or MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Rustlang.Rustup"
+      },
+      "specVersion": "1.29.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 91,
+      "notes": "rustup downloads the Rust toolchain during setup (needs internet)",
+      "install": {
+        "needsInternet": true
+      }
+    },
+    {
+      "id": "TortoiseGit.TortoiseGit",
+      "name": "TortoiseGit",
+      "description": {
+        "en": null,
+        "ar": "Git من قائمة النقر بزر الفأرة الأيمن في ويندوز"
+      },
+      "license": "GPL-2.0-only",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "TortoiseGit.TortoiseGit"
+      },
+      "specVersion": "2.19.1.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 92
+    },
+    {
+      "id": "Oracle.VirtualBox",
+      "name": "VirtualBox",
+      "description": {
+        "en": null,
+        "ar": "أجهزة افتراضية"
+      },
+      "license": "GPL-3.0-only",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Oracle.VirtualBox"
+      },
+      "specVersion": "7.2.20",
+      "suggested": false,
+      "redistributable": true,
+      "order": 93
+    },
+    {
+      "id": "VSCodium.VSCodium",
+      "name": "VSCodium",
+      "description": {
+        "en": null,
+        "ar": "VS Code مفتوح المصدر دون تتبع"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "VSCodium.VSCodium"
+      },
+      "specVersion": "1.126.04524",
+      "suggested": true,
+      "redistributable": true,
+      "order": 94,
+      "portable": {
+        "resolver": "github",
+        "repo": "VSCodium/vscodium",
+        "assetPattern": "^VSCodium-win32-x64-[\\d.]+\\.zip$",
+        "kind": "zip",
+        "runFile": "VSCodium.exe",
+        "makeDirs": [
+          "data"
+        ]
+      }
+    },
+    {
+      "id": "wez.wezterm",
+      "name": "WezTerm",
+      "description": {
+        "en": null,
+        "ar": "طرفية سريعة"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "wez.wezterm"
+      },
+      "specVersion": "20240203-110809-5046fc22",
+      "suggested": false,
+      "redistributable": true,
+      "order": 95
+    },
+    {
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "description": {
+        "en": null,
+        "ar": "طرفية بتبويبات"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.WindowsTerminal"
+      },
+      "specVersion": "1.25.2733.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 96
+    },
+    {
+      "id": "WinMerge.WinMerge",
+      "name": "WinMerge",
+      "description": {
+        "en": null,
+        "ar": "مقارنة الملفات والمجلدات"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WinMerge.WinMerge"
+      },
+      "specVersion": "2.16.58.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 97
+    },
+    {
+      "id": "WinSCP.WinSCP",
+      "name": "WinSCP",
+      "description": {
+        "en": null,
+        "ar": "نقل الملفات عبر SFTP و FTP"
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WinSCP.WinSCP"
+      },
+      "specVersion": "6.5.7",
+      "suggested": false,
+      "redistributable": true,
+      "order": 98,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "WinSCP.exe"
+      }
+    },
+    {
+      "id": "x64dbg.x64dbg",
+      "name": "x64dbg",
+      "description": {
+        "en": null,
+        "ar": "تتبع البرامج وتحليلها (Debugger)"
+      },
+      "license": "GPL-3.0 (Modified)",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "x64dbg.x64dbg"
+      },
+      "specVersion": "2026.05.27",
+      "suggested": true,
+      "redistributable": true,
+      "order": 99,
+      "install": {
+        "runFile": "release/x96dbg.exe"
+      }
+    },
+    {
+      "id": "ApacheFriends.Xampp.8.2",
+      "name": "XAMPP",
+      "description": {
+        "en": null,
+        "ar": "خادم محلي (Apache و PHP و MySQL)"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ApacheFriends.Xampp.8.2"
+      },
+      "specVersion": "8.2.12-0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 100
+    },
+    {
+      "id": "ZedIndustries.Zed",
+      "name": "Zed",
+      "description": {
+        "en": null,
+        "ar": "محرر أكواد سريع جدًا"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ZedIndustries.Zed"
+      },
+      "specVersion": "1.23.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 101
+    },
+    {
+      "id": "Google.AndroidStudio",
+      "name": "Android Studio",
+      "description": {
+        "en": null,
+        "ar": "برمجة تطبيقات أندرويد"
+      },
+      "license": "Android Software Development Kit License Agreement",
+      "licenseType": "freeware",
+      "pages": [
+        "developers",
+        "mobile"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.AndroidStudio"
+      },
+      "specVersion": "2026.2.1.8",
+      "suggested": false,
+      "redistributable": false,
+      "order": 102
+    },
+    {
+      "id": "Docker.DockerDesktop",
+      "name": "Docker Desktop",
+      "description": {
+        "en": null,
+        "ar": "حاويات Docker (مجاني للأفراد)"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Docker.DockerDesktop"
+      },
+      "specVersion": "4.94.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 103,
+      "install": {
+        "sandboxUntestable": "Turns on WSL 2 / Virtual Machine Platform with DISM, which a Windows Sandbox cannot do"
+      },
+      "notes": "Turns on WSL 2 (needs virtualization in the BIOS) and asks for a restart; WSL may need the internet to update on first start"
+    },
+    {
+      "id": "Mobatek.MobaXterm",
+      "name": "MobaXterm",
+      "description": {
+        "en": null,
+        "ar": "SSH و X11 في برنامج واحد (النسخة المجانية)"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "developers",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Mobatek.MobaXterm"
+      },
+      "specVersion": "26.5.0.5542",
+      "suggested": false,
+      "redistributable": false,
+      "order": 104
+    },
+    {
+      "id": "MongoDB.Server",
+      "name": "MongoDB",
+      "description": {
+        "en": null,
+        "ar": "قاعدة بيانات NoSQL"
+      },
+      "license": "Server Side Public License (SSPL)",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MongoDB.Server"
+      },
+      "specVersion": "9.0.2",
+      "suggested": false,
+      "redistributable": false,
+      "order": 105
+    },
+    {
+      "id": "Perforce.P4Merge",
+      "name": "P4Merge",
+      "description": {
+        "en": null,
+        "ar": "مقارنة الملفات ودمجها"
+      },
+      "license": "Copyright (c) Perforce Software, Inc.",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Perforce.P4Merge"
+      },
+      "specVersion": "214.226.4565",
+      "suggested": false,
+      "redistributable": false,
+      "order": 106,
+      "detect": {
+        "displayNames": [
+          "Helix Visual Merge Tool (P4Merge)",
+          "Helix Core Apps"
+        ],
+        "productCodes": []
+      }
+    },
+    {
+      "id": "Postman.Postman",
+      "name": "Postman",
+      "description": {
+        "en": null,
+        "ar": "تجربة واجهات API"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Postman.Postman"
+      },
+      "specVersion": "12.31.6",
+      "suggested": true,
+      "redistributable": false,
+      "order": 107
+    },
+    {
+      "id": "Microsoft.VisualStudioCode",
+      "name": "VS Code",
+      "description": {
+        "en": null,
+        "ar": "محرر أكواد"
+      },
+      "license": "Microsoft Software License",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.VisualStudioCode"
+      },
+      "specVersion": "1.140.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 108,
+      "portable": {
+        "resolver": "vscode",
+        "platform": "win32-x64-archive",
+        "kind": "zip",
+        "runFile": "Code.exe",
+        "makeDirs": [
+          "data"
+        ]
+      }
+    },
+    {
+      "id": "BlenderFoundation.Blender",
+      "name": "Blender",
+      "description": {
+        "en": null,
+        "ar": "النمذجة والتحريك ثلاثي الأبعاد"
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "engineers",
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "BlenderFoundation.Blender"
+      },
+      "specVersion": "5.2.2",
+      "suggested": false,
+      "redistributable": true,
+      "order": 109,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "blender.exe"
+      }
+    },
+    {
+      "id": "SaeraSoft.CaesiumImageCompressor",
+      "name": "Caesium",
+      "description": {
+        "en": null,
+        "ar": "ضغط الصور دون فقد واضح في الجودة"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SaeraSoft.CaesiumImageCompressor"
+      },
+      "specVersion": "2.8.5",
+      "suggested": false,
+      "redistributable": true,
+      "order": 110
+    },
+    {
+      "id": "darktable.darktable",
+      "name": "darktable",
+      "description": {
+        "en": null,
+        "ar": "تحميض صور RAW، بديل عن Lightroom"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "darktable.darktable"
+      },
+      "specVersion": "5.6.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 111
+    },
+    {
+      "id": "FreeCAD.FreeCAD",
+      "name": "FreeCAD",
+      "description": {
+        "en": null,
+        "ar": "التصميم الميكانيكي ثلاثي الأبعاد"
+      },
+      "license": "LGPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "FreeCAD.FreeCAD"
+      },
+      "specVersion": "1.1.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 112,
+      "portable": {
+        "resolver": "github",
+        "repo": "FreeCAD/FreeCAD",
+        "assetPattern": "^FreeCAD_[\\d.]+-Windows-x86_64-py\\d+\\.7z$",
+        "kind": "7z",
+        "runFile": "freecad.exe"
+      }
+    },
+    {
+      "id": "GIMP.GIMP.3",
+      "name": "GIMP",
+      "description": {
+        "en": null,
+        "ar": "تحرير الصور، بديل عن فوتوشوب"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GIMP.GIMP.3"
+      },
+      "specVersion": "3.2.6.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 113
+    },
+    {
+      "id": "DuongDieuPhap.ImageGlass",
+      "name": "ImageGlass",
+      "description": {
+        "en": null,
+        "ar": "عارض صور خفيف وحديث"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "DuongDieuPhap.ImageGlass"
+      },
+      "specVersion": "10.0.906.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 114
+    },
+    {
+      "id": "ImageMagick.ImageMagick",
+      "name": "ImageMagick",
+      "description": {
+        "en": null,
+        "ar": "تحويل الصور وتعديلها بالجملة من سطر الأوامر"
+      },
+      "license": "ImageMagick",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ImageMagick.ImageMagick"
+      },
+      "specVersion": "7.1.2.31",
+      "suggested": true,
+      "redistributable": true,
+      "order": 115
+    },
+    {
+      "id": "Inkscape.Inkscape",
+      "name": "Inkscape",
+      "description": {
+        "en": null,
+        "ar": "الرسم المتجه، بديل عن Illustrator"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Inkscape.Inkscape"
+      },
+      "specVersion": "1.4.4",
+      "suggested": false,
+      "redistributable": true,
+      "order": 116,
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "inkscape.exe"
+      }
+    },
+    {
+      "id": "KDE.Kdenlive",
+      "name": "Kdenlive",
+      "description": {
+        "en": null,
+        "ar": "مونتاج فيديو احترافي"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KDE.Kdenlive"
+      },
+      "specVersion": "26.08.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 117,
+      "portable": {
+        "resolver": "kde",
+        "project": "kdenlive",
+        "assetPattern": "^kdenlive-[\\d.]+_standalone\\.exe$",
+        "kind": "sfx7z",
+        "runFile": "kdenlive.exe"
+      }
+    },
+    {
+      "id": "MyPaint.MyPaint",
+      "name": "MyPaint",
+      "description": {
+        "en": null,
+        "ar": "رسم حر بفُرَش طبيعية"
+      },
+      "license": "GNU General Public License v2.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MyPaint.MyPaint"
+      },
+      "specVersion": "2.0.1.g478280f2-1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 118
+    },
+    {
+      "id": "DWANGO.OpenToonz",
+      "name": "OpenToonz",
+      "description": {
+        "en": null,
+        "ar": "الرسوم المتحركة ثنائية الأبعاد"
+      },
+      "license": "BSD-3",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "DWANGO.OpenToonz"
+      },
+      "specVersion": "1.8.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 119
+    },
+    {
+      "id": "Pinta.Pinta",
+      "name": "Pinta",
+      "description": {
+        "en": null,
+        "ar": "رسم وتحرير صور بسيط، بديل عن Paint"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Pinta.Pinta"
+      },
+      "specVersion": "3.0.5",
+      "suggested": true,
+      "redistributable": true,
+      "order": 120
+    },
+    {
+      "id": "RawTherapee.RawTherapee",
+      "name": "RawTherapee",
+      "description": {
+        "en": null,
+        "ar": "تحميض صور RAW وتعديل ألوانها"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "RawTherapee.RawTherapee"
+      },
+      "specVersion": "5.13",
+      "suggested": true,
+      "redistributable": true,
+      "order": 121
+    },
+    {
+      "id": "stability-matrix",
+      "name": "Stability Matrix",
+      "description": {
+        "en": null,
+        "ar": "توليد الصور بالذكاء الاصطناعي على جهازك"
+      },
+      "license": "Open source",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "ai"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://github.com/LykosAI/StabilityMatrix/releases/latest",
+        "resolver": "github",
+        "repo": "LykosAI/StabilityMatrix",
+        "assetPattern": "win-x64\\.zip$",
+        "installerType": "zip",
+        "nestedType": "portable",
+        "nestedFiles": [
+          {
+            "path": "StabilityMatrix.exe"
+          }
+        ]
+      },
+      "specVersion": null,
+      "suggested": true,
+      "redistributable": true,
+      "order": 122
+    },
+    {
+      "id": "eTeks.SweetHome3D",
+      "name": "Sweet Home 3D",
+      "description": {
+        "en": null,
+        "ar": "تصميم الديكور وتخطيط المنازل"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "eTeks.SweetHome3D"
+      },
+      "specVersion": "7.5",
+      "suggested": false,
+      "redistributable": true,
+      "order": 123
+    },
+    {
+      "id": "Synfig.SynfigStudio",
+      "name": "Synfig Studio",
+      "description": {
+        "en": null,
+        "ar": "رسوم متحركة ثنائية الأبعاد بالرسم المتجه"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "media"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://github.com/synfig/synfig/releases",
+        "resolver": "github",
+        "repo": "synfig/synfig",
+        "assetPattern": "win64.*\\.exe$",
+        "installerType": "nullsoft",
+        "args": "/S",
+        "wingetId": "Synfig.SynfigStudio"
+      },
+      "specVersion": "1.5.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 124,
+      "detect": {
+        "displayNames": [
+          "Synfig Studio"
+        ],
+        "productCodes": []
+      }
+    },
+    {
+      "id": "Ultimaker.Cura",
+      "name": "UltiMaker Cura",
+      "description": {
+        "en": null,
+        "ar": "تجهيز النماذج للطباعة ثلاثية الأبعاد"
+      },
+      "license": "LGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Ultimaker.Cura"
+      },
+      "specVersion": "5.13.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 125
+    },
+    {
+      "id": "Upscayl.Upscayl",
+      "name": "Upscayl",
+      "description": {
+        "en": null,
+        "ar": "تكبير الصور وتحسينها بالذكاء الاصطناعي على جهازك"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Upscayl.Upscayl"
+      },
+      "specVersion": "2.15.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 126
+    },
+    {
+      "id": "Canva.Affinity",
+      "name": "Affinity",
+      "description": {
+        "en": null,
+        "ar": "تصميم احترافي (صور ورسم متجه ونشر)، مجاني من Canva"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Canva.Affinity"
+      },
+      "specVersion": "3.3.1.4940",
+      "suggested": false,
+      "redistributable": false,
+      "order": 127
+    },
+    {
+      "id": "FastStone.Viewer",
+      "name": "FastStone Image Viewer",
+      "description": {
+        "en": null,
+        "ar": "عارض صور سريع"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "FastStone.Viewer"
+      },
+      "specVersion": "8.5",
+      "suggested": false,
+      "redistributable": false,
+      "order": 128
+    },
+    {
+      "id": "Figma.Figma",
+      "name": "Figma",
+      "description": {
+        "en": null,
+        "ar": "تصميم واجهات المواقع والتطبيقات"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Figma.Figma"
+      },
+      "specVersion": "126.10.7",
+      "suggested": true,
+      "redistributable": false,
+      "order": 129
+    },
+    {
+      "id": "dotPDN.PaintDotNet",
+      "name": "Paint.NET",
+      "description": {
+        "en": null,
+        "ar": "تحرير صور سهل وسريع"
+      },
+      "license": "Proprietary (Freeware)",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "dotPDN.PaintDotNet"
+      },
+      "specVersion": "5.1.12",
+      "suggested": false,
+      "redistributable": false,
+      "order": 130,
+      "portable": {
+        "resolver": "github",
+        "repo": "paintdotnet/release",
+        "assetPattern": "^paint\\.net\\.[\\d.]+\\.portable\\.x64\\.zip$",
+        "kind": "zip",
+        "runFile": "paintdotnet.exe"
+      }
+    },
+    {
+      "id": "XnSoft.XnViewMP",
+      "name": "XnView MP",
+      "description": {
+        "en": null,
+        "ar": "عارض صور وتحويل جماعي"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "XnSoft.XnViewMP"
+      },
+      "specVersion": "1.12.1.0",
+      "suggested": false,
+      "redistributable": false,
+      "order": 131
+    },
+    {
+      "id": "Avidemux.Avidemux",
+      "name": "Avidemux",
+      "description": {
+        "en": null,
+        "ar": "قص الفيديو وتقطيعه بسرعة دون إعادة ترميزه"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Avidemux.Avidemux"
+      },
+      "specVersion": "2.8.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 132,
+      "install": {
+        "type": "exe",
+        "args": "--script \"{disc}\\app\\installer-scripts\\qtifw-auto.qs\""
+      },
+      "notes": "Qt Installer Framework 3 setup (WinGet calls it NSIS): installed with a control script that clicks through the wizard"
+    },
+    {
+      "id": "ChidiWilliams.Buzz",
+      "name": "Buzz",
+      "description": {
+        "en": null,
+        "ar": "تحويل الكلام إلى نص وترجمته (Whisper) دون إنترنت"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "media",
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ChidiWilliams.Buzz"
+      },
+      "specVersion": "1.4.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 133
+    },
+    {
+      "id": "equalizer-apo",
+      "name": "Equalizer APO",
+      "description": {
+        "en": null,
+        "ar": "تحسين صوت الجهاز كله بمعادل صوتي"
+      },
+      "license": "Open source",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://sourceforge.net/projects/equalizerapo/files/latest/download",
+        "resolver": "redirect",
+        "versionPattern": "-(\\d+(?:\\.\\d+)+)\\.exe",
+        "installerType": "nullsoft",
+        "args": "/S"
+      },
+      "specVersion": null,
+      "suggested": true,
+      "redistributable": true,
+      "order": 134,
+      "install": {
+        "interactive": true
+      },
+      "notes": "After setup it asks which sound devices to use, then needs a restart"
+    },
+    {
+      "id": "HandBrake.HandBrake",
+      "name": "HandBrake",
+      "description": {
+        "en": null,
+        "ar": "تحويل الفيديو وضغطه"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "HandBrake.HandBrake"
+      },
+      "specVersion": "1.11.2",
+      "suggested": false,
+      "redistributable": true,
+      "order": 135,
+      "portable": {
+        "resolver": "github",
+        "repo": "HandBrake/HandBrake",
+        "assetPattern": "^HandBrake-[\\d.]+-x86_64-Win_GUI\\.zip$",
+        "kind": "zip",
+        "runFile": "HandBrake.exe"
+      }
+    },
+    {
+      "id": "XBMCFoundation.Kodi",
+      "name": "Kodi",
+      "description": {
+        "en": null,
+        "ar": "مركز وسائط للتلفاز والأفلام"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "XBMCFoundation.Kodi"
+      },
+      "specVersion": "21.3.0.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 136
+    },
+    {
+      "id": "LMMS.LMMS",
+      "name": "LMMS",
+      "description": {
+        "en": null,
+        "ar": "تأليف الموسيقى والإيقاعات وإنتاجها"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LMMS.LMMS"
+      },
+      "specVersion": "1.2.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 137
+    },
+    {
+      "id": "ch.LosslessCut",
+      "name": "LosslessCut",
+      "description": {
+        "en": null,
+        "ar": "قص الفيديو والصوت دون فقد في الجودة"
+      },
+      "license": "LGPL-2.1",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ch.LosslessCut"
+      },
+      "specVersion": "3.69.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 138
+    },
+    {
+      "id": "MoritzBunkus.MKVToolNix",
+      "name": "MKVToolNix",
+      "description": {
+        "en": null,
+        "ar": "تعديل ملفات MKV ودمجها مع الترجمات"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MoritzBunkus.MKVToolNix"
+      },
+      "specVersion": "102.0.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 139
+    },
+    {
+      "id": "clsid2.mpc-hc",
+      "name": "MPC-HC",
+      "description": {
+        "en": null,
+        "ar": "مشغّل فيديو خفيف"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "clsid2.mpc-hc"
+      },
+      "specVersion": "2.8.3",
+      "suggested": false,
+      "redistributable": true,
+      "order": 140,
+      "portable": {
+        "resolver": "github",
+        "repo": "clsid2/mpc-hc",
+        "assetPattern": "^MPC-HC\\.[\\d.]+\\.x64\\.zip$",
+        "kind": "zip",
+        "runFile": "mpc-hc64.exe"
+      }
+    },
+    {
+      "id": "shinchiro.mpv",
+      "name": "mpv",
+      "description": {
+        "en": null,
+        "ar": "مشغّل فيديو بسيط وقوي"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "shinchiro.mpv"
+      },
+      "specVersion": "0.41.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 141
+    },
+    {
+      "id": "OpenShot.OpenShot",
+      "name": "OpenShot",
+      "description": {
+        "en": null,
+        "ar": "مونتاج فيديو سهل للمبتدئين"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenShot.OpenShot"
+      },
+      "specVersion": "4.0.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 142
+    },
+    {
+      "id": "Meltytech.Shotcut",
+      "name": "Shotcut",
+      "description": {
+        "en": null,
+        "ar": "مونتاج الفيديو"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Meltytech.Shotcut"
+      },
+      "specVersion": "26.9.27",
+      "suggested": false,
+      "redistributable": true,
+      "order": 143,
+      "portable": {
+        "resolver": "github",
+        "repo": "mltframework/shotcut",
+        "assetPattern": "^shotcut-win64-[\\d.]+\\.zip$",
+        "kind": "zip",
+        "runFile": "shotcut.exe"
+      }
+    },
+    {
+      "id": "Nikse.SubtitleEdit",
+      "name": "Subtitle Edit",
+      "description": {
+        "en": null,
+        "ar": "إنشاء الترجمات وتعديلها وضبط توقيتها"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Nikse.SubtitleEdit"
+      },
+      "specVersion": "5.2.0.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 144
+    },
+    {
+      "id": "yt-dlp.yt-dlp",
+      "name": "yt-dlp",
+      "description": {
+        "en": null,
+        "ar": "تنزيل الفيديوهات من المواقع عبر سطر الأوامر"
+      },
+      "license": "Unlicense",
+      "licenseType": "oss",
+      "pages": [
+        "media",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "yt-dlp.yt-dlp"
+      },
+      "specVersion": "2026.08.19",
+      "suggested": true,
+      "redistributable": true,
+      "order": 145,
+      "install": {
+        "addToPath": true,
+        "noShortcut": true
+      }
+    },
+    {
+      "id": "davinci-resolve-free",
+      "name": "DaVinci Resolve (free)",
+      "description": {
+        "en": null,
+        "ar": "مونتاج وتلوين احترافي، النسخة المجانية"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+        "resolver": "manual",
+        "reason": "Blackmagic requires a registration form before download"
+      },
+      "specVersion": null,
+      "suggested": true,
+      "redistributable": false,
+      "order": 146
+    },
+    {
+      "id": "PeterPawlowski.foobar2000",
+      "name": "foobar2000",
+      "description": {
+        "en": null,
+        "ar": "مشغّل صوت خفيف وقوي"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "PeterPawlowski.foobar2000"
+      },
+      "specVersion": "2.26",
+      "suggested": true,
+      "redistributable": false,
+      "order": 147
+    },
+    {
+      "id": "CodecGuide.K-LiteCodecPack.Standard",
+      "name": "K-Lite Codec Pack",
+      "description": {
+        "en": null,
+        "ar": "حزمة برامج ترميز لتشغيل كل الصيغ"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CodecGuide.K-LiteCodecPack.Standard"
+      },
+      "specVersion": "20.0.5",
+      "suggested": false,
+      "redistributable": false,
+      "order": 148
+    },
+    {
+      "id": "FlorianHeidenreich.Mp3tag",
+      "name": "Mp3tag",
+      "description": {
+        "en": null,
+        "ar": "تعديل بيانات ملفات الصوت"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "FlorianHeidenreich.Mp3tag"
+      },
+      "specVersion": "3.36.1",
+      "suggested": false,
+      "redistributable": false,
+      "order": 149
+    },
+    {
+      "id": "Stacher.Stacher",
+      "name": "Stacher",
+      "description": {
+        "en": null,
+        "ar": "واجهة رسومية سهلة لـ yt-dlp"
+      },
+      "license": "Proprietary (EULA)",
+      "licenseType": "freeware",
+      "pages": [
+        "media",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Stacher.Stacher"
+      },
+      "specVersion": "7.1.12",
+      "suggested": true,
+      "redistributable": false,
+      "order": 150
+    },
+    {
+      "id": "KiCad.KiCad",
+      "name": "KiCad",
+      "description": {
+        "en": null,
+        "ar": "تصميم الدوائر واللوحات الإلكترونية"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KiCad.KiCad"
+      },
+      "specVersion": "10.0.6",
+      "suggested": false,
+      "redistributable": true,
+      "order": 151
+    },
+    {
+      "id": "LibreCAD.LibreCAD",
+      "name": "LibreCAD",
+      "description": {
+        "en": null,
+        "ar": "الرسم الهندسي ثنائي الأبعاد، بديل عن AutoCAD"
+      },
+      "license": "GPLv2",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LibreCAD.LibreCAD"
+      },
+      "specVersion": "2.2.1.5",
+      "suggested": false,
+      "redistributable": true,
+      "order": 152
+    },
+    {
+      "id": "OpenSCAD.OpenSCAD",
+      "name": "OpenSCAD",
+      "description": {
+        "en": null,
+        "ar": "النمذجة ثلاثية الأبعاد بالكود للطباعة ثلاثية الأبعاد"
+      },
+      "license": "GNU GPLv2",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenSCAD.OpenSCAD"
+      },
+      "specVersion": "2021.01",
+      "suggested": true,
+      "redistributable": true,
+      "order": 153
+    },
+    {
+      "id": "Kitware.ParaView",
+      "name": "ParaView",
+      "description": {
+        "en": null,
+        "ar": "عرض نتائج المحاكاة وتحليلها"
+      },
+      "license": "BSD-3-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Kitware.ParaView"
+      },
+      "specVersion": "6.1.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 154
+    },
+    {
+      "id": "OSGeo.QGIS",
+      "name": "QGIS",
+      "description": {
+        "en": null,
+        "ar": "نظم المعلومات الجغرافية والخرائط"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OSGeo.QGIS"
+      },
+      "specVersion": "4.2.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 155
+    },
+    {
+      "id": "TheQucsTeam.Qucs-S",
+      "name": "Qucs-S",
+      "description": {
+        "en": null,
+        "ar": "محاكاة الدوائر الكهربائية"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "TheQucsTeam.Qucs-S"
+      },
+      "specVersion": "26.1.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 156
+    },
+    {
+      "id": "Iterate.Cyberduck",
+      "name": "Cyberduck",
+      "description": {
+        "en": null,
+        "ar": "FTP والتخزين السحابي"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Iterate.Cyberduck"
+      },
+      "specVersion": "9.5.4.45528",
+      "suggested": false,
+      "redistributable": true,
+      "order": 157
+    },
+    {
+      "id": "Element.Element",
+      "name": "Element",
+      "description": {
+        "en": null,
+        "ar": "مراسلة مشفّرة ولامركزية (Matrix)"
+      },
+      "license": "AGPL-3.0-only or GPL-3.0-only",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Element.Element"
+      },
+      "specVersion": "1.12.30",
+      "suggested": true,
+      "redistributable": true,
+      "order": 158
+    },
+    {
+      "id": "LibreWolf.LibreWolf",
+      "name": "LibreWolf",
+      "description": {
+        "en": null,
+        "ar": "نسخة من فايرفوكس تركّز على الخصوصية"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LibreWolf.LibreWolf"
+      },
+      "specVersion": "157.0.1-1",
+      "suggested": false,
+      "redistributable": true,
+      "order": 160
+    },
+    {
+      "id": "LocalSend.LocalSend",
+      "name": "LocalSend",
+      "description": {
+        "en": null,
+        "ar": "نقل الملفات بين الهاتف والحاسوب على شبكة الواي فاي نفسها"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "mobile"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LocalSend.LocalSend"
+      },
+      "specVersion": "1.18.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 161
+    },
+    {
+      "id": "Mega.MEGASync",
+      "name": "MEGA",
+      "description": {
+        "en": null,
+        "ar": "مزامنة MEGA"
+      },
+      "license": "Proprietary",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Mega.MEGASync"
+      },
+      "specVersion": "6.6.2.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 162
+    },
+    {
+      "id": "Nextcloud.NextcloudDesktop",
+      "name": "Nextcloud Desktop",
+      "description": {
+        "en": null,
+        "ar": "المزامنة مع سحابة Nextcloud الخاصة"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Nextcloud.NextcloudDesktop"
+      },
+      "specVersion": "34.0.5",
+      "suggested": true,
+      "redistributable": true,
+      "order": 163
+    },
+    {
+      "id": "Proton.ProtonVPN",
+      "name": "Proton VPN",
+      "description": {
+        "en": null,
+        "ar": "شبكة VPN مجانية موثوقة"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Proton.ProtonVPN"
+      },
+      "specVersion": "5.1.8",
+      "suggested": true,
+      "redistributable": true,
+      "order": 164
+    },
+    {
+      "id": "qBittorrent.qBittorrent",
+      "name": "qBittorrent",
+      "description": {
+        "en": null,
+        "ar": "تورنت دون إعلانات"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "qBittorrent.qBittorrent"
+      },
+      "specVersion": "5.2.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 165
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "description": {
+        "en": null,
+        "ar": "تحكم عن بُعد مفتوح المصدر"
+      },
+      "license": "Open source",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://github.com/rustdesk/rustdesk/releases/latest",
+        "resolver": "github",
+        "repo": "rustdesk/rustdesk",
+        "assetPattern": "x86_64\\.msi$",
+        "installerType": "msi",
+        "args": "/qn /norestart"
+      },
+      "specVersion": null,
+      "suggested": true,
+      "redistributable": true,
+      "order": 166
+    },
+    {
+      "id": "OpenWhisperSystems.Signal",
+      "name": "Signal",
+      "description": {
+        "en": null,
+        "ar": "مراسلة مشفّرة"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenWhisperSystems.Signal"
+      },
+      "specVersion": "8.30.0",
+      "suggested": false,
+      "redistributable": true,
+      "order": 167
+    },
+    {
+      "id": "SyncTrayzor.SyncTrayzor",
+      "name": "Syncthing (SyncTrayzor)",
+      "description": {
+        "en": null,
+        "ar": "مزامنة الملفات بين أجهزتك دون سحابة"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SyncTrayzor.SyncTrayzor"
+      },
+      "specVersion": "1.1.29.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 168
+    },
+    {
+      "id": "Telegram.TelegramDesktop",
+      "name": "Telegram",
+      "description": {
+        "en": null,
+        "ar": "مراسلة"
+      },
+      "license": "GPL-3.0-only",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Telegram.TelegramDesktop"
+      },
+      "specVersion": "7.2.9",
+      "suggested": false,
+      "redistributable": true,
+      "order": 169
+    },
+    {
+      "id": "TorProject.TorBrowser",
+      "name": "Tor Browser",
+      "description": {
+        "en": null,
+        "ar": "تصفّح مجهول الهوية"
+      },
+      "license": "MPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "TorProject.TorBrowser"
+      },
+      "specVersion": "15.0.24",
+      "suggested": true,
+      "redistributable": true,
+      "order": 170,
+      "detect": {
+        "displayNames": [
+          "Tor Browser"
+        ],
+        "productCodes": [],
+        "paths": [
+          "%USERPROFILE%\\Desktop\\Tor Browser\\Browser\\firefox.exe"
+        ]
+      }
+    },
+    {
+      "id": "WireGuard.WireGuard",
+      "name": "WireGuard",
+      "description": {
+        "en": null,
+        "ar": "شبكة VPN سريعة وآمنة"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WireGuard.WireGuard"
+      },
+      "specVersion": "1.1.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 171
+    },
+    {
+      "id": "WiresharkFoundation.Wireshark",
+      "name": "Wireshark",
+      "description": {
+        "en": null,
+        "ar": "تحليل الشبكات"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WiresharkFoundation.Wireshark"
+      },
+      "specVersion": "4.6.8",
+      "suggested": false,
+      "redistributable": true,
+      "order": 172
+    },
+    {
+      "id": "AnyDesk.AnyDesk",
+      "name": "AnyDesk",
+      "description": {
+        "en": null,
+        "ar": "تحكم عن بُعد"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "AnyDesk.AnyDesk"
+      },
+      "specVersion": "9.8.1",
+      "suggested": false,
+      "redistributable": false,
+      "order": 173
+    },
+    {
+      "id": "Discord.Discord",
+      "name": "Discord",
+      "description": {
+        "en": null,
+        "ar": "مجتمعات ودردشة صوتية"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Discord.Discord"
+      },
+      "specVersion": "1.0.9261",
+      "suggested": false,
+      "redistributable": false,
+      "order": 174,
+      "install": {
+        "args": "-s"
+      }
+    },
+    {
+      "id": "Google.GoogleDrive",
+      "name": "Google Drive",
+      "description": {
+        "en": null,
+        "ar": "مزامنة جوجل درايف"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "internet",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.GoogleDrive"
+      },
+      "specVersion": "132.0.0.0",
+      "suggested": false,
+      "redistributable": false,
+      "order": 175
+    },
+    {
+      "id": "Bitwarden.Bitwarden",
+      "name": "Bitwarden",
+      "description": {
+        "en": null,
+        "ar": "مدير كلمات مرور مع المزامنة"
+      },
+      "license": "GPL-3.0 or Bitwarden-1.0",
+      "licenseType": "oss",
+      "pages": [
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Bitwarden.Bitwarden"
+      },
+      "specVersion": "2026.9.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 176,
+      "extraFiles": [
+        {
+          "resolver": "github",
+          "repo": "bitwarden/clients",
+          "tagPrefix": "desktop-v",
+          "assetPattern": "^bitwarden-[\\d.]+-x64\\.nsis\\.7z$"
+        }
+      ],
+      "notes": "The full app package ships next to the installer, which uses it instead of downloading"
+    },
+    {
+      "id": "BleachBit.BleachBit",
+      "name": "BleachBit",
+      "description": {
+        "en": null,
+        "ar": "تنظيف الملفات المؤقتة"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "security",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "BleachBit.BleachBit"
+      },
+      "specVersion": "6.0.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 177
+    },
+    {
+      "id": "Cryptomator.Cryptomator",
+      "name": "Cryptomator",
+      "description": {
+        "en": null,
+        "ar": "تشفير الملفات قبل رفعها إلى السحابة"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "security",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Cryptomator.Cryptomator"
+      },
+      "specVersion": "1.19.3",
+      "suggested": false,
+      "redistributable": true,
+      "order": 178
+    },
+    {
+      "id": "GnuPG.Gpg4win",
+      "name": "Gpg4win",
+      "description": {
+        "en": null,
+        "ar": "تشفير الرسائل والملفات وتوقيعها"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GnuPG.Gpg4win"
+      },
+      "specVersion": "5.1.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 179
+    },
+    {
+      "id": "Safing.Portmaster",
+      "name": "Portmaster",
+      "description": {
+        "en": null,
+        "ar": "مراقبة اتصالات البرامج وحماية الخصوصية"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Safing.Portmaster"
+      },
+      "specVersion": "2.2.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 180
+    },
+    {
+      "id": "Sandboxie.Plus",
+      "name": "Sandboxie Plus",
+      "description": {
+        "en": null,
+        "ar": "تشغيل البرامج في بيئة معزولة"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "security",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Sandboxie.Plus"
+      },
+      "specVersion": "1.18.5",
+      "suggested": false,
+      "redistributable": true,
+      "order": 181
+    },
+    {
+      "id": "Henry++.simplewall",
+      "name": "simplewall",
+      "description": {
+        "en": null,
+        "ar": "جدار حماية بسيط يتحكم في وصول البرامج إلى الإنترنت"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Henry++.simplewall"
+      },
+      "specVersion": "3.8.7",
+      "suggested": true,
+      "redistributable": true,
+      "order": 182
+    },
+    {
+      "id": "IDRIX.VeraCrypt",
+      "name": "VeraCrypt",
+      "description": {
+        "en": null,
+        "ar": "تشفير القرص الصلب أو ذاكرة USB أو إنشاء خزنة مشفّرة"
+      },
+      "license": "Apache 2.0",
+      "licenseType": "oss",
+      "pages": [
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "IDRIX.VeraCrypt"
+      },
+      "specVersion": "1.26.29",
+      "suggested": true,
+      "redistributable": true,
+      "order": 183
+    },
+    {
+      "id": "OO-Software.ShutUp10",
+      "name": "O&O ShutUp10++",
+      "description": {
+        "en": null,
+        "ar": "التحكم في خصوصية ويندوز"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OO-Software.ShutUp10"
+      },
+      "specVersion": "3.6.1135",
+      "suggested": true,
+      "redistributable": false,
+      "order": 184
+    },
+    {
+      "id": "Balena.Etcher",
+      "name": "balenaEtcher",
+      "description": {
+        "en": null,
+        "ar": "كتابة ملفات ISO على ذاكرة USB بسهولة"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "system",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Balena.Etcher"
+      },
+      "specVersion": "2.1.7",
+      "suggested": true,
+      "redistributable": true,
+      "order": 185
+    },
+    {
+      "id": "Klocman.BulkCrapUninstaller",
+      "name": "Bulk Crap Uninstaller",
+      "description": {
+        "en": null,
+        "ar": "إزالة برامج كثيرة دفعة واحدة مع بقاياها"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Klocman.BulkCrapUninstaller"
+      },
+      "specVersion": "6.3.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 186
+    },
+    {
+      "id": "CrystalDewWorld.CrystalDiskInfo",
+      "name": "CrystalDiskInfo",
+      "description": {
+        "en": null,
+        "ar": "صحة القرص الصلب و SSD"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CrystalDewWorld.CrystalDiskInfo"
+      },
+      "specVersion": "9.9.2",
+      "suggested": false,
+      "redistributable": true,
+      "order": 187
+    },
+    {
+      "id": "CrystalDewWorld.CrystalDiskMark",
+      "name": "CrystalDiskMark",
+      "description": {
+        "en": null,
+        "ar": "قياس سرعة القرص الصلب و SSD"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CrystalDewWorld.CrystalDiskMark"
+      },
+      "specVersion": "9.0.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 188
+    },
+    {
+      "id": "alexx2000.DoubleCommander",
+      "name": "Double Commander",
+      "description": {
+        "en": null,
+        "ar": "مدير ملفات بلوحتين"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "alexx2000.DoubleCommander"
+      },
+      "specVersion": "1.2.9",
+      "suggested": true,
+      "redistributable": true,
+      "order": 189
+    },
+    {
+      "id": "File-New-Project.EarTrumpet",
+      "name": "EarTrumpet",
+      "description": {
+        "en": null,
+        "ar": "التحكم في صوت كل برنامج على حدة"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "File-New-Project.EarTrumpet"
+      },
+      "specVersion": "2.3.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 190
+    },
+    {
+      "id": "Rem0o.FanControl",
+      "name": "FanControl",
+      "description": {
+        "en": null,
+        "ar": "التحكم في المراوح"
+      },
+      "license": "Freeware",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Rem0o.FanControl"
+      },
+      "specVersion": "282",
+      "suggested": false,
+      "redistributable": true,
+      "order": 191
+    },
+    {
+      "id": "FilesCommunity.Files",
+      "name": "Files",
+      "description": {
+        "en": null,
+        "ar": "مدير ملفات حديث بتبويبات"
+      },
+      "license": "MPL",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "FilesCommunity.Files"
+      },
+      "specVersion": "4.2.9.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 192
+    },
+    {
+      "id": "Flow-Launcher.Flow-Launcher",
+      "name": "Flow Launcher",
+      "description": {
+        "en": null,
+        "ar": "تشغيل أي برنامج أو ملف بكتابة اسمه"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Flow-Launcher.Flow-Launcher"
+      },
+      "specVersion": "2.1.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 193
+    },
+    {
+      "id": "Open-Shell.Open-Shell-Menu",
+      "name": "Open-Shell",
+      "description": {
+        "en": null,
+        "ar": "قائمة ابدأ كلاسيكية"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Open-Shell.Open-Shell-Menu"
+      },
+      "specVersion": "4.4.198",
+      "suggested": false,
+      "redistributable": true,
+      "order": 194
+    },
+    {
+      "id": "Rufus.Rufus",
+      "name": "Rufus",
+      "description": {
+        "en": null,
+        "ar": "إنشاء ذاكرة USB لإقلاع ويندوز"
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "system",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Rufus.Rufus"
+      },
+      "specVersion": "4.15",
+      "suggested": false,
+      "redistributable": true,
+      "order": 195
+    },
+    {
+      "id": "GlennDelahoy.SnappyDriverInstallerOrigin",
+      "name": "Snappy Driver Installer Origin",
+      "description": {
+        "en": null,
+        "ar": "تثبيت التعريفات دون إنترنت"
+      },
+      "license": "GPLv3",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GlennDelahoy.SnappyDriverInstallerOrigin"
+      },
+      "specVersion": "2.0.4.887",
+      "suggested": false,
+      "redistributable": true,
+      "order": 196
+    },
+    {
+      "id": "WinsiderSS.SystemInformer",
+      "name": "System Informer",
+      "description": {
+        "en": null,
+        "ar": "مدير مهام متقدم (اسمه السابق Process Hacker)"
+      },
+      "license": "MIT License",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WinsiderSS.SystemInformer"
+      },
+      "specVersion": "4.0.26241.138",
+      "suggested": true,
+      "redistributable": true,
+      "order": 197
+    },
+    {
+      "id": "xanderfrangos.twinkletray",
+      "name": "Twinkle Tray",
+      "description": {
+        "en": null,
+        "ar": "التحكم في سطوع الشاشة من شريط المهام"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "xanderfrangos.twinkletray"
+      },
+      "specVersion": "1.17.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 198
+    },
+    {
+      "id": "Devolutions.UniGetUI",
+      "name": "UniGetUI",
+      "description": {
+        "en": null,
+        "ar": "واجهة رسومية لتحديث جميع البرامج"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Devolutions.UniGetUI"
+      },
+      "specVersion": "2026.3.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 199
+    },
+    {
+      "id": "Ventoy.Ventoy",
+      "name": "Ventoy",
+      "description": {
+        "en": null,
+        "ar": "ذاكرة USB تُقلع منها أكثر من ملف ISO"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "system",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Ventoy.Ventoy"
+      },
+      "specVersion": "1.1.17",
+      "suggested": false,
+      "redistributable": true,
+      "order": 200,
+      "install": {
+        "runFile": "ventoy-*/Ventoy2Disk.exe"
+      }
+    },
+    {
+      "id": "WinDirStat.WinDirStat",
+      "name": "WinDirStat",
+      "description": {
+        "en": null,
+        "ar": "يعرض ما يستهلك مساحة القرص"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WinDirStat.WinDirStat"
+      },
+      "specVersion": "2.9.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 201
+    },
+    {
+      "id": "CPUID.CPU-Z",
+      "name": "CPU-Z",
+      "description": {
+        "en": null,
+        "ar": "معلومات المعالج والذاكرة"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CPUID.CPU-Z"
+      },
+      "specVersion": "3.01",
+      "suggested": false,
+      "redistributable": false,
+      "order": 202
+    },
+    {
+      "id": "GeekUninstaller.GeekUninstaller",
+      "name": "Geek Uninstaller",
+      "description": {
+        "en": null,
+        "ar": "إزالة البرامج وبقاياها"
+      },
+      "license": "Proprietary (Freeware)",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GeekUninstaller.GeekUninstaller"
+      },
+      "specVersion": "1.5.5.185",
+      "suggested": false,
+      "redistributable": false,
+      "order": 203
+    },
+    {
+      "id": "TechPowerUp.GPU-Z",
+      "name": "GPU-Z",
+      "description": {
+        "en": null,
+        "ar": "معلومات بطاقة الرسوميات"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "TechPowerUp.GPU-Z"
+      },
+      "specVersion": "2.71.0",
+      "suggested": false,
+      "redistributable": false,
+      "order": 204
+    },
+    {
+      "id": "REALiX.HWiNFO",
+      "name": "HWiNFO",
+      "description": {
+        "en": null,
+        "ar": "معلومات الجهاز وحساساته كلها"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "REALiX.HWiNFO"
+      },
+      "specVersion": "8.54",
+      "suggested": false,
+      "redistributable": false,
+      "order": 205
+    },
+    {
+      "id": "Microsoft.Sysinternals.Suite",
+      "name": "Sysinternals Suite",
+      "description": {
+        "en": null,
+        "ar": "أدوات مايكروسوفت المتقدمة لفحص النظام"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.Sysinternals.Suite"
+      },
+      "specVersion": "2026-09-10",
+      "suggested": false,
+      "redistributable": false,
+      "order": 206
+    },
+    {
+      "id": "CodeSector.TeraCopy",
+      "name": "TeraCopy",
+      "description": {
+        "en": null,
+        "ar": "نسخ أسرع للملفات مع التحقق"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CodeSector.TeraCopy"
+      },
+      "specVersion": "4.0.3.2",
+      "suggested": false,
+      "redistributable": false,
+      "order": 207
+    },
+    {
+      "id": "AntibodySoftware.WizTree",
+      "name": "WizTree",
+      "description": {
+        "en": null,
+        "ar": "تحليل مساحة القرص في ثوانٍ"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "AntibodySoftware.WizTree"
+      },
+      "specVersion": "4.33",
+      "suggested": true,
+      "redistributable": false,
+      "order": 208
+    },
+    {
+      "id": "Duplicati.Duplicati",
+      "name": "Duplicati",
+      "description": {
+        "en": null,
+        "ar": "نسخ احتياطي مجدول ومشفّر"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Duplicati.Duplicati"
+      },
+      "specVersion": "2.4.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 209
+    },
+    {
+      "id": "freefilesync",
+      "name": "FreeFileSync",
+      "description": {
+        "en": null,
+        "ar": "النسخ الاحتياطي ومزامنة المجلدات"
+      },
+      "license": "Open source",
+      "licenseType": "oss",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://freefilesync.org/download.php",
+        "resolver": "scrape",
+        "page": "https://freefilesync.org/download.php",
+        "linkPattern": "/download/FreeFileSync_[\\d.]+_Windows_Setup\\.exe",
+        "versionPattern": "FreeFileSync_([\\d.]+)_Windows",
+        "installerType": "auto"
+      },
+      "specVersion": null,
+      "suggested": true,
+      "redistributable": true,
+      "order": 210,
+      "install": {
+        "interactive": true,
+        "args": ""
+      },
+      "notes": "The free edition has no silent install (Business Edition only): its normal setup window opens"
+    },
+    {
+      "id": "Kopia.KopiaUI",
+      "name": "Kopia",
+      "description": {
+        "en": null,
+        "ar": "نسخ احتياطي مشفّر ومضغوط إلى السحابة أو القرص"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Kopia.KopiaUI"
+      },
+      "specVersion": "0.23.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 211
+    },
+    {
+      "id": "CGSecurity.TestDisk",
+      "name": "TestDisk & PhotoRec",
+      "description": {
+        "en": null,
+        "ar": "استعادة الملفات المحذوفة والأقسام"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CGSecurity.TestDisk"
+      },
+      "specVersion": "7.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 212
+    },
+    {
+      "id": "LIGHTNINGUK.ImgBurn",
+      "name": "ImgBurn",
+      "description": {
+        "en": null,
+        "ar": "نسخ الأسطوانات وإنشاء ملفات ISO"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LIGHTNINGUK.ImgBurn"
+      },
+      "specVersion": "2.5.8.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 213
+    },
+    {
+      "id": "Piriform.Recuva",
+      "name": "Recuva",
+      "description": {
+        "en": null,
+        "ar": "استعادة الملفات المحذوفة بسهولة"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Piriform.Recuva"
+      },
+      "specVersion": "1.55.0.133",
+      "suggested": false,
+      "redistributable": false,
+      "order": 214
+    },
+    {
+      "id": "Veeam.VeeamAgent",
+      "name": "Veeam Agent (Free)",
+      "description": {
+        "en": null,
+        "ar": "نسخة احتياطية كاملة من ويندوز"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Veeam.VeeamAgent"
+      },
+      "specVersion": "13.1.1.700",
+      "suggested": true,
+      "redistributable": false,
+      "order": 215
+    },
+    {
+      "id": "KDE.KDEConnect",
+      "name": "KDE Connect",
+      "description": {
+        "en": null,
+        "ar": "ربط الهاتف بالحاسوب (الإشعارات والملفات والحافظة)"
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "mobile"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KDE.KDEConnect"
+      },
+      "specVersion": "26.08.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 216
+    },
+    {
+      "id": "Genymobile.scrcpy",
+      "name": "scrcpy",
+      "description": {
+        "en": null,
+        "ar": "عرض شاشة الهاتف والتحكم فيه من الحاسوب"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "mobile"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Genymobile.scrcpy"
+      },
+      "specVersion": "4.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 217,
+      "install": {
+        "addToPath": true
+      }
+    },
+    {
+      "id": "nomic.gpt4all",
+      "name": "GPT4All",
+      "description": {
+        "en": null,
+        "ar": "نماذج ذكاء اصطناعي محلية تقرأ ملفاتك"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "nomic.gpt4all"
+      },
+      "specVersion": "3.10.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 218
+    },
+    {
+      "id": "Jan.Jan",
+      "name": "Jan",
+      "description": {
+        "en": null,
+        "ar": "محادثة بالذكاء الاصطناعي على جهازك دون إنترنت"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Jan.Jan"
+      },
+      "specVersion": "0.8.5",
+      "suggested": true,
+      "redistributable": true,
+      "order": 219,
+      "requires": [
+        "Microsoft.VCRedist.2015+.x64"
+      ]
+    },
+    {
+      "id": "ElementLabs.LMStudio",
+      "name": "LM Studio",
+      "description": {
+        "en": null,
+        "ar": "تشغيل نماذج الذكاء الاصطناعي بواجهة سهلة"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "ElementLabs.LMStudio"
+      },
+      "specVersion": "0.4.25+1",
+      "suggested": true,
+      "redistributable": false,
+      "order": 220
+    },
+    {
+      "id": "WildfireGames.0AD",
+      "name": "0 A.D.",
+      "description": {
+        "en": null,
+        "ar": "لعبة استراتيجية تاريخية"
+      },
+      "license": "GPLv2",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WildfireGames.0AD"
+      },
+      "specVersion": "0.28.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 221
+    },
+    {
+      "id": "HeroicGamesLauncher.HeroicGamesLauncher",
+      "name": "Heroic Games Launcher",
+      "description": {
+        "en": null,
+        "ar": "تشغيل ألعاب Epic و GOG"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "HeroicGamesLauncher.HeroicGamesLauncher"
+      },
+      "specVersion": "2.22.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 222
+    },
+    {
+      "id": "LuantiTeam.Luanti",
+      "name": "Luanti (Minetest)",
+      "description": {
+        "en": null,
+        "ar": "عالم مكعبات للبناء، يشبه ماينكرافت"
+      },
+      "license": "Various open-source licenses (Core files: LGPL-2.1)",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LuantiTeam.Luanti"
+      },
+      "specVersion": "5.17.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 223
+    },
+    {
+      "id": "OpenTTD.OpenTTD",
+      "name": "OpenTTD",
+      "description": {
+        "en": null,
+        "ar": "إدارة شركة نقل ومواصلات"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenTTD.OpenTTD"
+      },
+      "specVersion": "15.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 224
+    },
+    {
+      "id": "Playnite.Playnite",
+      "name": "Playnite",
+      "description": {
+        "en": null,
+        "ar": "مكتبة واحدة لجميع ألعابك"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Playnite.Playnite"
+      },
+      "specVersion": "10.58",
+      "suggested": false,
+      "redistributable": true,
+      "order": 225
+    },
+    {
+      "id": "Libretro.RetroArch",
+      "name": "RetroArch",
+      "description": {
+        "en": null,
+        "ar": "محاكٍ للأجهزة والألعاب القديمة"
+      },
+      "license": "GPL-3.0-only",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Libretro.RetroArch"
+      },
+      "specVersion": "1.22.2",
+      "suggested": false,
+      "redistributable": true,
+      "order": 226
+    },
+    {
+      "id": "SuperTuxKart.SuperTuxKart",
+      "name": "SuperTuxKart",
+      "description": {
+        "en": null,
+        "ar": "سباق سيارات للعائلة"
+      },
+      "license": "GPL 3.0 or later",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SuperTuxKart.SuperTuxKart"
+      },
+      "specVersion": "1.5",
+      "suggested": true,
+      "redistributable": true,
+      "order": 227
+    },
+    {
+      "id": "Valve.Steam",
+      "name": "Steam",
+      "description": {
+        "en": null,
+        "ar": "متجر الألعاب ومنصتها"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Valve.Steam"
+      },
+      "specVersion": "2.10.91.91",
+      "suggested": false,
+      "redistributable": false,
+      "order": 228,
+      "notes": "The Steam client downloads its own files on first run (needs internet)"
+    },
+    {
+      "specVersion": "2.4.0",
+      "description": {
+        "ar": "مكتبات تشغيل تحتاجها برامج ويندوز الحديثة (مثل Files)",
+        "en": "The Windows App SDK provides a unified set of APIs and tools that you can use to build modern Windows apps."
+      },
+      "pages": [
+        "essentials"
+      ],
+      "redistributable": true,
+      "addedBy": "add-program",
+      "id": "Microsoft.WindowsAppRuntime.2",
+      "suggested": true,
+      "order": 229.0,
+      "licenseType": "freeware",
+      "name": "Windows App Runtime 2.0",
+      "license": "Proprietary",
+      "addedAt": "2026-10-10T23:27:40",
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.WindowsAppRuntime.2"
+      },
+      "detect": {
+        "displayNames": [
+          "Windows App Runtime 2.0"
+        ],
+        "productCodes": [],
+        "packageNames": [
+          "Microsoft.WindowsAppRuntime.2"
+        ]
+      }
+    },
+    {
+      "addedAt": "2026-10-11T14:54:47",
+      "description": {
+        "ar": "نسخة تجريبية من كروم للمطورين والمستخدمين الأوائل، وقد تتعطل أحيانًا",
+        "en": "Get on the bleeding edge of the web with Chrome Canary designed for experienced developers and updated nightly."
+      },
+      "suggested": true,
+      "name": "Google Chrome Canary",
+      "id": "Google.Chrome.Canary",
+      "addedBy": "add-program",
+      "pages": [
+        "developers"
+      ],
+      "specVersion": "157.0.8097.0",
+      "order": 230.0,
+      "source": {
+        "type": "winget",
+        "id": "Google.Chrome.Canary"
+      },
+      "license": "Freeware",
+      "redistributable": false,
+      "licenseType": "freeware",
+      "install": {
+        "copyLocal": true
+      },
+      "notes": "Its setup unpacks next to itself, so Free Toolkit runs it from a copy on the hard disk"
+    },
+    {
+      "id": "RProject.R",
+      "name": "R for Windows",
+      "description": {
+        "ar": "لغة R للإحصاء وتحليل البيانات",
+        "en": "R is a language and environment for statistical computing and graphics. It is a GNU project which is similar to the S language and environment which was developed at Bell Laboratories (formerly AT&T, now Lucent Technologies) by John Chambers and colleagues. R can be considered as a different implementation of S. There are some important differences, but much code written for S runs unaltered under R."
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "RProject.R"
+      },
+      "specVersion": "4.6.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 231.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T02:56:41"
+    },
+    {
+      "id": "Posit.RStudio",
+      "name": "RStudio",
+      "description": {
+        "ar": "بيئة عمل للغة R",
+        "en": "RStudio is an integrated development environment (IDE) for R. It includes a console, syntax-highlighting editor that supports direct code execution, as well as tools for plotting, history, debugging and workspace management."
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Posit.RStudio"
+      },
+      "specVersion": "2026.09.0+174",
+      "suggested": true,
+      "redistributable": true,
+      "order": 232.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T02:57:15"
+    },
+    {
+      "id": "Microsoft.DotNet.SDK.10",
+      "name": "Microsoft .NET SDK 10.0",
+      "description": {
+        "en": ".NET is a free, cross-platform, open-source developer platform for building many different types of applications.",
+        "ar": "أدوات مايكروسوفت لبرمجة دوت نت و C#‎"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.DotNet.SDK.10"
+      },
+      "specVersion": "10.0.401",
+      "suggested": true,
+      "redistributable": true,
+      "order": 233.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T02:58:31"
+    },
+    {
+      "id": "Microsoft.Edit",
+      "name": "Edit",
+      "description": {
+        "en": "A simple editor for simple needs.",
+        "ar": "محرر نصوص من مايكروسوفت في سطر الأوامر"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.Edit"
+      },
+      "specVersion": "2.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 234.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T02:59:10"
+    },
+    {
+      "id": "Microsoft.WSL",
+      "name": "Windows Subsystem for Linux",
+      "description": {
+        "ar": "تشغيل لينكس داخل ويندوز",
+        "en": "Windows Subsystem for Linux (WSL) is a feature of Windows that allows you to run a Linux environment on your Windows machine, without the need for a separate virtual machine or dual booting. WSL is designed to provide a seamless and productive experience for developers who want to use both Windows and Linux at the same time."
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.WSL"
+      },
+      "specVersion": "2.7.13",
+      "suggested": true,
+      "redistributable": true,
+      "order": 235.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T02:59:23"
+    },
+    {
+      "id": "Microsoft.PowerBI",
+      "name": "Microsoft PowerBI Desktop",
+      "description": {
+        "en": "Power BI is a unified, scalable platform for self-service and enterprise business intelligence (BI). Connect to and visualize any data, and seamlessly infuse the visuals into the apps you use every day.",
+        "ar": "تقارير ولوحات بيانات تفاعلية من مايكروسوفت"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "office",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Microsoft.PowerBI"
+      },
+      "specVersion": "2.158.1304.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 236.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:00:45"
+    },
+    {
+      "id": "Google.EarthPro",
+      "name": "Google Earth Pro",
+      "description": {
+        "ar": "الكرة الأرضية ثلاثية الأبعاد من جوجل",
+        "en": "Google Earth Pro on desktop is available for users with advanced feature needs. Import and export GIS data, and go back in time with historical imagery. Available on PC, Mac, or Linux."
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.EarthPro"
+      },
+      "specVersion": "7.3.7.1327",
+      "suggested": true,
+      "redistributable": false,
+      "order": 237.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:02:23"
+    },
+    {
+      "id": "Google.QuickShare",
+      "name": "Quick Share from Google",
+      "description": {
+        "ar": "نقل الملفات بين هاتف أندرويد والحاسوب",
+        "en": "Wirelessly share photos, documents, and more between Android devices and Windows PCs."
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "mobile"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.QuickShare"
+      },
+      "specVersion": "1.0.2697.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 238.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:03:41"
+    },
+    {
+      "id": "Google.Antigravity",
+      "name": "Antigravity",
+      "description": {
+        "en": "Antigravity 2.0 serves as your AI agents' central command center, providing a unified platform to launch, monitor, and orchestrate their activities. Unlike its predecessor, the Agent Manager, Antigravity 2.0 is a standalone application that functions independently of an IDE.",
+        "ar": "محرر أكواد بالذكاء الاصطناعي من جوجل"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "developers",
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Google.Antigravity"
+      },
+      "specVersion": "2.22.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 239.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:05:19"
+    },
+    {
+      "id": "GodotEngine.GodotEngine",
+      "name": "Godot Engine",
+      "description": {
+        "en": "Godot Engine is a feature-packed, cross-platform game engine to create 2D and 3D games from a unified interface.",
+        "ar": "محرك ألعاب ثنائي وثلاثي الأبعاد"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "GodotEngine.GodotEngine"
+      },
+      "specVersion": "4.7.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 240.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:06:25"
+    },
+    {
+      "id": "JetBrains.IntelliJIDEA.Community",
+      "name": "IntelliJ IDEA Community Edition",
+      "description": {
+        "en": "IntelliJ IDEA is undoubtedly the top-choice IDE for software developers. It makes Java and Kotlin development a more productive and enjoyable experience.",
+        "ar": "بيئة برمجة Java و Kotlin"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "JetBrains.IntelliJIDEA.Community"
+      },
+      "specVersion": "2025.2.6.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 241.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:06:49"
+    },
+    {
+      "id": "JetBrains.PyCharm.Community",
+      "name": "PyCharm Community Edition",
+      "description": {
+        "ar": "بيئة برمجة بايثون",
+        "en": "The Python & Django IDE with intelligent code completion, on-the-fly error checking, quick-fixes, and much more..."
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "JetBrains.PyCharm.Community"
+      },
+      "specVersion": "2025.2.6.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 242.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:09:14"
+    },
+    {
+      "id": "AivarAnnamaa.Thonny",
+      "name": "Thonny",
+      "description": {
+        "en": "Thonny is a Python IDE meant for learning programming.",
+        "ar": "بايثون للمبتدئين"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "AivarAnnamaa.Thonny"
+      },
+      "specVersion": "5.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 243.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:11:00"
+    },
+    {
+      "id": "Anaconda.Miniconda3",
+      "name": "Miniconda3",
+      "description": {
+        "ar": "بايثون لعلوم البيانات (conda)",
+        "en": "Miniconda is a free minimal installer for conda. It is a small bootstrap version of Anaconda that includes only conda, Python, the packages they both depend on, and a small number of other useful packages (like pip, zlib, and a few others). If you need more packages, use the conda install command to install from thousands of packages available by default in AnacondaΓÇÖs public repo, or from other channels, like conda-forge or bioconda."
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "developers",
+        "ai"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Anaconda.Miniconda3"
+      },
+      "specVersion": "py314_26.7.1-1",
+      "suggested": true,
+      "redistributable": false,
+      "order": 244.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:11:17"
+    },
+    {
+      "id": "Oracle.MySQLWorkbench",
+      "name": "MySQL Workbench 8.0 CE",
+      "description": {
+        "ar": "إدارة قواعد بيانات MySQL وتصميمها",
+        "en": "Integrated tools environment for database design, modeling, development, administration, and migration."
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Oracle.MySQLWorkbench"
+      },
+      "specVersion": "26.7.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 245.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:11:47",
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "MySQL Workbench.exe"
+      }
+    },
+    {
+      "id": "PostgreSQL.pgAdmin",
+      "name": "pgAdmin 4",
+      "description": {
+        "ar": "إدارة قواعد بيانات PostgreSQL",
+        "en": "pgAdmin is designed to answer the needs of all users, from writing simple SQL queries to developing complex databases."
+      },
+      "license": "PostgreSQL",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "PostgreSQL.pgAdmin"
+      },
+      "specVersion": "9.18",
+      "suggested": true,
+      "redistributable": true,
+      "order": 246.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:12:31"
+    },
+    {
+      "id": "MongoDB.Compass.Full",
+      "name": "MongoDB Compass",
+      "description": {
+        "ar": "واجهة لقواعد بيانات MongoDB",
+        "en": "The GUI for MongoDB. Visually explore your data. Run ad hoc queries in seconds. Interact with your data with full CRUD functionality. View and optimize your query performance. Available on Linux, Mac, or Windows. Compass empowers you to make smarter decisions about indexing, document validation, and more."
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MongoDB.Compass.Full"
+      },
+      "specVersion": "1.52.0.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 247.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:13:24",
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "MongoDBCompass.exe"
+      }
+    },
+    {
+      "id": "LeNgocKhoa.Laragon",
+      "name": "Laragon",
+      "description": {
+        "en": "Laragon is a portable, isolated, fast & powerful universal development environment for PHP, Node.js, Python, Java, Go, Ruby.",
+        "ar": "بيئة PHP و Laravel جاهزة"
+      },
+      "license": "Copyright ┬⌐ 2019 by Le Ngoc Khoa",
+      "licenseType": "freeware",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "LeNgocKhoa.Laragon"
+      },
+      "specVersion": "8.7.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 248.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:14:00"
+    },
+    {
+      "id": "WerWolv.ImHex",
+      "name": "imhex",
+      "description": {
+        "ar": "محرر Hex للمبرمجين",
+        "en": "A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM."
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "developers",
+        "security"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "WerWolv.ImHex"
+      },
+      "specVersion": "1.38.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 249.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:14:53",
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "imhex-gui.exe"
+      }
+    },
+    {
+      "id": "MHNexus.HxD",
+      "name": "HxD Hex Editor",
+      "description": {
+        "ar": "محرر Hex سريع",
+        "en": "HxD is a carefully designed and fast hex editor which, additionally to raw disk editing and modifying of main memory (RAM), handles files of any size."
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "system",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MHNexus.HxD"
+      },
+      "specVersion": "2.5",
+      "suggested": true,
+      "redistributable": false,
+      "order": 250.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:15:11"
+    },
+    {
+      "id": "Eugeny.Tabby",
+      "name": "Tabby",
+      "description": {
+        "ar": "طرفية حديثة مع SSH",
+        "en": "Tabby (formerly Terminus) is a highly configurable terminal emulator, SSH and serial client for Windows 10, macOS and Linux"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Eugeny.Tabby"
+      },
+      "specVersion": "1.0.238",
+      "suggested": true,
+      "redistributable": true,
+      "order": 251.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:15:32"
+    },
+    {
+      "id": "Obsidian.Obsidian",
+      "name": "Obsidian",
+      "description": {
+        "ar": "ملاحظات مترابطة بصيغة Markdown",
+        "en": "Obsidian is the private and flexible writing app that adapts to the way you think."
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Obsidian.Obsidian"
+      },
+      "specVersion": "1.14.4",
+      "suggested": true,
+      "redistributable": false,
+      "order": 252.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:16:08"
+    },
+    {
+      "id": "JGraph.Draw",
+      "name": "draw.io",
+      "description": {
+        "en": "A diagramming desktop app based on Electron that wraps the core draw.io editor.",
+        "ar": "رسم المخططات والمخططات الانسيابية (draw.io)"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "engineers",
+        "developers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "JGraph.Draw"
+      },
+      "specVersion": "32.4.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 253.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:17:06"
+    },
+    {
+      "id": "EDRLab.Thorium",
+      "name": "Thorium",
+      "description": {
+        "ar": "قارئ كتب EPUB",
+        "en": "Thorium Reader is the EPUB reader of choice for Windows 10 and 11, MacOS and Linux."
+      },
+      "license": "BSD-3-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "EDRLab.Thorium"
+      },
+      "specVersion": "3.5.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 254.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:18:24"
+    },
+    {
+      "id": "OpenEducationFoundation.OpenBoard",
+      "name": "OpenBoard",
+      "description": {
+        "ar": "سبورة تفاعلية للمعلمين",
+        "en": "OpenBoard is an open source cross-platform teaching software for interactive whiteboard designed primarily for use in schools and universities. It can be used both with interactive whiteboards or in a dual-screen setup with a pen-tablet display and a beamer."
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenEducationFoundation.OpenBoard"
+      },
+      "specVersion": "1.7.7.240",
+      "suggested": true,
+      "redistributable": true,
+      "order": 255.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:18:54"
+    },
+    {
+      "id": "OpenChemistry.Avogadro2",
+      "name": "Avogadro2",
+      "description": {
+        "en": "Avogadro is an advanced molecule editor and visualizer designed for cross-platform use in computational chemistry, molecular modeling, bioinformatics, materials science, and related areas.",
+        "ar": "رسم الجزيئات الكيميائية ثلاثي الأبعاد"
+      },
+      "license": "BSD-3-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "education",
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenChemistry.Avogadro2"
+      },
+      "specVersion": "2.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 256.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:19:39"
+    },
+    {
+      "id": "KDE.digiKam",
+      "name": "digiKam",
+      "description": {
+        "ar": "تنظيم مكتبة الصور",
+        "en": "digiKam is an advanced open-source digital photo management application that runs on Linux, Windows, and macOS. The application provides a comprehensive set of tools for importing, managing, editing, and sharing photos and raw files."
+      },
+      "license": "GPL-2.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "KDE.digiKam"
+      },
+      "specVersion": "9.1.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 257.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:20:09"
+    },
+    {
+      "id": "Pencil2D.Pencil",
+      "name": "Pencil2D",
+      "description": {
+        "ar": "رسوم متحركة ثنائية الأبعاد بسيطة",
+        "en": "Pencil2D is a free and open source animation/drawing software for Windows, macOS, Linux, and"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "designers",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Pencil2D.Pencil"
+      },
+      "specVersion": "0.7.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 258.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:21:04"
+    },
+    {
+      "id": "FontForge.FontForge",
+      "name": "FontForge",
+      "description": {
+        "ar": "تصميم الخطوط وتعديلها",
+        "en": "FontForge is a free and open source font editor brought to you by a community of fellow type lovers."
+      },
+      "license": "GPL-3.0-or-later",
+      "licenseType": "oss",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "FontForge.FontForge"
+      },
+      "specVersion": "20251009",
+      "suggested": true,
+      "redistributable": true,
+      "order": 259.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:21:25"
+    },
+    {
+      "id": "MediaArea.MediaInfo.GUI",
+      "name": "MediaInfo",
+      "description": {
+        "ar": "معلومات ملفات الفيديو والصوت",
+        "en": "A convenient unified display of the most relevant technical and tag data for video and audio files."
+      },
+      "license": "BSD-2-Clause",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "MediaArea.MediaInfo.GUI"
+      },
+      "specVersion": "26.10",
+      "suggested": true,
+      "redistributable": true,
+      "order": 260.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:21:44"
+    },
+    {
+      "id": "PaulPacifico.ShutterEncoder",
+      "name": "Shutter Encoder",
+      "description": {
+        "ar": "تحويل الفيديو وضغطه باحتراف",
+        "en": "Shutter Encoder is one of the best video converter software, it handles images and audio too!"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "PaulPacifico.ShutterEncoder"
+      },
+      "specVersion": "20.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 261.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:22:01"
+    },
+    {
+      "id": "AnalogDevices.LTspice",
+      "name": "LTspice",
+      "description": {
+        "ar": "محاكاة الدوائر الإلكترونية",
+        "en": "LTspice┬« is a powerful, fast, and free SPICE simulator software, schematic capture and waveform viewer with enhancements and models for improving the simulation of analog circuits. Its graphical schematic capture interface allows you to probe schematics and produce simulation results, which can be explored further through the built-in waveform viewer."
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "AnalogDevices.LTspice"
+      },
+      "specVersion": "26.1.1.1",
+      "suggested": true,
+      "redistributable": false,
+      "order": 262.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:22:33",
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "LTspice.exe"
+      }
+    },
+    {
+      "id": "Prusa3D.PrusaSlicer",
+      "name": "PrusaSlicer",
+      "description": {
+        "ar": "تجهيز ملفات الطباعة ثلاثية الأبعاد",
+        "en": "PrusaSlicer (formerly known as Slic3r Prusa Edition or Slic3r PE) is our own in-house developed slicer software based on the open-source project Slic3r. PrusaSlicer is an open-source, feature-rich, frequently updated tool that contains everything you need to export the perfect print files for your Original Prusa 3D printer."
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Prusa3D.PrusaSlicer"
+      },
+      "specVersion": "2.9.6",
+      "suggested": true,
+      "redistributable": true,
+      "order": 263.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:23:17"
+    },
+    {
+      "id": "SoftFever.OrcaSlicer",
+      "name": "OrcaSlicer",
+      "description": {
+        "ar": "برنامج Slicer متقدم للطباعة ثلاثية الأبعاد",
+        "en": "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)"
+      },
+      "license": "AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SoftFever.OrcaSlicer"
+      },
+      "specVersion": "2.4.2",
+      "suggested": true,
+      "redistributable": true,
+      "order": 264.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:23:42"
+    },
+    {
+      "id": "Vivaldi.Vivaldi",
+      "name": "Vivaldi",
+      "description": {
+        "en": "Vivaldi is a web browser. But fun. It comes with a bunch of clever features built-in. ItΓÇÖs super flexible and does not track you.",
+        "ar": "متصفح غني بالمميزات"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Vivaldi.Vivaldi"
+      },
+      "specVersion": "8.2.4133.84",
+      "suggested": true,
+      "redistributable": false,
+      "order": 265.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:24:10"
+    },
+    {
+      "id": "OpenVPNTechnologies.OpenVPN",
+      "name": "OpenVPN",
+      "description": {
+        "en": "OpenVPN provides flexible VPN solutions to secure your data communications, whether it's for Internet privacy, remote access for employees, securing IoT, or for networking Cloud data centers.",
+        "ar": "الاتصال بشبكات VPN"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "security",
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OpenVPNTechnologies.OpenVPN"
+      },
+      "specVersion": "2.7.701",
+      "suggested": true,
+      "redistributable": true,
+      "order": 266.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:24:37"
+    },
+    {
+      "id": "QL-Win.QuickLook",
+      "name": "QuickLook",
+      "description": {
+        "en": "Bring macOS ΓÇ£Quick LookΓÇ¥ feature to Windows",
+        "ar": "معاينة أي ملف بمفتاح المسافة"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "essentials",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "QL-Win.QuickLook"
+      },
+      "specVersion": "4.5.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 267.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:24:51"
+    },
+    {
+      "id": "CPUID.HWMonitor",
+      "name": "CPUID HWMonitor",
+      "description": {
+        "en": "HWMonitor for Windows┬« x86/x64 is a hardware monitoring program that reads PC systems main health sensors : voltages, temperatures, powers, currents, fans speed, utilizations, clock speeds ...",
+        "ar": "مراقبة حرارة القطع وجهدها"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CPUID.HWMonitor"
+      },
+      "specVersion": "1.68",
+      "suggested": true,
+      "redistributable": false,
+      "order": 268.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:25:17"
+    },
+    {
+      "id": "Guru3D.Afterburner",
+      "name": "MSI Afterburner",
+      "description": {
+        "en": "MSI Afterburner monitoring and GPU overclocking tool.",
+        "ar": "التحكم في بطاقة الرسوميات ومراقبتها"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "system",
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Guru3D.Afterburner"
+      },
+      "specVersion": "4.6.6",
+      "suggested": true,
+      "redistributable": false,
+      "order": 269.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:25:33"
+    },
+    {
+      "id": "Wagnardsoft.DisplayDriverUninstaller",
+      "name": "Display Driver Uninstaller",
+      "description": {
+        "ar": "إزالة تعريف بطاقة الرسوميات بالكامل",
+        "en": "Display Driver Uninstaller (DDU) is a driver removal utility that can help you completely uninstall AMD/NVIDIA/INTEL graphics card drivers and packages from your system, trying to remove all leftovers (including registry keys, folders and files, driver store)."
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Wagnardsoft.DisplayDriverUninstaller"
+      },
+      "specVersion": "18.1.5.3",
+      "suggested": true,
+      "redistributable": true,
+      "order": 270.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:25:52"
+    },
+    {
+      "id": "Rainmeter.Rainmeter",
+      "name": "Rainmeter",
+      "description": {
+        "ar": "تزيين سطح المكتب بالأدوات",
+        "en": "Rainmeter allows you to display customizable skins on your desktop, from hardware usage meters to fully functional audio visualizers. You are only limited by your imagination and creativity."
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Rainmeter.Rainmeter"
+      },
+      "specVersion": "4.5.27.3934",
+      "suggested": true,
+      "redistributable": true,
+      "order": 271.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:26:07"
+    },
+    {
+      "id": "CharlesMilette.TranslucentTB",
+      "name": "TranslucentTB",
+      "description": {
+        "ar": "شريط مهام شفاف",
+        "en": "A lightweight (uses a few MB of RAM and almost no CPU) utility that makes the Windows taskbar translucent/transparent on Windows 10 and Windows 11."
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "CharlesMilette.TranslucentTB"
+      },
+      "specVersion": "2026.2.0.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 272.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:26:23"
+    },
+    {
+      "id": "RamenSoftware.Windhawk",
+      "name": "Windhawk",
+      "description": {
+        "en": "The customization marketplace for Windows programs. Customize your programs with available code snippets or create your own customizations.",
+        "ar": "تعديلات على شكل ويندوز وسلوكه"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "RamenSoftware.Windhawk"
+      },
+      "specVersion": "1.7.3",
+      "suggested": true,
+      "redistributable": false,
+      "order": 273.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:26:37"
+    },
+    {
+      "id": "Greenshot.Greenshot",
+      "name": "Greenshot",
+      "description": {
+        "ar": "لقطات شاشة مع التعليم عليها",
+        "en": "Greenshot is a light-weight screenshot software tool for Windows with the following key features:"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Greenshot.Greenshot"
+      },
+      "specVersion": "1.3.323",
+      "suggested": true,
+      "redistributable": true,
+      "order": 274.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:26:53"
+    },
+    {
+      "id": "OO-Software.AppBuster",
+      "name": "O&O AppBuster",
+      "description": {
+        "en": "O&O AppBuster allows users to easily remove or restore pre-installed Microsoft and third-party apps on Windows. This portable software does not require installation and features an intuitive interface, making it accessible even to non-experts. Users can view hidden apps and undo changes using restore points. The tool is free for private, business, and educational use and supports all Windows 10 and 11 versions.",
+        "ar": "إزالة التطبيقات المثبّتة مع ويندوز"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "system"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "OO-Software.AppBuster"
+      },
+      "specVersion": "1.4.1345",
+      "suggested": true,
+      "redistributable": false,
+      "order": 275.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:27:09"
+    },
+    {
+      "id": "Rclone.Rclone",
+      "name": "Rclone",
+      "description": {
+        "en": "Rclone (\"rsync for cloud storage\") is a command-line program to sync files and directories to and from different cloud storage providers.",
+        "ar": "المزامنة والنسخ مع خدمات التخزين السحابي"
+      },
+      "license": "MIT",
+      "licenseType": "oss",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Rclone.Rclone"
+      },
+      "specVersion": "1.75.1",
+      "suggested": true,
+      "redistributable": true,
+      "order": 276.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:27:23"
+    },
+    {
+      "id": "Samsung.SmartSwitch",
+      "name": "Smart Switch",
+      "description": {
+        "en": "User data can be transferred to Galaxy phones using Smart Switch from Windows, iOS, etc.",
+        "ar": "نسخ احتياطي لهواتف سامسونج ونقل بياناتها"
+      },
+      "license": "┬⌐ Samsung Electronics, Co., Ltd.",
+      "licenseType": "freeware",
+      "pages": [
+        "mobile",
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Samsung.SmartSwitch"
+      },
+      "specVersion": "4.3.24062.1",
+      "suggested": true,
+      "redistributable": false,
+      "order": 277.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:27:41"
+    },
+    {
+      "id": "Apple.iTunes",
+      "name": "iTunes",
+      "description": {
+        "en": "iTunes is the easiest way to enjoy everything you need to be entertained ΓÇö music, films and TV programmes ΓÇö and keep it all easily organised. Rent or buy films, download your favourite TV programmes and more.",
+        "ar": "إدارة الآيفون والنسخ الاحتياطي"
+      },
+      "license": "Proprietary",
+      "licenseType": "freeware",
+      "pages": [
+        "mobile",
+        "media"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Apple.iTunes"
+      },
+      "specVersion": "12.13.11.1",
+      "suggested": true,
+      "redistributable": false,
+      "order": 278.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:28:01"
+    },
+    {
+      "id": "Wesnoth.BattleForWesnoth",
+      "name": "Battle for Wesnoth",
+      "description": {
+        "ar": "لعبة استراتيجية بالأدوار",
+        "en": "The Battle for Wesnoth is an open source, turn-based strategy game with a high fantasy theme."
+      },
+      "license": "GPLv2",
+      "licenseType": "oss",
+      "pages": [
+        "games"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Wesnoth.BattleForWesnoth"
+      },
+      "specVersion": "1.18.4",
+      "suggested": true,
+      "redistributable": true,
+      "order": 279.0,
+      "addedBy": "add-program",
+      "addedAt": "2026-10-13T03:28:33"
+    }
+  ]
+}

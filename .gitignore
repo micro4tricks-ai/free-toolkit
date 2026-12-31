@@ -1,0 +1,7 @@
+launcher/bin/
+*.log
+*.key
+.env
+catalog/catalog.json.bak
+# setup files added from this PC with tools/add-program.ps1
+local-packages/
