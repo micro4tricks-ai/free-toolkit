@@ -7,7 +7,7 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 ## 2027-01-02
 
 - Seven more programs, 286 in all: Manager.io (accounting), QElectroTech (electrical diagrams), AB Download Manager, SimulIDE (Arduino and PIC circuits), GanttProject, MultiDrive (copies and erases disks) and Lunacy (screen design without internet). The rows for QuickBooks, AutoCAD Electrical and Microsoft Project, which had no program, now have one. Each card says what its program cannot do. Manager.io, MultiDrive and Lunacy are left out of a `-Edition public` disc.
-- Firefox is now Mozilla's Arabic build. Its language can be changed in its settings. For an English one, set the source of `Mozilla.Firefox` in `catalog/catalog.json` back to `Mozilla.Firefox`.
+- Firefox and Thunderbird are now Mozilla's Arabic builds. Their language can be changed in their settings. For English ones, take `.ar` off their sources, `Mozilla.Firefox.ar` and `Mozilla.Thunderbird.ar`, in `catalog/catalog.json`.
 - The catalog can keep a GitHub program at one fixed release (`tag`). GanttProject stays at 3.3 because 3.4 has a fault when linking tasks.
 - Fixed: a version such as 2.0 was read as 2, so that program was downloaded again at every `-Update`.
 - Fixed: saving to a folder given by its short Windows name (such as `C:\Users\LONGNA~1`) wrote a wrong list of hashes.
@@ -15,7 +15,7 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 <div dir="rtl">
 
 - سبعة برامج جديدة، فصار المجموع 286: Manager.io للمحاسبة، و QElectroTech للمخططات الكهربائية، و AB Download Manager، و SimulIDE لدوائر Arduino و PIC، و GanttProject، و MultiDrive لنسخ الأقراص ومسحها، و Lunacy لتصميم الواجهات دون إنترنت. وصار لكل من QuickBooks و AutoCAD Electrical و Microsoft Project بديل بعد أن كانت صفوفها بلا برنامج. وعلى كل بطاقة ما لا يفعله برنامجها. ولا تدخل Manager.io و MultiDrive و Lunacy في أسطوانة <code dir="ltr">-Edition public</code>.
-- صار Firefox النسخة العربية من Mozilla، ويمكن تغيير لغته من إعداداته. ولمن يريد الإنجليزية: أعد مصدر `Mozilla.Firefox` في `catalog/catalog.json` إلى `Mozilla.Firefox`.
+- صار Firefox و Thunderbird بالنسخة العربية من Mozilla، ويمكن تغيير لغتهما من الإعدادات. ولمن يريد الإنجليزية: احذف `.ar` من مصدريهما `Mozilla.Firefox.ar` و `Mozilla.Thunderbird.ar` في `catalog/catalog.json`.
 - يمكن للقائمة أن تثبّت برنامجًا من GitHub على إصدار بعينه (`tag`). وبقي GanttProject على 3.3 لأن في 3.4 عطلًا يصيب ربط المهام.
 - إصلاح: كان الإصدار 2.0 مثلًا يُقرأ 2، فيُنزَّل برنامجه من جديد مع كل `-Update`.
 - إصلاح: كان الحفظ في مجلد مكتوب باسمه المختصر في ويندوز (مثل <code dir="ltr">C:\Users\LONGNA~1</code>) يكتب قائمة بصمات خاطئة.

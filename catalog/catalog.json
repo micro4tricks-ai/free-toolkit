@@ -1094,12 +1094,16 @@
       ],
       "source": {
         "type": "winget",
-        "id": "Mozilla.Thunderbird"
+        "id": "Mozilla.Thunderbird.ar"
       },
       "specVersion": "157.0.1",
       "suggested": false,
       "redistributable": true,
-      "order": 34
+      "order": 34,
+      "notes": {
+        "en": "Its menus are in Arabic. To change them: Settings, General, Language.",
+        "ar": "قوائمه بالعربية، ويمكن تغييرها من الإعدادات ثم «عام» ثم «اللغة»."
+      }
     },
     {
       "id": "Xournal++.Xournal++",
