@@ -34,6 +34,7 @@ function Remove-CatalogProgram([string]$Id) {
     $c.programs = @($c.programs | Where-Object { $_.id -ne $Id })
     if (@($c.programs).Count -eq $before) { throw "'$Id' is not in the catalog" }
     Save-Catalog $c
+    Remove-Item -LiteralPath (Join-Path $script:Repo "catalog\icons\$(Get-SafeName $Id).png") -Force -ErrorAction SilentlyContinue
     $tipsPath = Join-Path $script:Repo 'catalog\tips.json'
     if (Test-Path $tipsPath) {
         $tips = Get-Content -Raw $tipsPath | ConvertFrom-Json -AsHashtable

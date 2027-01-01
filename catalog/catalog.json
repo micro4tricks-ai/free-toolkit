@@ -414,12 +414,16 @@
       ],
       "source": {
         "type": "winget",
-        "id": "Mozilla.Firefox"
+        "id": "Mozilla.Firefox.ar"
       },
       "specVersion": "157.0.1",
       "suggested": false,
       "redistributable": true,
-      "order": 6
+      "order": 6,
+      "notes": {
+        "en": "Its menus are in Arabic. To change them: Settings, General, Language.",
+        "ar": "قوائمه بالعربية، ويمكن تغييرها من الإعدادات ثم «عام» ثم «اللغة»."
+      }
     },
     {
       "id": "KeePassXCTeam.KeePassXC",
@@ -469,6 +473,9 @@
         "resolver": "msiAdmin",
         "runFile": "soffice.exe",
         "runArgs": "-env:UserInstallation=file:///{dirUrl}/profile"
+      },
+      "install": {
+        "extraArgs": "UI_LANGS=ar,en_US"
       }
     },
     {
@@ -668,7 +675,10 @@
       "suggested": false,
       "redistributable": false,
       "order": 16,
-      "notes": "Microsoft package (appx) of the legacy DirectX libraries: only apps from the Microsoft Store use it"
+      "notes": {
+        "en": "Microsoft package (appx) of the legacy DirectX libraries: only apps from the Microsoft Store use it",
+        "ar": "حزمة من Microsoft لمكتبات DirectX القديمة: تستخدمها تطبيقات متجر Microsoft وحدها."
+      }
     },
     {
       "id": "SoftDeluxe.FreeDownloadManager",
@@ -1084,12 +1094,16 @@
       ],
       "source": {
         "type": "winget",
-        "id": "Mozilla.Thunderbird"
+        "id": "Mozilla.Thunderbird.ar"
       },
       "specVersion": "157.0.1",
       "suggested": false,
       "redistributable": true,
-      "order": 34
+      "order": 34,
+      "notes": {
+        "en": "Its menus are in Arabic. To change them: Settings, General, Language.",
+        "ar": "قوائمه بالعربية، ويمكن تغييرها من الإعدادات ثم «عام» ثم «اللغة»."
+      }
     },
     {
       "id": "Xournal++.Xournal++",
@@ -1200,7 +1214,11 @@
       "specVersion": "2.3.10",
       "suggested": false,
       "redistributable": true,
-      "order": 39
+      "order": 39,
+      "notes": {
+        "en": "Open it once with internet: it downloads the board files it needs to compile.",
+        "ar": "افتحه مرة واحدة والجهاز متصل بالإنترنت لينزّل ملفات اللوحات، فلا يُترجم الكود من دونها."
+      }
     },
     {
       "id": "Audacity.Audacity",
@@ -1560,7 +1578,8 @@
         "resolver": "direct",
         "downloadUrl": "https://downloads.scratch.mit.edu/desktop/Scratch%20Setup.exe",
         "installerType": "nullsoft",
-        "args": "/S /allusers"
+        "args": "/S /allusers",
+        "wingetId": "MITMediaLab.Scratch.3"
       },
       "specVersion": null,
       "suggested": false,
@@ -2117,7 +2136,10 @@
       "install": {
         "needsVBScript": true
       },
-      "notes": "Its installer uses VBScript (a Windows optional feature that newer Windows versions remove)"
+      "notes": {
+        "en": "Its installer uses VBScript (a Windows optional feature that newer Windows versions remove)",
+        "ar": "يحتاج مثبّته إلى VBScript، وهي ميزة اختيارية في ويندوز تحذفها الإصدارات الأحدث."
+      }
     },
     {
       "id": "Neovim.Neovim",
@@ -2241,7 +2263,10 @@
       "suggested": true,
       "redistributable": true,
       "order": 84,
-      "notes": "AI models are downloaded separately after install"
+      "notes": {
+        "en": "AI models are downloaded separately after install",
+        "ar": "تُنزَّل نماذج الذكاء الاصطناعي وحدها بعد التثبيت، وهي كبيرة."
+      }
     },
     {
       "id": "ShiningLight.OpenSSL.Light",
@@ -2394,7 +2419,10 @@
       "suggested": true,
       "redistributable": true,
       "order": 91,
-      "notes": "rustup downloads the Rust toolchain during setup (needs internet)",
+      "notes": {
+        "en": "rustup downloads the Rust toolchain during setup (needs internet)",
+        "ar": "ينزّل أدوات Rust أثناء التثبيت، فيحتاج إلى الإنترنت."
+      },
       "install": {
         "needsInternet": true
       }
@@ -2605,7 +2633,11 @@
       "specVersion": "8.2.12-0",
       "suggested": false,
       "redistributable": false,
-      "order": 100
+      "order": 100,
+      "notes": {
+        "en": "Its PHP 8.2 stopped getting security fixes at the end of 2026. Fine for learning on your own PC; for new work choose Laragon.",
+        "ar": "توقفت الإصلاحات الأمنية لإصدار PHP 8.2 الذي يحمله في نهاية 2026. يصلح للتعلّم على جهازك، وللعمل الجديد اختر Laragon."
+      }
     },
     {
       "id": "ZedIndustries.Zed",
@@ -2673,7 +2705,10 @@
       "install": {
         "sandboxUntestable": "Turns on WSL 2 / Virtual Machine Platform with DISM, which a Windows Sandbox cannot do"
       },
-      "notes": "Turns on WSL 2 (needs virtualization in the BIOS) and asks for a restart; WSL may need the internet to update on first start"
+      "notes": {
+        "en": "Turns on WSL 2 (needs virtualization in the BIOS) and asks for a restart; WSL may need the internet to update on first start",
+        "ar": "يشغّل WSL 2 (يلزم تفعيل المحاكاة الافتراضية في BIOS) ويطلب إعادة التشغيل، وقد يحتاج WSL إلى الإنترنت ليحدّث نفسه عند أول تشغيل."
+      }
     },
     {
       "id": "Mobatek.MobaXterm",
@@ -3248,7 +3283,11 @@
       "specVersion": "3.3.1.4940",
       "suggested": false,
       "redistributable": false,
-      "order": 127
+      "order": 127,
+      "notes": {
+        "en": "Does not support Arabic text yet.",
+        "ar": "لا يدعم الكتابة بالعربية بعد."
+      }
     },
     {
       "id": "FastStone.Viewer",
@@ -3365,7 +3404,10 @@
         "type": "exe",
         "args": "--script \"{disc}\\app\\installer-scripts\\qtifw-auto.qs\""
       },
-      "notes": "Qt Installer Framework 3 setup (WinGet calls it NSIS): installed with a control script that clicks through the wizard"
+      "notes": {
+        "en": "Its setup wizard is clicked through for you: a window may appear for a moment.",
+        "ar": "تُكمَل نافذة تثبيته تلقائيًا، وقد تظهر لحظة ثم تختفي."
+      }
     },
     {
       "id": "ChidiWilliams.Buzz",
@@ -3416,7 +3458,10 @@
       "install": {
         "interactive": true
       },
-      "notes": "After setup it asks which sound devices to use, then needs a restart"
+      "notes": {
+        "en": "After setup it asks which sound devices to use, then needs a restart",
+        "ar": "بعد التثبيت يسألك عن أجهزة الصوت التي تريد استخدامه معها، ثم يلزم إعادة التشغيل."
+      }
     },
     {
       "id": "HandBrake.HandBrake",
@@ -3673,7 +3718,10 @@
       "install": {
         "addToPath": true,
         "noShortcut": true
-      }
+      },
+      "requires": [
+        "DenoLand.Deno"
+      ]
     },
     {
       "id": "davinci-resolve-free",
@@ -3823,7 +3871,11 @@
       "specVersion": "2.2.1.5",
       "suggested": false,
       "redistributable": true,
-      "order": 152
+      "order": 152,
+      "notes": {
+        "en": "Works with DXF. It does not open DWG files from AutoCAD 2018 or later, and never saves DWG: ask for a DXF copy.",
+        "ar": "يعمل بملفات DXF. لا يفتح ملفات DWG من AutoCAD 2018 وما بعده، ولا يحفظ DWG أبدًا: اطلب نسخة DXF من الملف."
+      }
     },
     {
       "id": "OpenSCAD.OpenSCAD",
@@ -4130,7 +4182,7 @@
       "order": 167
     },
     {
-      "id": "SyncTrayzor.SyncTrayzor",
+      "id": "GermanCoding.SyncTrayzor",
       "name": "Syncthing (SyncTrayzor)",
       "description": {
         "en": null,
@@ -4144,9 +4196,9 @@
       ],
       "source": {
         "type": "winget",
-        "id": "SyncTrayzor.SyncTrayzor"
+        "id": "GermanCoding.SyncTrayzor"
       },
-      "specVersion": "1.1.29.0",
+      "specVersion": "2.2.0",
       "suggested": true,
       "redistributable": true,
       "order": 168
@@ -5066,7 +5118,10 @@
         "interactive": true,
         "args": ""
       },
-      "notes": "The free edition has no silent install (Business Edition only): its normal setup window opens"
+      "notes": {
+        "en": "The free edition cannot be installed automatically: its normal setup window opens and you finish it yourself.",
+        "ar": "النسخة المجانية لا تُثبَّت تلقائيًا: تُفتح نافذة تثبيتها المعتادة وتكملها بنفسك."
+      }
     },
     {
       "id": "Kopia.KopiaUI",
@@ -5219,25 +5274,29 @@
       }
     },
     {
-      "id": "nomic.gpt4all",
-      "name": "GPT4All",
+      "id": "DenoLand.Deno",
+      "name": "Deno",
       "description": {
         "en": null,
-        "ar": "نماذج ذكاء اصطناعي محلية تقرأ ملفاتك"
+        "ar": "تشغيل JavaScript و TypeScript خارج المتصفح"
       },
       "license": "MIT",
       "licenseType": "oss",
       "pages": [
-        "ai"
+        "developers"
       ],
       "source": {
         "type": "winget",
-        "id": "nomic.gpt4all"
+        "id": "DenoLand.Deno"
       },
-      "specVersion": "3.10.0",
-      "suggested": true,
+      "specVersion": "2.9.10",
+      "suggested": false,
       "redistributable": true,
-      "order": 218
+      "order": 218,
+      "install": {
+        "addToPath": true,
+        "noShortcut": true
+      }
     },
     {
       "id": "Jan.Jan",
@@ -5451,7 +5510,10 @@
       "suggested": false,
       "redistributable": false,
       "order": 228,
-      "notes": "The Steam client downloads its own files on first run (needs internet)"
+      "notes": {
+        "en": "The Steam client downloads its own files on first run (needs internet)",
+        "ar": "ينزّل Steam بقية ملفاته عند أول تشغيل، فيحتاج إلى الإنترنت."
+      }
     },
     {
       "specVersion": "2.4.0",
@@ -5483,6 +5545,11 @@
         "packageNames": [
           "Microsoft.WindowsAppRuntime.2"
         ]
+      },
+      "install": {
+        "type": "exe",
+        "args": "--quiet",
+        "wingetDownload": true
       }
     },
     {
@@ -5510,7 +5577,10 @@
       "install": {
         "copyLocal": true
       },
-      "notes": "Its setup unpacks next to itself, so Free Toolkit runs it from a copy on the hard disk"
+      "notes": {
+        "en": "A daily trial version of Chrome: it may be unstable. Keep a stable browser beside it.",
+        "ar": "نسخة تجريبية يومية من Chrome وقد لا تكون مستقرة. أبقِ معها متصفحًا مستقرًا."
+      }
     },
     {
       "id": "RProject.R",
@@ -6680,6 +6750,212 @@
       "order": 279.0,
       "addedBy": "add-program",
       "addedAt": "2026-10-13T03:28:33"
+    },
+    {
+      "id": "Manager.io",
+      "name": "Manager.io",
+      "description": {
+        "ar": "محاسبة وفواتير ومخزون لمنشأة صغيرة، بواجهة عربية",
+        "en": "Accounting, invoices and stock for a small business on one PC"
+      },
+      "license": "FSL-1.1, source available",
+      "licenseType": "freeware",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://www.manager.io/download/",
+        "resolver": "github",
+        "repo": "managerhq/Manager",
+        "assetPattern": "^Manager-x64\\.appx$",
+        "installerType": "msix"
+      },
+      "specVersion": "26.12.29",
+      "suggested": true,
+      "redistributable": false,
+      "order": 280,
+      "notes": {
+        "en": "For one user on one PC. Government e-invoicing needs an online service. Books opened in a newer version do not open in an older one.",
+        "ar": "لمستخدم واحد على جهاز واحد. تحتاج الفاتورة الإلكترونية الحكومية إلى خدمة عبر الإنترنت. وما يُفتح من الدفاتر في إصدار أحدث لا يفتحه إصدار أقدم."
+      },
+      "detect": {
+        "displayNames": [],
+        "productCodes": [],
+        "packageNames": [
+          "Manager"
+        ]
+      }
+    },
+    {
+      "id": "QElectroTech.QElectroTech",
+      "name": "QElectroTech",
+      "description": {
+        "ar": "رسم المخططات الكهربائية ولوحات التحكم",
+        "en": "Wiring diagrams for control panels, machines and buildings"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "QElectroTech.QElectroTech"
+      },
+      "specVersion": "0.100.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 281,
+      "notes": {
+        "en": "It draws, it does not calculate. Leave \"Use the whole page\" unticked when printing, or the edge of the sheet is cut off.",
+        "ar": "يرسم ولا يحسب. اترك خيار «Use the whole page» غير محدَّد عند الطباعة، وإلا قُطع طرف اللوحة."
+      }
+    },
+    {
+      "id": "amir1376.ABDownloadManager",
+      "name": "AB Download Manager",
+      "description": {
+        "ar": "مدير تنزيلات مفتوح المصدر بواجهة عربية، بديل عن IDM",
+        "en": "Open source download manager, an IDM alternative"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "amir1376.ABDownloadManager"
+      },
+      "specVersion": "1.12.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 282,
+      "notes": {
+        "en": "The browser add-on comes from the browser's store and needs the internet. Use this or Free Download Manager, not both.",
+        "ar": "تُضاف إضافة المتصفح من متجره عبر الإنترنت. ويكفيك هو أو Free Download Manager، فلا حاجة إلى الاثنين."
+      }
+    },
+    {
+      "id": "SimulIDE.SimulIDE",
+      "name": "SimulIDE",
+      "description": {
+        "ar": "محاكاة دوائر Arduino و PIC و AVR قبل شراء القطع",
+        "en": "Simulates Arduino, PIC and AVR circuits before you buy parts"
+      },
+      "license": "GPL-3.0 / AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SimulIDE.SimulIDE"
+      },
+      "specVersion": "1.1.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 283,
+      "notes": {
+        "en": "Runs ready .hex files offline. To compile new code, open the Arduino IDE once with internet first. Analog results are approximate.",
+        "ar": "يشغّل ملفات hex الجاهزة دون إنترنت. ولترجمة كود جديد افتح Arduino IDE مرة واحدة والجهاز متصل بالإنترنت. ونتائجه التماثلية تقريبية."
+      }
+    },
+    {
+      "id": "GanttProject.GanttProject",
+      "name": "GanttProject",
+      "description": {
+        "ar": "جداول المشاريع ومخططات جانت",
+        "en": "Project schedules and Gantt charts"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "engineers"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-3.3.3330",
+        "resolver": "github",
+        "repo": "bardsoftware/ganttproject",
+        "tag": "ganttproject-3.3.3330",
+        "tagPrefix": "ganttproject-",
+        "assetPattern": "^ganttproject-[\\d.]+\\.msi$",
+        "installerType": "msi",
+        "args": "/qn /norestart"
+      },
+      "specVersion": "3.3.3330",
+      "suggested": true,
+      "redistributable": true,
+      "order": 284,
+      "notes": {
+        "en": "Reads .mpp files but does not save them. Export charts as PNG: Arabic may come out broken in PDF. Kept at 3.3 because 3.4 has a fault when linking tasks.",
+        "ar": "يقرأ ملفات mpp ولا يحفظها، وواجهته العربية غير مكتملة. صدّر المخطط صورة PNG، فقد لا تظهر العربية سليمة في PDF. ثُبّت على الإصدار 3.3 لأن في 3.4 عطلًا يصيب ربط المهام."
+      },
+      "detect": {
+        "displayNames": [
+          "GanttProject-3.3",
+          "GanttProject"
+        ],
+        "productCodes": []
+      },
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "GanttProject-3.3.exe"
+      }
+    },
+    {
+      "id": "Atola.MultiDrive",
+      "name": "MultiDrive",
+      "description": {
+        "ar": "نسخ القرص كاملًا، ولو كانت فيه قطاعات تالفة، ومسحه قبل بيعه",
+        "en": "Clones, images and erases whole disks, damaged ones too"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Atola.MultiDrive"
+      },
+      "specVersion": "2.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 285,
+      "notes": {
+        "en": "Check the disk before you start: choosing the wrong one erases it for good. It cannot clone the running Windows disk. It sends usage data unless you switch that off in Preferences.",
+        "ar": "تأكد من القرص قبل أن تبدأ: اختيار القرص الخطأ يمحو ما عليه نهائيًا. ولا ينسخ قرص ويندوز وهو يعمل. ويرسل بيانات الاستخدام ما لم توقف ذلك من Preferences."
+      }
+    },
+    {
+      "id": "Icons8.Lunacy",
+      "name": "Lunacy",
+      "description": {
+        "ar": "تصميم واجهات المواقع والتطبيقات دون إنترنت",
+        "en": "Designs app and web screens offline"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Icons8.Lunacy"
+      },
+      "specVersion": "16.0.0.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 286,
+      "notes": {
+        "en": "Works on local files without an account. Right-aligned Arabic text may stick out of its box.",
+        "ar": "يعمل على ملفاتك دون حساب. وقد يخرج النص العربي المحاذى إلى اليمين عن إطاره."
+      }
     }
   ]
 }

@@ -7,8 +7,12 @@ if ($PSVersionTable.PSVersion.Major -le 5) {
             "$env:ProgramFiles\WindowsPowerShell\Modules", "$env:WINDIR\system32\WindowsPowerShell\v1.0\Modules") -join ';')
 }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot 'Recipe.ps1')   # shared with the disc build
 
 $script:InstallTimeoutMinutes = 45
+# WinGet 1.30.320 (December 2026) refuses a portable package in an administrator window, which this one always is,
+# unless it is installed for the whole PC (0x8A15007D).
+$script:WingetPortableRefused = -1978335107
 $script:FirstRunIds = @('Microsoft.DotNet.DesktopRuntime.8', 'Microsoft.DotNet.DesktopRuntime.10',
     'Microsoft.VCRedist.2015+.x64', 'Microsoft.VCRedist.2015+.x86', 'Microsoft.DirectX')
 
@@ -61,6 +65,12 @@ function Get-FtInstalledApps {
         }
     }
     return $list
+}
+
+function Get-FtRootLength([string]$Root) {
+    # How much of a listed file's full name is $Root. Windows lists C:\Users\LONGNA~1 by its long name, so the length of $Root itself can be wrong.
+    $one = Get-ChildItem -LiteralPath $Root -Force | Select-Object -First 1
+    if ($one) { $one.FullName.Length - $one.Name.Length } else { $Root.TrimEnd('\').Length + 1 }
 }
 
 function Get-FtNormalizedName([string]$s) {
@@ -169,9 +179,10 @@ function Test-FtPackageFile($Program, [string]$Path) {
 
 function Add-FtMachinePath([string]$Dir, [string]$LogPath) {
     $key = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
-    $cur = (Get-ItemProperty $key -Name Path).Path
+    # Read as written: entries such as %SystemRoot%\system32 must go back as they are, not expanded.
+    $cur = [string](Get-Item $key).GetValue('Path', '', 'DoNotExpandEnvironmentNames')
     if (($cur -split ';') -contains $Dir) { return }
-    Set-ItemProperty $key -Name Path -Value ($cur.TrimEnd(';') + ';' + $Dir)
+    Set-ItemProperty $key -Name Path -Value ($cur.TrimEnd(';') + ';' + $Dir) -Type ExpandString
     Write-FtLog $LogPath "Added to PATH: $Dir"
 }
 
@@ -182,7 +193,7 @@ function Install-FtPortable($Program, [string]$SourceDir, [object[]]$Files, [str
     Get-ChildItem $dest -Recurse -File | ForEach-Object { $_.IsReadOnly = $false }
     Set-Content -Path (Join-Path $dest '.freetoolkit-version') -Value $Version
     $targets = @($Files | Where-Object { $_ })
-    if ($targets.Count -eq 0) { $targets = @(Get-ChildItem $dest -Filter *.exe -Recurse | Select-Object -First 1 | ForEach-Object { $_.FullName.Substring($dest.Length + 1) }) }
+    if ($targets.Count -eq 0) { $targets = @(Get-ChildItem $dest -Filter *.exe -Recurse | Select-Object -First 1 | ForEach-Object { $_.FullName.Substring((Get-FtRootLength $dest)) }) }
     $inst = $Program['install']
     if ($inst -and $inst['addToPath']) {
         # Command-line tools: make them runnable from any terminal, like winget does.
@@ -298,7 +309,7 @@ function Get-FtWorkRoot {
 
 function New-FtWorkDir([string]$Prefix = 'ft_') {
     $d = Join-Path (Get-FtWorkRoot) ($Prefix + [guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory $d | Out-Null
+    [void][IO.Directory]::CreateDirectory($d)   # New-Item fails below a short name (C:\Users\LONGNA~1) when the folder above is new too
     return $d
 }
 
@@ -452,6 +463,75 @@ function Invoke-FtFromLocalCopy($Program, [string]$Type, [string]$File, [string]
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
+function Get-FtWingetPackageRoot { Join-Path $env:ProgramFiles 'WinGet\Packages' }   # portables installed with --scope machine
+
+function New-FtWingetShortcut($Program, [string]$WingetId, [string]$LogPath) {
+    # WinGet puts a portable's command on the PATH but makes no Start menu entry: add one, as for portables from the disc.
+    $inst = $Program['install']
+    if ($inst -and $inst['noShortcut']) { return }
+    $dir = Get-ChildItem (Get-FtWingetPackageRoot) -Directory -Filter "${WingetId}_*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $dir) { Write-FtLog $LogPath "No folder for $WingetId in $(Get-FtWingetPackageRoot): no shortcut made"; return }
+    $main = $null
+    if ($inst -and $inst['runFile']) { $main = Get-ChildItem -Path (Join-Path $dir.FullName ($inst['runFile'] -replace '/', '\')) -File -ErrorAction SilentlyContinue | Select-Object -First 1 }
+    $exes = @(Get-ChildItem $dir.FullName -Recurse -File -Filter *.exe)
+    if (-not $main -and $exes.Count -eq 1) { $main = $exes[0] }
+    if (-not $main) {
+        # Several programs: the one named after the package (the shortest such name: Godot, not Godot_console).
+        $want = ([string]$Program['name'] -replace '[^A-Za-z0-9]', '').ToLowerInvariant()
+        if ($want) {
+            $main = $exes | Where-Object { ($_.BaseName -replace '[^A-Za-z0-9]', '').ToLowerInvariant().StartsWith($want) } |
+                Sort-Object { $_.FullName.Split('\').Count }, { $_.BaseName.Length } | Select-Object -First 1
+        }
+    }
+    if ($main) { New-FtShortcut $Program['name'] $main.FullName; return }
+    # A set of tools (TestDisk, Sysinternals): its folder. Most packages have one folder inside the package folder.
+    $inner = @(Get-ChildItem $dir.FullName -Directory)
+    $open = if ($inner.Count -eq 1 -and -not (Get-ChildItem $dir.FullName -File -Filter *.exe)) { $inner[0] } else { $dir }
+    if ($exes) { New-FtShortcut $Program['name'] $open.FullName }
+}
+
+function Get-FtWingetId($Program) {
+    # Some programs come from the publisher's own page for the disc but are in WinGet too (wingetId).
+    $src = $Program['source']
+    if (-not $src) { return $null }
+    if ($src['type'] -eq 'winget') { return $src['id'] }
+    return $src['wingetId']
+}
+
+function Install-FtOnline($Program, [string]$WingetId, [string]$LogPath) {
+    # Programs that are not on the disc: WinGet downloads them from their official source and checks their hash.
+    $wg = Get-FtWinget
+    if (-not $wg) { throw 'Not on this disc, and WinGet is not available on this PC' }
+    $common = '--accept-source-agreements --accept-package-agreements --disable-interactivity'
+    $done = @{ status = 'online'; code = 0; message = 'Downloaded and installed from the official source' }
+    $inst = $Program['install']
+    if ($inst -and $inst['wingetDownload']) {
+        # WinGet lists this setup as a portable program and would only file it away: download it, then run it.
+        $tmp = New-FtWorkDir
+        try {
+            $code = Invoke-FtProcess $wg "download --id `"$WingetId`" --exact --source winget --download-directory `"$tmp`" $common" $LogPath
+            if ($code -ne 0) { throw "winget exit code $code" }
+            $setup = Get-ChildItem $tmp -Filter *.exe -File | Select-Object -First 1
+            if (-not $setup) { throw 'WinGet downloaded no setup file' }
+            $code = Invoke-FtProcess $setup.FullName ([string]$inst['args']) $LogPath
+            if ($code -notin 0, 3010, 1641) { throw "Installer exit code $code" }
+            if ($code -ne 0) { $done.status = 'reboot'; $done.code = $code; $done.message = 'Installed; restart needed' }
+            return $done
+        } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+    $ask = "install --id `"$WingetId`" --exact --source winget --silent $common"
+    if ($inst -and $inst['extraArgs']) { $ask += " --custom `"$($inst['extraArgs'])`"" }   # added to the publisher's own switches, as from the disc
+    $code = Invoke-FtProcess $wg $ask $LogPath
+    if ($code -eq $script:WingetPortableRefused) {
+        Write-FtLog $LogPath 'WinGet installs portable programs from an administrator window only for the whole PC; asking again'
+        $code = Invoke-FtProcess $wg "$ask --scope machine" $LogPath
+        if ($code -eq 0) { try { New-FtWingetShortcut $Program $WingetId $LogPath } catch { Write-FtLog $LogPath "Shortcut: $($_.Exception.Message)" } }
+    }
+    if ($code -eq 0) { return $done }
+    if ($code -eq -1978335189) { return @{ status = 'already'; code = $code; message = 'Already up to date' } }
+    throw "winget exit code $code"
+}
+
 function Install-FtProgram($Program, [string]$DiscRoot, [string]$LogPath, [switch]$DryRun, [switch]$AllowOnline) {
     # Returns @{ status = ok|reboot|already|failed|opened|online; code; message }
     $name = $Program['name']
@@ -459,14 +539,13 @@ function Install-FtProgram($Program, [string]$DiscRoot, [string]$LogPath, [switc
     try {
         if (-not $Program['onDisc']) {
             $src = $Program['source']
-            if ($src['type'] -eq 'winget' -and $AllowOnline) {
-                $wg = Get-FtWinget
-                if (-not $wg) { throw 'Not on this disc, and WinGet is not available on this PC' }
+            $wingetId = Get-FtWingetId $Program
+            if ($wingetId -and -not $AllowOnline) {
+                return @{ status = 'needsNet'; code = 0; message = 'Not here and no internet: connect and install again' }
+            }
+            if ($wingetId) {
                 if ($DryRun) { return @{ status = 'online'; code = 0; message = 'dry run: winget install' } }
-                $code = Invoke-FtProcess $wg "install --id `"$($src['id'])`" --exact --source winget --silent --accept-source-agreements --accept-package-agreements --disable-interactivity" $LogPath
-                if ($code -eq 0) { return @{ status = 'online'; code = 0; message = 'Downloaded and installed from the official source' } }
-                if ($code -eq -1978335189) { return @{ status = 'already'; code = $code; message = 'Already up to date' } }
-                throw "winget exit code $code"
+                return (Install-FtOnline $Program $wingetId $LogPath)
             }
             $url = if ($Program['homepage']) { $Program['homepage'] } else { $src['url'] }
             if (-not $DryRun -and $url) { Start-Process explorer.exe $url }
@@ -490,7 +569,7 @@ function Install-FtProgram($Program, [string]$DiscRoot, [string]$LogPath, [switc
             if ($x -and (Get-FtSha256 (Join-Path $DiscRoot ($x['file'] -replace '/', '\'))) -ne $x['sha256']) { throw "SHA256 mismatch: $($x['file'])" }
         }
         $type = [string]$inst['type']
-        $argsText = ([string]$inst['args']).Replace('{disc}', $DiscRoot.TrimEnd('\'))   # e.g. a control script shipped on the disc
+        $argsText = ("$($inst['args']) $($inst['extraArgs'])".Trim()).Replace('{disc}', $DiscRoot.TrimEnd('\'))   # e.g. a control script shipped on the disc
         if ($DryRun) { Write-FtLog $LogPath "DRY RUN $type $file $argsText"; return @{ status = 'ok'; code = 0; message = "dry run: $type $argsText" } }
 
         $code = 0
@@ -603,10 +682,16 @@ function Resolve-FtQueue($Selected, $AllPrograms, $Apps) {
 }
 
 function Test-FtDisc([string]$DiscRoot, [scriptblock]$OnProgress) {
-    # Checks every file against SHA256SUMS.txt. Returns @{ total; ok; bad = @(paths); missing = @(paths) }
+    # Checks every file against SHA256SUMS.txt, and the packages the catalog names against the catalog when the list does not have
+    # them. Returns @{ total; ok; bad = @(paths); missing = @(paths) }
     $sums = Join-Path $DiscRoot 'SHA256SUMS.txt'
-    $lines = @([IO.File]::ReadAllLines($sums, [Text.Encoding]::UTF8) | Where-Object { $_ -match '^[0-9a-f]{64}  ' })
-    $res = @{ total = $lines.Count; ok = 0; bad = @(); missing = @() }
+    $lines = @(if (Test-Path -LiteralPath $sums) { [IO.File]::ReadAllLines($sums, [Text.Encoding]::UTF8) | Where-Object { $_ -match '^[0-9a-f]{64}  ' } })
+    $res = @{ total = 0; ok = 0; bad = @(); missing = @() }
+    if (-not $lines.Count) { $res.missing += 'SHA256SUMS.txt'; $res.total = 1 }   # saving to a stick was cut off: never "intact"
+    $listed = @{}; foreach ($l in $lines) { $listed[$l.Substring(66)] = $true }
+    $programs = try { @((Read-FtCatalog $DiscRoot)['programs']) } catch { @() }
+    $lines += @(foreach ($p in $programs) { if ($p -and $p['onDisc']) { foreach ($f in Get-FtSavedRefs $p) { if (-not $listed[$f['file']]) { "$($f['sha256'])  $($f['file'])" } } } })
+    $res.total += $lines.Count
     $i = 0
     foreach ($l in $lines) {
         $i++
@@ -617,4 +702,263 @@ function Test-FtDisc([string]$DiscRoot, [scriptblock]$OnProgress) {
         if ((Get-FtSha256 $path) -eq $hash) { $res.ok++ } else { $res.bad += $rel }
     }
     return $res
+}
+
+# ------------------------------------------------------------------ saving programs to a USB stick
+# <target>\FreeToolkit gets this window, a catalog and the chosen programs, and then works like the disc, without internet.
+# Every program has a folder named after its content (packages\<id>-<hash>), and folders the catalog no longer names are removed
+# last: pulling the stick out half way leaves what was there before in working order.
+
+function ConvertTo-FtPlain($Object) {
+    # A copy made of dictionaries and arrays only, like what Read-FtCatalog returns.
+    $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer; $ser.MaxJsonLength = [int]::MaxValue
+    return , $ser.DeserializeObject((ConvertTo-Json $Object -Depth 12 -Compress))
+}
+
+function Write-FtCatalog($Catalog, [string]$Root) {
+    $f = Join-Path $Root 'catalog.json'
+    [IO.File]::WriteAllText("$f.new", (ConvertTo-Json $Catalog -Depth 14 -Compress), (New-Object Text.UTF8Encoding $false))
+    Move-Item -LiteralPath "$f.new" -Destination $f -Force
+}
+
+function Resolve-FtSaveTarget([string]$Folder, [string]$DiscRoot) {
+    # Where to save when the user picks $Folder. Returns @{ path } or @{ error = taken|inside|readonly }.
+    $mediumOf = { param($d) try { [string](Read-FtCatalog $d)['medium'] } catch { '' } }
+    $path = if ((Test-Path -LiteralPath (Join-Path $Folder 'catalog.json')) -and (& $mediumOf $Folder) -in 'usb', 'online') { $Folder } else { Join-Path $Folder 'FreeToolkit' }
+    $path = [IO.Path]::GetFullPath($path).TrimEnd('\'); $root = [IO.Path]::GetFullPath($DiscRoot).TrimEnd('\')
+    $same = $path -eq $root
+    if (-not $same -and ($path + '\').StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) { return @{ error = 'inside' } }
+    # Never write into a folder that is not ours.
+    if ((Test-Path -LiteralPath $path) -and @(Get-ChildItem -LiteralPath $path -Force | Where-Object { $_.Name -notin 'catalog.json.new', '.freetoolkit-write' } | Select-Object -First 1).Count) {
+        $m = & $mediumOf $path
+        if ($m -ne 'usb' -and -not ($same -and $m -eq 'online')) { return @{ error = 'taken' } }
+    }
+    try {
+        New-Item -ItemType Directory -Force $path -ErrorAction Stop | Out-Null
+        $probe = Join-Path $path '.freetoolkit-write'; [IO.File]::WriteAllText($probe, ''); [IO.File]::Delete($probe)
+    } catch { return @{ error = 'readonly' } }
+    return @{ path = $path; same = $same }
+}
+
+function Get-FtSavedRefs($Program) {
+    # Every file of a program that the catalog names with a hash.
+    $inst = $Program['install']; $pp = $Program['portable']
+    return @(@($Program) + @(if ($inst) { @($inst['extraFiles']) + @($inst['frameworks']) }) + @(if ($pp -and $pp['file']) { $pp }) | Where-Object { $_ -and $_['file'] })
+}
+
+function Test-FtSaved($Program, [string]$Root, [switch]$Intact) {
+    # -Intact: read the files too, so that saving again repairs a damaged one.
+    if (-not $Program -or -not $Program['onDisc']) { return $false }
+    foreach ($r in Get-FtSavedRefs $Program) {
+        $f = Join-Path $Root ($r['file'] -replace '/', '\')
+        if (-not (Test-Path -LiteralPath $f)) { return $false }
+        if ($Intact) { try { if ((Get-FtSha256 $f) -ne $r['sha256']) { return $false } } catch { return $false } }
+    }
+    return $true
+}
+
+function Copy-FtChecked([string]$From, [string]$To, [string]$Sha256) {
+    $len = (Get-Item -LiteralPath $From).Length
+    $d = try { New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($To)) } catch { $null }
+    if ($d -and $d.IsReady) {
+        if ($d.DriveFormat -eq 'FAT32' -and $len -ge 4GB) { throw 'This file is larger than 4 GB, which a FAT32 stick cannot hold: format the stick as exFAT' }
+        if ($d.AvailableFreeSpace -lt $len + 20MB) { throw "Not enough space: needs $([Math]::Ceiling($len / 1MB)) MB, $([Math]::Floor($d.AvailableFreeSpace / 1MB)) MB free" }
+    }
+    New-Item -ItemType Directory -Force (Split-Path $To -Parent) | Out-Null
+    Copy-Item -LiteralPath $From -Destination $To -Force -ErrorAction Stop
+    (Get-Item -LiteralPath $To).IsReadOnly = $false
+    if ((Get-FtSha256 $To) -ne $Sha256) { throw "The copy differs from the original: $(Split-Path $To -Leaf)" }
+}
+
+function Get-FtWingetVersion([string]$Winget, [string]$Id) {
+    # The newest version, or $null when WinGet's answer is not understood (it speaks the language of Windows): then the file is fetched again.
+    $out = & $Winget show --id $Id --exact --source winget --accept-source-agreements --disable-interactivity 2>$null | Out-String
+    if ($out -match '(?m)^Version:\s*(\S.*?)\s*$') { return $Matches[1] }
+    return $null
+}
+
+function Get-FtDownload([string]$Winget, [string]$Id, [string]$Dir, [string]$LogPath) {
+    # Same order as the disc build: the 64-bit setup for the whole PC first, then whatever the package offers.
+    $code = 0
+    foreach ($extra in '--architecture x64 --scope machine', '--architecture x64', '--scope machine', '') {
+        if (Test-Path $Dir) { Remove-Item -LiteralPath $Dir -Recurse -Force }
+        New-Item -ItemType Directory $Dir | Out-Null
+        $code = Invoke-FtProcess $Winget "download --id `"$Id`" --exact --source winget --download-directory `"$Dir`" --skip-dependencies --accept-source-agreements --accept-package-agreements --disable-interactivity $extra".Trim() $LogPath
+        $yaml = Get-ChildItem -LiteralPath $Dir -Filter *.yaml -File | Select-Object -First 1
+        $file = Get-ChildItem -LiteralPath $Dir -File | Where-Object { $_.Extension -ne '.yaml' } | Select-Object -First 1
+        if ($code -eq 0 -and $yaml -and $file) { return @{ file = $file.FullName; manifest = Read-FtManifest $yaml.FullName } }
+    }
+    throw "winget exit code $code"
+}
+
+function Save-FtProgram($Program, [string]$DiscRoot, [string]$Target, $Old, [string[]]$CatalogIds, [string]$LogPath, [switch]$Refresh) {
+    # Puts one program on the stick. $Old: its entry there, if any. -Refresh: the window runs from that same stick, so there is
+    # nothing to copy from and WinGet is asked for a newer version. Returns @{ status = saved|kept|site|failed; message; program }
+    # (Save-FtSelection adds partial: saved, but not something it needs).
+    Write-FtLog $LogPath "=== Save $($Program['name']) ($($Program['id']))"
+    $safe = [string]$Program['safeId']; $work = $null
+    $staging = Join-Path $Target "packages\_new_$safe"
+    try {
+        $has = Test-FtSaved $Old $Target -Intact
+        if (Test-Path -LiteralPath $staging) { Remove-Item -LiteralPath $staging -Recurse -Force }
+        $new = ConvertTo-FtPlain $Program
+        [void]$new.Remove('requiredBy')
+        if ($Program['onDisc'] -and -not $Refresh) {
+            # An older disc must not replace a newer version that was downloaded to the stick.
+            if ($has -and ($Old['sha256'] -eq $Program['sha256'] -or (Compare-FtVersion $Old['version'] $Program['version']) -gt 0)) { return @{ status = 'kept'; message = [string]$Old['version']; program = $Old } }
+            $dirName = "$safe-$($Program['sha256'].Substring(0, 8))"
+            $from = (Split-Path ($Program['file'] -replace '/', '\') -Parent) -replace '\\', '/'
+            foreach ($r in Get-FtSavedRefs $new) {
+                $inner = ([string]$r['file']).Substring($from.Length + 1)
+                Copy-FtChecked (Join-Path $DiscRoot ($r['file'] -replace '/', '\')) (Join-Path $staging ($inner -replace '/', '\')) $r['sha256']
+                $r['file'] = "packages/$dirName/$inner"
+            }
+        } else {
+            $id = Get-FtWingetId $Program
+            if (-not $id) { return $(if ($has) { @{ status = 'kept'; message = [string]$Old['version']; program = $Old } } else { @{ status = 'site'; message = [string]$Program['source']['url'] } }) }
+            $wg = Get-FtWinget
+            if (-not $wg) { throw 'WinGet is not available on this PC' }
+            if ($has) {
+                $latest = Get-FtWingetVersion $wg $id
+                if ($latest -and $latest -eq $Old['version']) { return @{ status = 'kept'; message = $latest; program = $Old } }
+            }
+            $work = New-FtWorkDir
+            $dl = Get-FtDownload $wg $id (Join-Path $work 'd') $LogPath
+            $m = $dl.manifest; $first = @($m.Installers)[0]
+            $sha = Get-FtSha256 $dl.file
+            if ($sha -ne ([string]$first.InstallerSha256).ToLowerInvariant()) { throw "SHA256 mismatch: manifest $($first.InstallerSha256) file $sha" }
+            $hand = $Program['handSet']
+            $inst = Get-InstallSpec $m $dl.file
+            if ($hand -and $hand['install']) { foreach ($k in $hand['install'].Keys) { $inst[$k] = $hand['install'][$k] } }
+            $kind = if ($inst.type -eq 'zip') { [string]$inst.nestedType } else { [string]$inst.type }
+            if (-not $inst.args -and -not $inst['interactive'] -and $kind -notin '', 'portable', 'msix', 'appx') { throw "No silent switch known for this $kind installer" }
+            $inst.Remove('warning')
+            $detect = if ($hand -and $hand['detect']) { $hand['detect'] } else { Get-DetectSpec $m $Program['name'] }
+            $name = Split-Path $dl.file -Leaf
+            $dirName = "$safe-$($sha.Substring(0, 8))"
+            Copy-FtChecked $dl.file (Join-Path $staging $name) $sha
+            if ($inst.type -eq 'msix') {
+                $app = Get-MsixInfo $dl.file
+                if (-not $app) { throw 'This MSIX package has no readable manifest' }
+                $detect['packageNames'] = @(Get-MsixIdentityName $dl.file)
+                $inst.frameworks = @(foreach ($n in $app.frameworks) {
+                        $fw = @(Get-MsixFrameworkFiles $n $(if ($app.arch -eq 'x86') { 'x86' } else { 'x64' }) (Join-Path $work 'fw'))
+                        if (-not $fw -and $script:MsixFrameworkSources[$n]) { throw "$n, which it needs, could not be downloaded" }
+                        if (-not $fw) { Write-FtLog $LogPath "Also needs $n, which has no known source" }
+                        foreach ($f in $fw) {
+                            $h = Get-FtSha256 $f.FullName
+                            Copy-FtChecked $f.FullName (Join-Path $staging "frameworks\$($f.Name)") $h
+                            @{ file = "packages/$dirName/frameworks/$($f.Name)"; sha256 = $h }
+                        }
+                    })
+            }
+            $requires = @(@(if ($hand) { $hand['requires'] }) + @(Get-DependencyIds $m) | Where-Object { $_ } | ForEach-Object { if ($script:DepAliases[$_]) { $script:DepAliases[$_] } else { $_ } } | Select-Object -Unique | Where-Object { $_ -ne $Program['id'] })
+            $unknown = @($requires | Where-Object { $CatalogIds -notcontains $_ })
+            if ($unknown) { Write-FtLog $LogPath "Also needs, but not in the list of programs: $($unknown -join ', ')" }
+            $add = @{ onDisc = $true; version = [string]$m.PackageVersion; file = "packages/$dirName/$name"; sha256 = $sha; size = (Get-Item -LiteralPath $dl.file).Length
+                signature = Get-FileSignatureInfo $dl.file; publisher = [string]$m.Publisher; homepage = [string]$(if ($m.PackageUrl) { $m.PackageUrl } else { $m.PublisherUrl }); licenseUrl = [string]$m.LicenseUrl
+                install = $inst; detect = $detect; requires = @($requires | Where-Object { $CatalogIds -contains $_ }) }
+            if ($hand -and $hand['portable'] -and $inst.type -in 'msi', 'wix') { $add.portable = $hand['portable'] } else { [void]$new.Remove('portable') }
+            $add = ConvertTo-FtPlain $add
+            foreach ($k in $add.Keys) { $new[$k] = $add[$k] }
+        }
+        $final = Join-Path $Target "packages\$dirName"
+        if (Test-Path -LiteralPath $final) { Remove-Item -LiteralPath $final -Recurse -Force }   # ours and incomplete: a complete one is kept above
+        Move-Item -LiteralPath $staging -Destination $final -ErrorAction Stop
+        Write-FtLog $LogPath "Saved version $($new['version']) in $dirName"
+        return @{ status = 'saved'; message = [string]$new['version']; program = $new }
+    } catch {
+        Write-FtLog $LogPath "FAILED: $($_.Exception.Message)"
+        if (Test-Path -LiteralPath $staging) { Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue }
+        return @{ status = 'failed'; message = $_.Exception.Message }
+    } finally { if ($work) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue } }
+}
+
+function Save-FtSelection($Selected, $Catalog, [string]$DiscRoot, [string]$Target, [string]$LogPath, [scriptblock]$OnStart, [scriptblock]$OnDone, [scriptblock]$OnCheck, [scriptblock]$ShouldStop) {
+    # Saves the selected programs and what they need. Calls OnStart(index), OnDone(index, result) and OnCheck(number, total).
+    # Returns @{ damaged = @(files); stopped }.
+    $same = [IO.Path]::GetFullPath($Target).TrimEnd('\') -eq [IO.Path]::GetFullPath($DiscRoot).TrimEnd('\')
+    $old = if (Test-Path -LiteralPath (Join-Path $Target 'catalog.json')) { Read-FtCatalog $Target } else { $null }
+    $entries = [ordered]@{}
+    foreach ($p in $Catalog['programs']) {
+        # Not on the stick until saved: without the files it had where this window runs from.
+        $e = ConvertTo-FtPlain $p
+        [void]$e.Remove('requiredBy')
+        if (-not ($same -and $p['onDisc'])) { $e['onDisc'] = $false; foreach ($k in 'file', 'sha256', 'signature', 'portable', 'icon') { [void]$e.Remove($k) } }
+        if ($p['icon']) { $e['icon'] = $p['icon'] }
+        $entries[$p['id']] = $e
+    }
+    if ($old) { foreach ($p in $old['programs']) { if ($p['onDisc']) { $entries[$p['id']] = $p } } }
+    $out = ConvertTo-FtPlain @{ schema = 1; name = $Catalog['name']; release = $Catalog['release']; built = (Get-Date).ToString('s'); profile = $Catalog['profile']; edition = 'personal'; medium = 'usb'
+        pages = $Catalog['pages']; profiles = $Catalog['profiles']; alternatives = $Catalog['alternatives']; extensions = $Catalog['extensions'] }
+    $write = { $out['programs'] = @($entries.Values); Write-FtCatalog $out $Target }
+
+    # The catalog first: it marks the folder as ours if the rest is cut off. The list of hashes is written last, and until then there is none.
+    & $write
+    Remove-Item -LiteralPath (Join-Path $Target 'SHA256SUMS.txt') -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force (Join-Path $Target 'packages'), (Join-Path $Target 'tools') | Out-Null
+    if (-not $same) {
+        foreach ($f in Get-ChildItem -LiteralPath (Join-Path $DiscRoot 'app') -Recurse -File) {
+            $to = Join-Path $Target ('app' + $f.FullName.Substring((Join-Path $DiscRoot 'app').Length))
+            Copy-FtChecked $f.FullName $to (Get-FtSha256 $f.FullName)
+        }
+        foreach ($rel in 'Start.cmd', 'tools\update-all.cmd') { Copy-FtChecked (Join-Path $DiscRoot $rel) (Join-Path $Target $rel) (Get-FtSha256 (Join-Path $DiscRoot $rel)) }
+    }
+    $text = @(
+        'حقيبة البرامج الحرّة — نسخة محفوظة على ذاكرة USB', '', 'شغّل Start.cmd ووافق على صلاحيات المسؤول، ثم اختر البرامج واضغط «تثبيت». تُثبَّت البرامج المحفوظة هنا دون إنترنت.',
+        'هذه النسخة لأجهزتك أنت، لأن رخص بعض البرامج لا تسمح بتوزيعها.', 'زر «التحقق من سلامة الملفات» يكشف الملفات التالفة. لكنه لا يحميك إذا عدّل أحد الملفات عمدًا، فلا تشغّلها من ذاكرة مرّت على جهاز لا تثق به.', '',
+        'Free Toolkit: saved to a USB stick', '', 'Run Start.cmd, allow administrator rights, pick programs and press "Install". The programs saved here install without internet.',
+        'This copy is for your own PCs: the licenses of some programs do not allow passing them on.', '"Check the files" finds damaged files. It does not protect you from someone who changed them on purpose, so do not run it from a stick that was in a PC you do not trust.')
+    [IO.File]::WriteAllText((Join-Path $Target 'اقرأني.txt'), ($text -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding $true))
+
+    $ids = @($Catalog['programs'] | ForEach-Object { $_['id'] })
+    $byId = @{}; foreach ($p in $Catalog['programs']) { $byId[$p['id']] = $p }
+    $planned = @{}; foreach ($p in $Selected) { $planned[$p['id']] = $true }
+    $results = @{}   # every program is saved once, whoever asks for it
+    $stopped = $false; $i = 0
+    foreach ($p in $Selected) {
+        if ($ShouldStop -and (& $ShouldStop)) { $stopped = $true; break }
+        if ($OnStart) { & $OnStart $i }
+        if (-not $results[$p['id']]) { $results[$p['id']] = Save-FtProgram $p $DiscRoot $Target $entries[$p['id']] $ids $LogPath -Refresh:$same }
+        $r = $results[$p['id']]
+        # What it needs (Visual C++, .NET, Java) goes along; WinGet tells only now.
+        $with = @(); $seen = @{}; $todo = New-Object Collections.Queue
+        if ($r.program) { $entries[$p['id']] = $r.program; foreach ($d in @($r.program['requires'])) { if ($d) { $todo.Enqueue($d) } } }
+        while ($todo.Count) {
+            $d = $todo.Dequeue()
+            if ($seen[$d] -or -not $byId[$d]) { continue }
+            $seen[$d] = $true
+            if (-not $results[$d]) {
+                $results[$d] = Save-FtProgram $byId[$d] $DiscRoot $Target $entries[$d] $ids $LogPath -Refresh:$same
+                if ($results[$d].program) { $entries[$d] = $results[$d].program; if (-not $planned[$d]) { $with += [string]$byId[$d]['name'] } }
+            }
+            $rd = $results[$d]
+            if ($rd.program) { foreach ($x in @($rd.program['requires'])) { if ($x) { $todo.Enqueue($x) } } }
+            elseif ($r.program -and -not (Test-FtSaved $entries[$d] $Target)) { $r.status = 'partial'; $r.message = "$($byId[$d]['name']), which it needs, was not saved: $($rd.message)" }
+        }
+        if ($r.program) { & $write }
+        $r.with = $with
+        if ($OnDone) { & $OnDone $i $r }
+        $i++
+    }
+
+    # Folders of older versions: only names this function makes, and only when the catalog does not use them.
+    $used = @{}; foreach ($e in $entries.Values) { if ($e['onDisc']) { foreach ($f in Get-FtSavedRefs $e) { $used[($f['file'] -split '/')[1]] = $true } } }
+    foreach ($d in Get-ChildItem -LiteralPath (Join-Path $Target 'packages') -Directory) {
+        if (-not $used[$d.Name] -and $d.Name -match '^_new_|-[0-9a-f]{8}$') { Remove-Item -LiteralPath $d.FullName -Recurse -Force }
+    }
+    # Read everything back: the list of hashes, and a check of what was saved before.
+    $known = @{}; foreach ($e in $entries.Values) { if ($e['onDisc']) { foreach ($f in Get-FtSavedRefs $e) { $known[$f['file']] = $f['sha256'] } } }
+    $skip = Get-FtRootLength $Target
+    $files = @(Get-ChildItem -LiteralPath $Target -Recurse -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | ForEach-Object { $_.FullName.Substring($skip) -replace '\\', '/' } | Sort-Object)
+    $damaged = @(); $n = 0
+    $sums = foreach ($rel in $files) {
+        $n++; if ($OnCheck) { & $OnCheck $n $files.Count }
+        $h = Get-FtSha256 (Join-Path $Target ($rel -replace '/', '\'))
+        if ($known[$rel] -and $known[$rel] -ne $h) { $damaged += $rel; $h = $known[$rel] }
+        "$h  $rel"
+    }
+    [IO.File]::WriteAllLines((Join-Path $Target 'SHA256SUMS.txt'), [string[]]@($sums), (New-Object Text.UTF8Encoding $false))
+    Write-FtLog $LogPath "Save finished. Damaged files: $($damaged.Count)"
+    return @{ damaged = $damaged; stopped = $stopped }
 }

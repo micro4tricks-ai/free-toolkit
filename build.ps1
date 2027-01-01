@@ -8,11 +8,12 @@
   ./build.ps1 -Profile basic                 # small test disc (essentials only)
   ./build.ps1                                # full personal disc
   ./build.ps1 -Edition public                # only redistributable programs on the disc
+  ./build.ps1 -Edition online                # a small zip with no programs in it: the window downloads what the user picks
   ./build.ps1 -Update                        # ask WinGet for newer versions, download only what changed
 #>
 param(
     [ValidateSet('basic', 'student', 'dev', 'design', 'full')][string]$Profile = 'full',
-    [ValidateSet('personal', 'public')][string]$Edition = 'personal',
+    [ValidateSet('personal', 'public', 'online')][string]$Edition = 'personal',
     [string]$BuildRoot = $(if ($env:FREETOOLKIT_BUILD) { $env:FREETOOLKIT_BUILD } else { 'C:\FreeToolkit-build' }),
     [string]$IsoPath,
     [switch]$Update,
@@ -28,8 +29,11 @@ $ErrorActionPreference = 'Stop'
 if ($Only) { $Only = @($Only -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 $Repo = $PSScriptRoot
 . "$Repo\lib\Build.Helpers.ps1"
-Import-Module powershell-yaml -ErrorAction SilentlyContinue
-if (-not (Get-Module powershell-yaml)) {
+# The small edition holds no programs: nothing to download, no manifests to read, no ISO.
+$Online = $Edition -eq 'online'
+if ($Online) { $SkipDownload = $true; $SkipIso = $true; $NoDrivers = $true }
+else { Import-Module powershell-yaml -ErrorAction SilentlyContinue }
+if (-not $Online -and -not (Get-Module powershell-yaml)) {
     Install-Module powershell-yaml -Scope CurrentUser -Force -Repository PSGallery
     Import-Module powershell-yaml
 }
@@ -39,12 +43,12 @@ $suffix = @($(if ($Profile -ne 'full') { $Profile }), $(if ($Edition -ne 'person
 $isoName = 'FreeToolkit_' + (@($stamp) + $suffix -join '_') + '.iso'
 if (-not $IsoPath) { $IsoPath = Join-Path $BuildRoot "out\$isoName" }
 $cacheRoot = Join-Path $BuildRoot 'cache'
-$discRoot = Join-Path $BuildRoot "disc-$Profile-$Edition"
+$discRoot = Join-Path $BuildRoot $(if ($Online) { 'online\FreeToolkit' } else { "disc-$Profile-$Edition" })   # online: the folder name inside the zip
 $stateFile = Join-Path $BuildRoot "state\last-build-$Profile-$Edition.json"
 foreach ($d in $cacheRoot, (Split-Path $IsoPath), (Split-Path $stateFile)) { New-Item -ItemType Directory -Force $d | Out-Null }
 # The disc folder is made of hardlinks to the cache (no second copy), which only NTFS has. Downloading
 # (-DownloadOnly, e.g. from the manager on a USB stick formatted exFAT) works anywhere.
-if (-not $DownloadOnly) {
+if (-not $DownloadOnly -and -not $Online) {
     $fs = (Get-Volume -FilePath $BuildRoot -ErrorAction SilentlyContinue).FileSystem
     if ($fs -and $fs -ne 'NTFS') { throw "The build folder ($BuildRoot) is on a $fs drive; building the disc needs NTFS. Run 'Setup on this PC.cmd' to copy the kit to this PC first." }
 }
@@ -55,10 +59,8 @@ $programs = $catalog.programs
 foreach ($p in $programs) {
     $p.inProfile = [bool]($p.pages | Where-Object { $profilePages -contains $_ })
     $redist = if ($p.ContainsKey('redistributable_override')) { $p.redistributable_override } else { $p.redistributable }
-    $p.wantOnDisc = $p.inProfile -and ($Edition -eq 'personal' -or $redist)
+    $p.wantOnDisc = $p.inProfile -and -not $Online -and ($Edition -eq 'personal' -or $redist)
 }
-# WinGet dependency ids already covered by a catalog program (the desktop runtime includes the base runtime).
-$depAliases = @{ 'Microsoft.DotNet.Runtime.10' = 'Microsoft.DotNet.DesktopRuntime.10'; 'Microsoft.DotNet.Runtime.8' = 'Microsoft.DotNet.DesktopRuntime.8'; 'yt-dlp.FFmpeg' = 'Gyan.FFmpeg' }
 # Smaller profiles still carry what their programs need (e.g. VC++ for CopyQ, the JDK for NetBeans).
 foreach ($p in @($programs | Where-Object wantOnDisc)) {
     $deps = @(@($p.requires) + @(Get-ManifestDependencies (Join-Path $cacheRoot "$(Get-SafeName $p.id)\manifest.yaml")) | Where-Object { $_ } | ForEach-Object { if ($depAliases[$_]) { $depAliases[$_] } else { $_ } })
@@ -102,7 +104,7 @@ if (-not $SkipDownload) {
                 $inst = $m.Installers | Select-Object -First 1
                 $install = Get-InstallSpec $m $dl.file
                 $entry = [ordered]@{
-                    id = $p.id; version = "$($m.PackageVersion)"; file = [IO.Path]::GetFileName($dl.file)
+                    id = $p.id; version = Get-ManifestVersion $dl.yaml; file = [IO.Path]::GetFileName($dl.file)
                     manifestFile = 'manifest.yaml'; install = $install; detect = Get-DetectSpec $m $p.name
                     descriptionEn = $m.ShortDescription; publisher = $m.Publisher; homepage = $(if ($m.PackageUrl) { $m.PackageUrl } else { $m.PublisherUrl })
                     licenseUrl = $m.LicenseUrl; sourceUrl = $inst.InstallerUrl; scope = $inst.Scope; architecture = $inst.Architecture
@@ -260,7 +262,7 @@ if (-not $SkipDownload) {
             $_
         })
 }
-$results | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $BuildRoot "state\last-download-$Profile.json") -Encoding utf8NoBOM
+if (-not $Online) { $results | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $BuildRoot "state\last-download-$Profile.json") -Encoding utf8NoBOM }
 if ($DownloadOnly) { Write-Host "== Download only: $(@($results | Where-Object status -eq 'failed').Count) failed"; return }
 
 # ---------------------------------------------------------------- 2. stage the disc folder
@@ -270,13 +272,16 @@ New-Item -ItemType Directory -Force "$discRoot\packages", "$discRoot\app\icons",
 
 # Prerequisites built once: icon and launcher.
 if (-not (Test-Path "$Repo\app\icon.ico")) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Repo\tools\make-icon.ps1" | Out-Host }
-if (-not (Test-Path "$Repo\launcher\bin\Start.exe") -or (Get-Item "$Repo\launcher\Start.cs").LastWriteTime -gt (Get-Item "$Repo\launcher\bin\Start.exe").LastWriteTime) {
+if (-not $Online -and (-not (Test-Path "$Repo\launcher\bin\Start.exe") -or (Get-Item "$Repo\launcher\Start.cs").LastWriteTime -gt (Get-Item "$Repo\launcher\bin\Start.exe").LastWriteTime)) {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Repo\launcher\build-launcher.ps1" | Out-Host
 }
 
-Copy-Item "$Repo\launcher\bin\Start.exe" $discRoot
-Copy-Item "$Repo\app\icon.ico" $discRoot
-Copy-Item "$Repo\disc-static\*" $discRoot -Recurse -Force
+if (-not $Online) {
+    Copy-Item "$Repo\launcher\bin\Start.exe" $discRoot
+    Copy-Item "$Repo\app\icon.ico" $discRoot
+}
+# The small edition starts with Start.cmd only: an unsigned exe from the internet is what antivirus programs stop first.
+Copy-Item "$Repo\disc-static\*" $discRoot -Recurse -Force -Exclude $(if ($Online) { 'autorun.inf' })
 Get-ChildItem "$Repo\app" -Exclude icons | Copy-Item -Destination "$discRoot\app" -Recurse -Force
 Copy-Item "$Repo\LICENSE" "$discRoot\app\LICENSE.txt"   # its text must go with every copy of this code
 
@@ -322,7 +327,8 @@ foreach ($p in $programs) {
     $safe = Get-SafeName $p.id
     $dir = Join-Path $cacheRoot $safe
     $entryFile = Join-Path $dir 'entry.json'
-    $e = if (Test-Path $entryFile) { Get-Content -Raw $entryFile | ConvertFrom-Json -AsHashtable } else { $null }
+    # The small edition does not depend on what this PC has downloaded, and shows no versions: they would be old within days.
+    $e = if (-not $Online -and (Test-Path $entryFile)) { Get-Content -Raw $entryFile | ConvertFrom-Json -AsHashtable } else { $null }
     $onDisc = $p.wantOnDisc -and $e -and (Test-Path (Join-Path $dir $e.file))
     if ($p.wantOnDisc -and -not $onDisc) { $missing.Add($p) }
 
@@ -331,10 +337,15 @@ foreach ($p in $programs) {
         description = @{ ar = $p.description.ar; en = $(if ($p.description.en) { $p.description.en } elseif ($e -and $e.descriptionEn) { $e.descriptionEn } elseif ($tips[$p.id]) { @($tips[$p.id].en)[0] } else { $null }) }
         license = $p.license; licenseType = $p.licenseType; pages = $p.pages; order = $p.order
         source = $p.source; suggested = $p.suggested
-        version = $(if ($e) { $e.version } else { $p.specVersion }); onDisc = [bool]$onDisc
+        version = $(if ($e) { $e.version } elseif (-not $Online) { $p.specVersion }); onDisc = [bool]$onDisc
         homepage = $(if ($e) { $e.homepage } else { $p.source.url }); licenseUrl = $e.licenseUrl; notes = $p.notes
         tip = $tips[$p.id]   # hover card: what it is / what it's good for (catalog/tips.json)
     }
+    # What the catalog sets by hand, apart from the rest: the window adds it to a fresh recipe when it saves the program to a USB stick.
+    $hand = [ordered]@{}
+    foreach ($k in 'install', 'detect', 'requires') { if ($p[$k]) { $hand[$k] = $p[$k] } }
+    if ($p.portable -and $p.portable.resolver -eq 'msiAdmin') { $hand.portable = [ordered]@{ kind = 'msiAdmin'; runFile = $p.portable.runFile; runArgs = $p.portable.runArgs; console = [bool]$p.portable.console; makeDirs = @($p.portable.makeDirs | Where-Object { $_ }); markerFiles = @($p.portable.markerFiles | Where-Object { $_ }) } }
+    if ($hand.Count) { $dp.handSet = $hand }
     if ($e) {
         $dp.install = $e.install; $dp.detect = $e.detect; $dp.size = $e.size; $dp.publisher = $e.publisher
         if ($p.install) {
@@ -347,16 +358,26 @@ foreach ($p in $programs) {
             if ($pkgName) { $dp.detect['packageNames'] = @($pkgName) }
         }
         # Programs this one needs installed first: WinGet dependencies that are in the catalog, plus hand-set ones.
-        $req = @(@($p.requires) + @(if ($e.manifestFile) { Get-ManifestDependencies (Join-Path $dir $e.manifestFile) }) |
+        $need = @(@($p.requires) + @(if ($e.manifestFile) { Get-ManifestDependencies (Join-Path $dir $e.manifestFile) }) |
                 Where-Object { $_ } | ForEach-Object { if ($depAliases[$_]) { $depAliases[$_] } else { $_ } } |
-                Where-Object { $_ -and $_ -ne $p.id -and $catalogIds -contains $_ } | Select-Object -Unique)
+                Where-Object { $_ -and $_ -ne $p.id } | Select-Object -Unique)
+        $req = @($need | Where-Object { $catalogIds -contains $_ })
+        foreach ($x in $need) { if ($catalogIds -notcontains $x) { Write-Warning "$($p.id) needs $x, which is not in the catalog: without internet it may not work" } }
         if ($req) { $dp.requires = $req }
-        if ($e.iconFile -and (Test-Path (Join-Path $dir $e.iconFile))) {
+        if (-not (Test-Path "$Repo\catalog\icons\$safe.png") -and $e.iconFile -and (Test-Path (Join-Path $dir $e.iconFile))) {
             $iconName = "$safe.png"
             if (ConvertTo-IconPng (Join-Path $dir $e.iconFile) "$discRoot\app\icons\$iconName") { $dp.icon = "app/icons/$iconName" }
         }
     } else {
-        $dp.detect = [ordered]@{ displayNames = @($p.name); productCodes = @() }
+        # Not downloaded: the window still needs the hand-set details (main file, no shortcut) to install it online.
+        if ($p.install) { $dp.install = [ordered]@{}; foreach ($k in $p.install.Keys) { $dp.install[$k] = $p.install[$k] } }
+        $dp.detect = if ($p.detect) { $p.detect } else { [ordered]@{ displayNames = @($p.name); productCodes = @() } }
+        $req = @(@($p.requires) | Where-Object { $_ } | ForEach-Object { if ($depAliases[$_]) { $depAliases[$_] } else { $_ } } | Where-Object { $_ -ne $p.id -and $catalogIds -contains $_ } | Select-Object -Unique)
+        if ($req) { $dp.requires = $req }
+    }
+    # The program's own logo, kept in the repository so that every edition shows it. Without one, the icon of the setup file is used (above).
+    if (Test-Path "$Repo\catalog\icons\$safe.png") {
+        Copy-Item "$Repo\catalog\icons\$safe.png" "$discRoot\app\icons"; $dp.icon = "app/icons/$safe.png"
     }
     if ($onDisc) {
         $pkgDir = New-Item -ItemType Directory -Force "$discRoot\packages\$safe"
@@ -410,7 +431,7 @@ foreach ($p in $programs) {
 
 $discCatalog = [ordered]@{
     schema = 1; name = $catalog.name; built = (Get-Date).ToString('s'); release = $stamp
-    profile = $Profile; edition = $Edition
+    profile = $Profile; edition = $Edition; medium = $(if ($Online) { 'online' } else { 'disc' })   # where the window runs from
     pages = $catalog.pages; profiles = $catalog.profiles
     alternatives = (Get-Content -Raw "$Repo\catalog\alternatives.json" | ConvertFrom-Json -AsHashtable)
     extensions = (Get-Content -Raw "$Repo\catalog\extensions.json" | ConvertFrom-Json -AsHashtable)
@@ -418,6 +439,17 @@ $discCatalog = [ordered]@{
     drivers = $discDrivers
 }
 $discCatalog | ConvertTo-Json -Depth 12 | Set-Content "$discRoot\catalog.json" -Encoding utf8NoBOM
+
+if ($Online) {
+    Remove-Item "$discRoot\packages" -Recurse
+    & "$Repo\tools\make-docs.ps1" -Catalog "$discRoot\catalog.json" -Out "$discRoot\docs\اقرأني.html"
+    $zip = Join-Path $BuildRoot ('out\' + ($isoName -replace '\.iso$', '.zip'))
+    if (Test-Path $zip) { Remove-Item -LiteralPath $zip }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::CreateFromDirectory($discRoot, $zip, 'Optimal', $true)
+    Write-Host ("== Done. {0}  {1:0.0} MB`n   SHA256 {2}" -f $zip, ((Get-Item $zip).Length / 1MB), (Get-FileHash $zip).Hash.ToLowerInvariant()) -ForegroundColor Green
+    return
+}
 
 # ---------------------------------------------------------------- 3. changelog, docs, checksums
 $prevState = if (Test-Path $stateFile) { Get-Content -Raw $stateFile | ConvertFrom-Json -AsHashtable } else { @{} }

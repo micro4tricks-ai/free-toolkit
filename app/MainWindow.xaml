@@ -1,5 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
         Title="حقيبة البرامج الحرّة — Free Toolkit" Width="1280" Height="820" MinWidth="980" MinHeight="620"
         WindowStartupLocation="CenterScreen" FlowDirection="RightToLeft"
         Background="{DynamicResource Bg}" Foreground="{DynamicResource Text}"
@@ -21,8 +22,32 @@
     <SolidColorBrush x:Key="Amber" Color="#A86400"/>
     <SolidColorBrush x:Key="AmberSoft" Color="#FBEED6"/>
     <SolidColorBrush x:Key="Red" Color="#C2372F"/>
+    <!-- The bag at the bottom: the navy of the logo in both themes, and one amber button. -->
+    <SolidColorBrush x:Key="Bag" Color="#1B365E"/>
+    <SolidColorBrush x:Key="BagSub" Color="#B4C6DE"/>
+    <SolidColorBrush x:Key="Go" Color="#F6B73C"/>
+    <SolidColorBrush x:Key="GoText" Color="#14243A"/>
+    <!-- Width of a card: the window sets it so that the cards fill the line. -->
+    <sys:Double x:Key="CardW">316</sys:Double>
+    <FontFamily x:Key="Glyphs">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="NoWrap"/></Style>
+    <Style x:Key="Glyph" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Glyphs}"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value><ControlTemplate><Rectangle Stroke="{DynamicResource Accent}" StrokeThickness="2" RadiusX="10" RadiusY="10" Margin="-2"/></ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="FocusOnBag">
+      <Setter Property="Control.Template">
+        <Setter.Value><ControlTemplate><Rectangle Stroke="White" StrokeThickness="2" RadiusX="10" RadiusY="10" Margin="-2"/></ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
 
     <!-- Slim vertical scroll bars in the theme's colours (the system ones stay white in the dark theme). -->
     <Style x:Key="ScrollThumb" TargetType="Thumb">
@@ -65,6 +90,7 @@
     </Style>
 
     <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Foreground" Value="{DynamicResource Text}"/>
       <Setter Property="Background" Value="{DynamicResource Surface}"/>
       <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
@@ -92,36 +118,54 @@
       <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
-    <Style x:Key="ChipBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
-      <Setter Property="Padding" Value="12,4"/>
-      <Setter Property="Margin" Value="0,0,6,6"/>
-      <Setter Property="Background" Value="{DynamicResource Surface2}"/>
-      <Setter Property="BorderBrush" Value="Transparent"/>
+    <!-- On the bag: quiet buttons with a light outline, and the one that installs. -->
+    <Style x:Key="BagBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusOnBag}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#59FFFFFF"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="14,0"/>
     </Style>
-    <!-- "▶ Run" on portable program cards (runs without installing) -->
+    <Style x:Key="GoBtn" TargetType="Button" BasedOn="{StaticResource BagBtn}">
+      <Setter Property="Background" Value="{DynamicResource Go}"/>
+      <Setter Property="Foreground" Value="{DynamicResource GoText}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Go}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Padding" Value="28,0"/>
+      <Style.Triggers>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Background" Value="#40FFFFFF"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="White"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <!-- "Run" on portable program cards (runs without installing) -->
     <Style x:Key="RunBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
-      <Setter Property="Padding" Value="8,0,8,1"/>
-      <Setter Property="Margin" Value="0,0,4,3"/>
-      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="Padding" Value="10,0"/>
+      <Setter Property="Margin" Value="0,0,4,0"/>
+      <Setter Property="FontSize" Value="12.5"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
       <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
-      <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
 
-    <!-- Small round icon buttons on a card: ☆ favorite, ⓘ details -->
+    <!-- Icon buttons: star and details on a card, close, language, theme -->
     <Style x:Key="IconBtn" TargetType="Button">
-      <Setter Property="Width" Value="24"/>
-      <Setter Property="Height" Value="24"/>
-      <Setter Property="Margin" Value="0,4,0,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="32"/>
       <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontFamily" Value="{StaticResource Glyphs}"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Foreground" Value="{DynamicResource SubText}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="b" Background="Transparent" CornerRadius="12">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/>
+            <Border x:Name="b" Background="Transparent" CornerRadius="8">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Surface2}"/></Trigger>
@@ -130,8 +174,32 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <!-- Cards or list: two joined halves -->
+    <Style x:Key="ModeBtn" TargetType="RadioButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Width" Value="38"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontFamily" Value="{StaticResource Glyphs}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Foreground" Value="{DynamicResource SubText}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="6"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Surface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <!-- Wizard choices -->
     <Style x:Key="Chip" TargetType="ToggleButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Margin" Value="0,0,8,8"/>
       <Setter Property="Padding" Value="14,8"/>
       <Setter Property="FontSize" Value="14"/>
@@ -156,22 +224,49 @@
       </Setter>
     </Style>
 
+    <Style x:Key="FilterChip" TargetType="ToggleButton" BasedOn="{StaticResource Chip}">
+      <Setter Property="Padding" Value="12,5"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+
     <Style x:Key="NavItem" TargetType="ListBoxItem">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Foreground" Value="{DynamicResource Text}"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ListBoxItem">
-            <Border x:Name="b" Padding="12,8" Margin="8,1" CornerRadius="8" Background="Transparent">
-              <ContentPresenter/>
+            <Border x:Name="b" Padding="10,0" Margin="10,0" Height="29" CornerRadius="7" Background="Transparent">
+              <DockPanel VerticalAlignment="Center">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Foreground="{DynamicResource SubText}" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="g" Text="{Binding Icon}" Style="{StaticResource Glyph}" Width="20" TextAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource SubText}"/>
+                <TextBlock x:Name="t" Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Surface2}"/></Trigger>
-              <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource AccentSoft}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                <Setter TargetName="g" Property="Foreground" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="t" Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding Key}" Value="head">
+          <Setter Property="IsEnabled" Value="False"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ListBoxItem">
+                <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SubText}" Margin="20,8,0,3"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </DataTrigger>
+      </Style.Triggers>
     </Style>
 
     <!-- Hover card on a program: translucent dark glass, same in light and dark themes. -->
@@ -189,92 +284,137 @@
       </Setter>
     </Style>
 
-    <!-- A program card is a CheckBox: clicking anywhere on it selects it. -->
+    <!-- A program is a CheckBox: clicking anywhere on it puts it in the bag or takes it out. -->
     <Style x:Key="Card" TargetType="CheckBox">
-      <Setter Property="Width" Value="300"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Width" Value="{DynamicResource CardW}"/>
       <Setter Property="Margin" Value="0,0,12,12"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Foreground" Value="{DynamicResource Text}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="CheckBox">
-            <Border x:Name="b" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
-                    BorderThickness="1" CornerRadius="10" Padding="12,12,12,10">
-              <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-              <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="0"/></Border.Effect>
+            <Border x:Name="b" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,14,12,8">
               <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="46"/>
-                  <ColumnDefinition Width="*"/>
-                  <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <Grid Width="38" Height="38" VerticalAlignment="Top">
-                  <Border CornerRadius="9" Background="{Binding AvatarColor}">
-                    <TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="Bold" FontSize="17"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="36"/></Grid.RowDefinitions>
+                <Grid Width="48" Height="48" VerticalAlignment="Top">
+                  <Border CornerRadius="11" Background="{Binding AvatarColor}" Visibility="{Binding LetterVisibility}">
+                    <TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="SemiBold" FontSize="21" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                   </Border>
-                  <Border CornerRadius="9" Background="{DynamicResource Surface}" Visibility="{Binding IconVisibility}">
-                    <Image Source="{Binding IconPath}" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
-                  </Border>
+                  <Image Source="{Binding IconPath}" Width="44" Height="44" Visibility="{Binding IconVisibility}" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Grid>
-                <StackPanel Grid.Column="1" Margin="8,0,4,0">
-                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
-                  <TextBlock Text="{Binding Desc}" Foreground="{DynamicResource SubText}" FontSize="12.5"
-                             TextWrapping="Wrap" Height="36" TextTrimming="CharacterEllipsis" Margin="0,2,0,6"/>
-                  <WrapPanel>
-                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,4,3" Background="{Binding LicenseBg}">
-                      <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="7" Height="7" Fill="{Binding LicenseColor}" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding LicenseLabel}" FontSize="11.5" Foreground="{DynamicResource Text}"/>
-                      </StackPanel>
-                    </Border>
-                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,4,3" Background="{DynamicResource GreenSoft}" Visibility="{Binding InstalledVisibility}">
+                <StackPanel Grid.Column="1" Margin="12,0,8,0">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15.5" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                  <TextBlock Text="{Binding Desc}" Foreground="{DynamicResource SubText}" FontSize="13" TextWrapping="Wrap" Height="40" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="2" VerticalAlignment="Top"><Border x:Name="tick" FlowDirection="LeftToRight" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"
+                        BorderThickness="1.5" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}">
+                  <Grid>
+                    <Path x:Name="plus" Data="M10.5,6 V15 M6,10.5 H15" Stroke="{DynamicResource SubText}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <Path x:Name="mark" Data="M5.5,10.8 L9.2,14.4 L15.8,7.2" Stroke="White" StrokeThickness="2.3" Visibility="Collapsed" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                  </Grid>
+                </Border></Border>
+                <DockPanel Grid.Row="1" Grid.ColumnSpan="3" LastChildFill="False">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,-4,0">
+                    <Button Style="{StaticResource RunBtn}" Tag="run" Content="{Binding RunLabel}" ToolTip="{Binding RunTip}" Visibility="{Binding RunVisibility}"/>
+                    <Button Style="{StaticResource IconBtn}" Tag="fav" Content="{Binding FavGlyph}" Foreground="{Binding FavColor}" ToolTip="{Binding FavTip}"/>
+                    <Button Style="{StaticResource IconBtn}" Tag="info" Content="&#xE946;" ToolTip="{Binding InfoTip}"/>
+                  </StackPanel>
+                  <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,6,0" VerticalAlignment="Center" Background="{DynamicResource GreenSoft}" Visibility="{Binding InstalledVisibility}">
                       <TextBlock Text="{Binding InstalledLabel}" FontSize="11.5" Foreground="{DynamicResource Green}"/>
                     </Border>
-                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,4,3" Background="{DynamicResource AmberSoft}" Visibility="{Binding NotOnDiscVisibility}">
+                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,6,0" VerticalAlignment="Center" Background="{DynamicResource AmberSoft}" Visibility="{Binding NotOnDiscVisibility}">
                       <TextBlock Text="{Binding NotOnDiscLabel}" FontSize="11.5" Foreground="{DynamicResource Amber}"/>
                     </Border>
-                    <Button Style="{StaticResource RunBtn}" Tag="run" Content="{Binding RunLabel}" ToolTip="{Binding RunTip}" Visibility="{Binding RunVisibility}"/>
-                    <TextBlock Text="{Binding Meta}" FontSize="11.5" Foreground="{DynamicResource SubText}" Margin="2,1,0,3" FlowDirection="LeftToRight"/>
-                  </WrapPanel>
-                </StackPanel>
-                <StackPanel Grid.Column="2" Width="24">
-                  <Border x:Name="tick" FlowDirection="LeftToRight" Width="20" Height="20" CornerRadius="10" HorizontalAlignment="Center"
-                          BorderThickness="1.5" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}">
-                    <Path x:Name="mark" Data="M4,10 L8,14 L16,6" Stroke="White" StrokeThickness="2.2" Visibility="Collapsed"
-                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="-0.5,-1,0,0"/>
+                    <Ellipse Width="7" Height="7" Fill="{Binding LicenseColor}" Margin="1,0,6,0" VerticalAlignment="Center" ToolTip="{Binding LicenseLabel}"/>
+                    <TextBlock Visibility="{Binding LicenseVisibility}" Text="{Binding LicenseLabel}" FontSize="12" Foreground="{DynamicResource SubText}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding Meta}" FontSize="12" Foreground="{DynamicResource SubText}" Margin="8,0,0,0" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                  </StackPanel>
+                </DockPanel>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="tick" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="plus" Property="Stroke" Value="{DynamicResource Accent}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="b" Property="BorderThickness" Value="2"/>
+                <Setter TargetName="b" Property="Padding" Value="13,13,11,7"/>
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                <Setter TargetName="tick" Property="Background" Value="#22A85A"/>
+                <Setter TargetName="tick" Property="BorderBrush" Value="#22A85A"/>
+                <Setter TargetName="plus" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <!-- The same program as one line of a list. -->
+    <Style x:Key="RowCard" TargetType="CheckBox" BasedOn="{StaticResource Card}">
+      <Setter Property="Width" Value="Auto"/>
+      <Setter Property="Margin" Value="0,0,12,4"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="b" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12,5,8,5">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="36"/><ColumnDefinition Width="40"/><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border VerticalAlignment="Center" HorizontalAlignment="Left"><Border x:Name="tick" FlowDirection="LeftToRight" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"
+                        BorderThickness="1.5" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}">
+                  <Grid>
+                    <Path x:Name="plus" Data="M10.5,6 V15 M6,10.5 H15" Stroke="{DynamicResource SubText}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <Path x:Name="mark" Data="M5.5,10.8 L9.2,14.4 L15.8,7.2" Stroke="White" StrokeThickness="2.3" Visibility="Collapsed" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                  </Grid>
+                </Border></Border>
+                <Border Grid.Column="1" HorizontalAlignment="Left"><Grid Width="30" Height="30" VerticalAlignment="Center">
+                  <Border CornerRadius="7" Background="{Binding AvatarColor}" Visibility="{Binding LetterVisibility}">
+                    <TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                   </Border>
-                  <Button Style="{StaticResource IconBtn}" Tag="fav" Content="{Binding FavGlyph}" Foreground="{Binding FavColor}" ToolTip="{Binding FavTip}"/>
-                  <Button Style="{StaticResource IconBtn}" Tag="info" Content="ⓘ" ToolTip="{Binding InfoTip}"/>
+                  <Image Source="{Binding IconPath}" Width="28" Height="28" Visibility="{Binding IconVisibility}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Grid></Border>
+                <TextBlock Grid.Column="2" Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Grid.Column="3" Text="{Binding Desc}" Foreground="{DynamicResource SubText}" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,6,0" VerticalAlignment="Center" Background="{DynamicResource GreenSoft}" Visibility="{Binding InstalledVisibility}">
+                      <TextBlock Text="{Binding InstalledLabel}" FontSize="11.5" Foreground="{DynamicResource Green}"/>
+                    </Border>
+                    <Border CornerRadius="5" Padding="6,1" Margin="0,0,6,0" VerticalAlignment="Center" Background="{DynamicResource AmberSoft}" Visibility="{Binding NotOnDiscVisibility}">
+                      <TextBlock Text="{Binding NotOnDiscLabel}" FontSize="11.5" Foreground="{DynamicResource Amber}"/>
+                    </Border>
+                    <Ellipse Width="7" Height="7" Fill="{Binding LicenseColor}" Margin="2,0,8,0" VerticalAlignment="Center" ToolTip="{Binding LicenseLabel}"/>
+                    <TextBlock Text="{Binding Meta}" FontSize="12" Foreground="{DynamicResource SubText}" Margin="0,0,6,0" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                </StackPanel>
+                <StackPanel Grid.Column="5" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource RunBtn}" Tag="run" Content="{Binding RunLabel}" ToolTip="{Binding RunTip}" Visibility="{Binding RunVisibility}"/>
+                    <Button Style="{StaticResource IconBtn}" Tag="fav" Content="{Binding FavGlyph}" Foreground="{Binding FavColor}" ToolTip="{Binding FavTip}"/>
+                    <Button Style="{StaticResource IconBtn}" Tag="info" Content="&#xE946;" ToolTip="{Binding InfoTip}"/>
                 </StackPanel>
               </Grid>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/>
-                <Trigger.EnterActions>
-                  <BeginStoryboard>
-                    <Storyboard>
-                      <DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="(Border.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.15"/>
-                      <DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.Opacity)" To="0.22" Duration="0:0:0.15"/>
-                    </Storyboard>
-                  </BeginStoryboard>
-                </Trigger.EnterActions>
-                <Trigger.ExitActions>
-                  <BeginStoryboard>
-                    <Storyboard>
-                      <DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="(Border.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.2"/>
-                      <DoubleAnimation Storyboard.TargetName="b" Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.Opacity)" To="0" Duration="0:0:0.2"/>
-                    </Storyboard>
-                  </BeginStoryboard>
-                </Trigger.ExitActions>
+                <Setter TargetName="tick" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="plus" Property="Stroke" Value="{DynamicResource Accent}"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/>
                 <Setter TargetName="b" Property="BorderThickness" Value="2"/>
+                <Setter TargetName="b" Property="Padding" Value="11,4,7,4"/>
                 <Setter TargetName="b" Property="Background" Value="{DynamicResource AccentSoft}"/>
-                <Setter TargetName="tick" Property="Background" Value="{DynamicResource Accent}"/>
-                <Setter TargetName="tick" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="tick" Property="Background" Value="#22A85A"/>
+                <Setter TargetName="tick" Property="BorderBrush" Value="#22A85A"/>
+                <Setter TargetName="plus" Property="Visibility" Value="Collapsed"/>
                 <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
               </Trigger>
             </ControlTemplate.Triggers>
@@ -285,7 +425,27 @@
 
     <DataTemplate x:Key="ProgramCard">
       <CheckBox Style="{StaticResource Card}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                ToolTipService.InitialShowDelay="350" ToolTipService.ShowDuration="60000" ToolTipService.Placement="Mouse">
+                ToolTipService.InitialShowDelay="700" ToolTipService.ShowDuration="60000" ToolTipService.Placement="Mouse">
+        <CheckBox.ToolTip>
+          <ToolTip Style="{StaticResource InfoTip}">
+            <StackPanel MaxWidth="330" FlowDirection="{Binding TipFlow}">
+              <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" Foreground="White" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+              <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#E6FFFFFF" LineHeight="20">
+                <Run Text="{Binding TipWhatLabel, Mode=OneWay}" FontWeight="SemiBold" Foreground="#8EC5FF"/><Run Text=": "/><Run Text="{Binding TipWhat, Mode=OneWay}"/>
+              </TextBlock>
+              <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Foreground="#E6FFFFFF" LineHeight="20" Visibility="{Binding TipUseVisibility}">
+                <Run Text="{Binding TipUseLabel, Mode=OneWay}" FontWeight="SemiBold" Foreground="#7BE0A6"/><Run Text=": "/><Run Text="{Binding TipUse, Mode=OneWay}"/>
+              </TextBlock>
+              <Border Height="1" Background="#33FFFFFF" Margin="0,10,0,8"/>
+              <TextBlock Text="{Binding Tooltip}" TextWrapping="Wrap" FontSize="12" Foreground="#A6FFFFFF"/>
+            </StackPanel>
+          </ToolTip>
+        </CheckBox.ToolTip>
+      </CheckBox>
+    </DataTemplate>
+    <DataTemplate x:Key="ProgramRow">
+      <CheckBox Style="{StaticResource RowCard}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                ToolTipService.InitialShowDelay="700" ToolTipService.ShowDuration="60000" ToolTipService.Placement="Mouse">
         <CheckBox.ToolTip>
           <ToolTip Style="{StaticResource InfoTip}">
             <StackPanel MaxWidth="330" FlowDirection="{Binding TipFlow}">
@@ -304,7 +464,115 @@
       </CheckBox>
     </DataTemplate>
 
+    <!-- Small picture of a program, in a ready-made set or beside the paid program it replaces. -->
+    <DataTemplate x:Key="MiniIcon">
+      <Border Margin="0,0,5,0" ToolTip="{Binding Name}">
+                <Grid Width="28" Height="28" VerticalAlignment="Center">
+                  <Border CornerRadius="7" Background="{Binding AvatarColor}" Visibility="{Binding LetterVisibility}">
+                    <TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <Image Source="{Binding IconPath}" Width="26" Height="26" Visibility="{Binding IconVisibility}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Grid>
+      </Border>
+    </DataTemplate>
+    <ItemsPanelTemplate x:Key="InLine"><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+
+    <!-- A program in the bag: pressing it takes it out. -->
+    <DataTemplate x:Key="BagTile">
+      <Button Tag="unbag" ToolTip="{Binding OutTip}" Cursor="Hand" Margin="0,0,6,0" FocusVisualStyle="{StaticResource FocusOnBag}" RenderTransformOrigin="0.5,0.5">
+        <Button.RenderTransform><ScaleTransform/></Button.RenderTransform>
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <Grid Width="40" Height="40">
+              <Border CornerRadius="10" Background="White"/>
+              <Grid Width="32" Height="32" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <Border CornerRadius="8" Background="{Binding AvatarColor}" Visibility="{Binding LetterVisibility}">
+                    <TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="SemiBold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <Image Source="{Binding IconPath}" Width="30" Height="30" Visibility="{Binding IconVisibility}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Grid>
+              <Border x:Name="out" CornerRadius="10" Background="#D9142848" Visibility="Collapsed"><TextBlock Text="&#xE711;" Style="{StaticResource Glyph}" Foreground="White"/></Border>
+            </Grid>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="out" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Button.Template>
+        <!--pop-->
+        <Button.Triggers>
+          <EventTrigger RoutedEvent="Button.Loaded">
+            <BeginStoryboard><Storyboard>
+              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.4" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.5"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.4" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.5"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+            </Storyboard></BeginStoryboard>
+          </EventTrigger>
+        </Button.Triggers>
+        <!--/pop-->
+      </Button>
+    </DataTemplate>
+
+    <!-- Home page: a ready-made set of programs, a paid program with what replaces it, a tool. -->
+    <Style x:Key="TileBtn" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Width" Value="{DynamicResource CardW}"/>
+      <Setter Property="Margin" Value="0,0,12,12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Background" Value="{DynamicResource Surface}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="Padding" Value="14,12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <DataTemplate x:Key="KitTile">
+      <Button Tag="kit">
+        <Button.Style>
+          <Style TargetType="Button" BasedOn="{StaticResource TileBtn}">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding InBag}" Value="True">
+                <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Button.Style>
+        <StackPanel>
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Side}" Foreground="{DynamicResource SubText}" FontSize="12.5" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="18" Foreground="{DynamicResource Accent}" Margin="0,0,10,0"/>
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+          </DockPanel>
+          <ItemsControl ItemsSource="{Binding Icons}" ItemTemplate="{StaticResource MiniIcon}" ItemsPanel="{StaticResource InLine}" Height="30" Margin="0,10,0,0" Focusable="False" Visibility="{Binding IconsVisibility}"/>
+          <TextBlock Text="{Binding Sub}" Foreground="{DynamicResource SubText}" FontSize="13" TextWrapping="Wrap" Height="40" Visibility="{Binding SubVisibility}"/>
+        </StackPanel>
+      </Button>
+    </DataTemplate>
+    <DataTemplate x:Key="PaidTile">
+      <Button Tag="paid" Style="{StaticResource TileBtn}" Padding="14,9" ToolTip="{Binding Side}">
+        <DockPanel>
+          <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding Icons}" ItemTemplate="{StaticResource MiniIcon}" ItemsPanel="{StaticResource InLine}" Focusable="False" Margin="8,0,-5,0"/>
+          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FlowDirection="{Binding Flow}" HorizontalAlignment="Left"/>
+        </DockPanel>
+      </Button>
+    </DataTemplate>
+    <DataTemplate x:Key="ToolTile">
+      <Button Tag="tool" Style="{StaticResource TileBtn}" Padding="14,10" ToolTip="{Binding Side}">
+        <DockPanel>
+          <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="20" Foreground="{DynamicResource Accent}" Margin="0,0,14,0"/>
+          <StackPanel>
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding Sub}" Foreground="{DynamicResource SubText}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+        </DockPanel>
+      </Button>
+    </DataTemplate>
+
     <ItemsPanelTemplate x:Key="Wrap"><WrapPanel/></ItemsPanelTemplate>
+    <ItemsPanelTemplate x:Key="Rows"><StackPanel/></ItemsPanelTemplate>
   </Window.Resources>
 
   <Grid Background="{DynamicResource Bg}">
@@ -314,31 +582,37 @@
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="280"/>
+      <ColumnDefinition Width="264"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
 
-    <!-- Header -->
-    <Border Grid.ColumnSpan="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,10">
+    <!-- Sidebar -->
+    <Border Grid.RowSpan="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
       <DockPanel>
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Width="262">
-          <Image x:Name="Logo" Width="36" Height="36" Margin="0,0,10,0"/>
-          <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="AppTitle" FontSize="17" FontWeight="Bold"/>
-            <TextBlock x:Name="AppSubtitle" FontSize="11.5" Foreground="{DynamicResource SubText}"/>
-          </StackPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="18,16,10,10">
+          <Image x:Name="Logo" Width="38" Height="38" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock x:Name="AppTitle" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
         </StackPanel>
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-          <Button x:Name="BtnWizard" Style="{StaticResource Btn}"/>
-          <Button x:Name="BtnDocs" Style="{StaticResource Btn}"/>
-          <Button x:Name="BtnLang" Style="{StaticResource Btn}" MinWidth="70"/>
-          <Button x:Name="BtnTheme" Style="{StaticResource Btn}" MinWidth="44"/>
-        </StackPanel>
-        <Grid Margin="16,0" MaxWidth="560" HorizontalAlignment="Left" Width="520">
-          <Border Background="{DynamicResource Surface2}" CornerRadius="9"/>
-          <TextBox x:Name="Search" Background="Transparent" BorderThickness="0" Padding="12,8" FontSize="14"
-                   Foreground="{DynamicResource Text}" CaretBrush="{DynamicResource Text}" VerticalContentAlignment="Center"/>
-          <TextBlock x:Name="SearchHint" IsHitTestVisible="False" Margin="14,0" VerticalAlignment="Center" Foreground="{DynamicResource SubText}"/>
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Foreground="{DynamicResource SubText}" FontSize="11.5" TextWrapping="Wrap" Margin="20,8,14,12"/>
+        <ListBox x:Name="Nav" Background="Transparent" BorderThickness="0" Padding="0" ItemContainerStyle="{StaticResource NavItem}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+      </DockPanel>
+    </Border>
+
+    <!-- Header: the search, then language, theme and help -->
+    <DockPanel Grid.Column="1" Margin="24,16,24,4">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="12,0,0,0">
+        <Button x:Name="BtnLang" Style="{StaticResource Btn}" MinWidth="76" Height="40"/>
+        <Button x:Name="BtnTheme" Style="{StaticResource IconBtn}" Width="40" Height="40" FontSize="17"/>
+        <Button x:Name="BtnDocs" Style="{StaticResource IconBtn}" Width="40" Height="40" FontSize="17" Content="&#xE897;"/>
+      </StackPanel>
+      <Grid>
+        <Border x:Name="SearchBox" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Height="40"/>
+        <TextBlock Text="&#xE721;" Style="{StaticResource Glyph}" HorizontalAlignment="Left" Margin="14,0,0,0" Foreground="{DynamicResource SubText}" IsHitTestVisible="False"/>
+        <TextBox x:Name="Search" Background="Transparent" BorderThickness="0" Margin="38,0,36,0" Padding="2,0" FontSize="14.5" Height="38"
+                 Foreground="{DynamicResource Text}" CaretBrush="{DynamicResource Text}" VerticalContentAlignment="Center"/>
+        <TextBlock x:Name="SearchHint" IsHitTestVisible="False" Margin="43,0,36,0" VerticalAlignment="Center" Foreground="{DynamicResource SubText}" TextTrimming="CharacterEllipsis"/>
+        <Button x:Name="SearchClear" Style="{StaticResource IconBtn}" HorizontalAlignment="Right" Margin="0,0,4,0" FontSize="12" Content="&#xE711;" Visibility="Collapsed"/>
           <!-- Suggestions while typing: pick one to open its details -->
           <Popup x:Name="SuggestPop" PlacementTarget="{Binding ElementName=Search}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
             <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,4,8,8" MinWidth="460">
@@ -348,8 +622,8 @@
                   <DataTemplate>
                     <DockPanel Margin="4,3">
                       <Grid Width="28" Height="28" DockPanel.Dock="Left" Margin="0,0,10,0">
-                        <Border CornerRadius="7" Background="{Binding AvatarColor}"><TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                        <Border CornerRadius="7" Background="{DynamicResource Surface}" Visibility="{Binding IconVisibility}"><Image Source="{Binding IconPath}" Width="24" Height="24"/></Border>
+                        <Border CornerRadius="7" Background="{Binding AvatarColor}" Visibility="{Binding LetterVisibility}"><TextBlock Text="{Binding Letter}" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <Image Source="{Binding IconPath}" Width="26" Height="26" Visibility="{Binding IconVisibility}" RenderOptions.BitmapScalingMode="HighQuality"/>
                       </Grid>
                       <StackPanel>
                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
@@ -361,25 +635,8 @@
               </ListBox>
             </Border>
           </Popup>
-        </Grid>
-      </DockPanel>
-    </Border>
-
-    <!-- Sidebar -->
-    <Border Grid.Row="1" Grid.RowSpan="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
-      <ListBox x:Name="Nav" Background="Transparent" BorderThickness="0" Padding="0,8" ItemContainerStyle="{StaticResource NavItem}"
-               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-        <ListBox.ItemTemplate>
-          <DataTemplate>
-            <DockPanel>
-              <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Foreground="{DynamicResource SubText}" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center"/>
-              <TextBlock Text="{Binding Icon}" FontFamily="Segoe UI Emoji" Width="26" VerticalAlignment="Center"/>
-              <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-            </DockPanel>
-          </DataTemplate>
-        </ListBox.ItemTemplate>
-      </ListBox>
-    </Border>
+      </Grid>
+    </DockPanel>
 
     <!-- Main -->
     <Grid Grid.Row="1" Grid.Column="1">
@@ -387,57 +644,82 @@
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="*"/>
       </Grid.RowDefinitions>
-      <StackPanel Margin="22,16,22,8">
-        <TextBlock x:Name="PageTitle" FontSize="22" FontWeight="Bold"/>
-        <TextBlock x:Name="PageDesc" Foreground="{DynamicResource SubText}" Margin="0,2,0,10" TextWrapping="Wrap"/>
-        <WrapPanel x:Name="ProfileBar">
-          <TextBlock x:Name="ProfilesLabel" VerticalAlignment="Center" Foreground="{DynamicResource SubText}" Margin="0,0,8,6"/>
-          <WrapPanel x:Name="ProfileButtons"/>
-          <Button x:Name="BtnClear" Style="{StaticResource ChipBtn}"/>
-          <CheckBox x:Name="OssOnly" VerticalAlignment="Center" Margin="10,0,0,6" Foreground="{DynamicResource Text}"/>
-          <CheckBox x:Name="SelectPage" VerticalAlignment="Center" Margin="14,0,0,6" Foreground="{DynamicResource Text}"/>
-        </WrapPanel>
+      <StackPanel Margin="24,12,24,10">
+        <TextBlock x:Name="PageTitle" FontSize="24" FontWeight="Bold"/>
+        <TextBlock x:Name="PageDesc" Foreground="{DynamicResource SubText}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+        <DockPanel x:Name="FilterBar" Margin="0,12,0,0" LastChildFill="False">
+          <Border x:Name="ModeBox" DockPanel.Dock="Right" Background="{DynamicResource Surface2}" CornerRadius="8" Padding="2">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="ModeCards" Style="{StaticResource ModeBtn}" GroupName="mode" Content="&#xF0E2;"/>
+              <RadioButton x:Name="ModeList" Style="{StaticResource ModeBtn}" GroupName="mode" Content="&#xE8FD;"/>
+            </StackPanel>
+          </Border>
+          <ToggleButton x:Name="OssOnly" Style="{StaticResource FilterChip}"/>
+          <ToggleButton x:Name="HideInstalled" Style="{StaticResource FilterChip}"/>
+          <Button x:Name="SelectPage" Style="{StaticResource Btn}" Background="Transparent" BorderBrush="Transparent" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="13" Padding="8,5" Margin="0"/>
+        </DockPanel>
       </StackPanel>
-      <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="22,4,10,16">
+      <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,2,0,10">
         <StackPanel x:Name="ViewHost">
           <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
-          <ItemsControl x:Name="Cards" ItemTemplate="{StaticResource ProgramCard}" ItemsPanel="{StaticResource Wrap}"/>
-          <ItemsControl x:Name="AltList"/>
-          <ItemsControl x:Name="ExtList"/>
-          <TextBlock x:Name="EmptyText" Foreground="{DynamicResource SubText}" Margin="0,30" HorizontalAlignment="Center" Visibility="Collapsed"/>
+          <StackPanel x:Name="Home" Visibility="Collapsed">
+            <ItemsControl x:Name="HomeKits" ItemTemplate="{StaticResource KitTile}" ItemsPanel="{StaticResource Wrap}" Focusable="False"/>
+            <TextBlock x:Name="HomePaidTitle" FontSize="17" FontWeight="SemiBold" Margin="0,10,0,10"/>
+            <ItemsControl x:Name="HomePaid" ItemTemplate="{StaticResource PaidTile}" ItemsPanel="{StaticResource Wrap}" Focusable="False"/>
+            <TextBlock x:Name="HomeToolsTitle" FontSize="17" FontWeight="SemiBold" Margin="0,10,0,10"/>
+            <ItemsControl x:Name="HomeTools" ItemTemplate="{StaticResource ToolTile}" ItemsPanel="{StaticResource Wrap}" Focusable="False"/>
+          </StackPanel>
+          <ItemsControl x:Name="NoteList" Focusable="False"/>
+          <ItemsControl x:Name="Cards" ItemTemplate="{StaticResource ProgramCard}" ItemsPanel="{StaticResource Wrap}" Focusable="False"/>
+          <ItemsControl x:Name="AltList" Focusable="False"/>
+          <ItemsControl x:Name="ExtList" Focusable="False"/>
+          <TextBlock x:Name="EmptyText" Foreground="{DynamicResource SubText}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="40,60" HorizontalAlignment="Center" Visibility="Collapsed"/>
         </StackPanel>
       </ScrollViewer>
     </Grid>
 
-    <!-- Footer -->
-    <Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="18,10">
-      <DockPanel>
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-          <Button x:Name="BtnDrivers" Style="{StaticResource Btn}" Visibility="Collapsed"/>
-          <Button x:Name="BtnVerify" Style="{StaticResource Btn}"/>
-          <Button x:Name="BtnUpdate" Style="{StaticResource Btn}"/>
-          <Button x:Name="BtnInstall" Style="{StaticResource PrimaryBtn}" Padding="22,8"/>
-        </StackPanel>
-        <StackPanel VerticalAlignment="Center">
-          <TextBlock x:Name="SelText" FontWeight="SemiBold"/>
-          <TextBlock x:Name="SpaceText" FontSize="12" Visibility="Collapsed"/>
-          <TextBlock x:Name="StatusText" Foreground="{DynamicResource SubText}" FontSize="12"/>
-        </StackPanel>
-      </DockPanel>
-    </Border>
+    <!-- The bag: drawn like the logo (handle, seam), it holds what will be installed -->
+    <Grid Grid.Row="2" Grid.Column="1" Margin="16,0,16,14">
+      <Border Width="84" Height="22" VerticalAlignment="Top" HorizontalAlignment="Center" BorderBrush="{DynamicResource Bag}" BorderThickness="6,6,6,0" CornerRadius="12,12,0,0"/>
+      <Border Margin="0,14,0,0" Background="{DynamicResource Bag}" CornerRadius="16">
+        <Grid>
+          <Border Height="2" VerticalAlignment="Top" Margin="0,9,0,0" Background="#3DFFFFFF"/>
+          <Grid Margin="12,20,12,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Button x:Name="BtnBag" Style="{StaticResource BagBtn}" Height="44" BorderBrush="Transparent" Padding="8,0" Margin="0,0,10,0" MaxWidth="270">
+              <StackPanel>
+                <TextBlock x:Name="SelText" FontWeight="SemiBold" FontSize="15" Foreground="White"/>
+                <TextBlock x:Name="SpaceText" FontSize="12" Foreground="{DynamicResource BagSub}" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </Button>
+            <Grid x:Name="BagRoom" Grid.Column="1" Background="Transparent">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ItemsControl x:Name="BagList" ItemTemplate="{StaticResource BagTile}" ItemsPanel="{StaticResource InLine}" Focusable="False"/>
+                <TextBlock x:Name="BagMore" Foreground="{DynamicResource BagSub}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,0,0"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnClear" Style="{StaticResource BagBtn}" Width="40" Padding="0" BorderBrush="Transparent" FontFamily="{StaticResource Glyphs}" FontSize="16" Content="&#xE74D;"/>
+              <Button x:Name="BtnSave" Style="{StaticResource BagBtn}"/>
+              <Button x:Name="BtnInstall" Style="{StaticResource GoBtn}" Margin="4,0,0,0"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
 
     <!-- Details panel: slides in from the side when ⓘ is pressed on a card -->
-    <Grid x:Name="Details" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Visibility="Collapsed">
+    <Grid x:Name="Details" Grid.RowSpan="3" Grid.ColumnSpan="2" Visibility="Collapsed">
       <Border x:Name="DetShade" Background="#55000000"/>
       <Border x:Name="DetPanel" Width="440" HorizontalAlignment="Right" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
         <Border.RenderTransform><TranslateTransform x:Name="DetShift"/></Border.RenderTransform>
         <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.3"/></Border.Effect>
         <DockPanel Margin="24,20,24,18">
           <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
-            <Button x:Name="DetClose" DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Content="✕" FontSize="14" Width="30" Height="30" VerticalAlignment="Top" Margin="0"/>
-            <Grid Width="54" Height="54" Margin="0,0,14,0">
+            <Button x:Name="DetClose" DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Content="&#xE711;" FontSize="14" VerticalAlignment="Top"/>
+            <Grid Width="64" Height="64" Margin="0,0,14,0" VerticalAlignment="Top">
               <Border x:Name="DetAvatar" CornerRadius="12"><TextBlock x:Name="DetLetter" Foreground="White" FontWeight="Bold" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-              <Border x:Name="DetIconBox" CornerRadius="12" Background="{DynamicResource Surface}"><Image x:Name="DetIcon" Width="50" Height="50"/></Border>
+              <Border x:Name="DetIconBox" Background="{DynamicResource Surface}"><Image x:Name="DetIcon" Width="62" Height="62" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
             </Grid>
             <StackPanel VerticalAlignment="Center">
               <TextBlock x:Name="DetName" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
@@ -456,6 +738,7 @@
               <TextBlock x:Name="DetWhat" TextWrapping="Wrap" Margin="0,2,0,10" LineHeight="21"/>
               <TextBlock x:Name="DetUseLabel" FontWeight="SemiBold" Foreground="{DynamicResource Green}"/>
               <TextBlock x:Name="DetUse" TextWrapping="Wrap" Margin="0,2,0,10" LineHeight="21"/>
+              <Border x:Name="DetNoteBox" CornerRadius="8" Background="{DynamicResource AmberSoft}" Padding="12,8" Margin="0,2,0,10" Visibility="Collapsed"><TextBlock x:Name="DetNote" TextWrapping="Wrap" LineHeight="20"/></Border>
               <Border Height="1" Background="{DynamicResource Line}" Margin="0,4,0,10"/>
               <Grid x:Name="DetRows">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -469,7 +752,7 @@
     <!-- Overlay: install queue / update / verify -->
     <Grid x:Name="Overlay" Grid.RowSpan="3" Grid.ColumnSpan="2" Visibility="Collapsed">
       <Border Background="#99000000"/>
-      <Border Background="{DynamicResource Surface}" CornerRadius="14" Width="720" MaxHeight="640" Padding="22" VerticalAlignment="Center">
+      <Border Background="{DynamicResource Surface}" CornerRadius="16" Width="720" MaxHeight="640" Padding="22" VerticalAlignment="Center">
         <DockPanel>
           <StackPanel DockPanel.Dock="Top">
             <TextBlock x:Name="OvTitle" FontSize="20" FontWeight="Bold"/>
