@@ -1669,7 +1669,7 @@
       "Private messages and calls that only you and the recipient can read."
     ]
   },
-  "SyncTrayzor.SyncTrayzor": {
+  "GermanCoding.SyncTrayzor": {
     "ar": [
       "Syncthing لمزامنة الملفات بين أجهزتك.",
       "يزامن المجلدات بين الحاسوب المكتبي والمحمول والهاتف مباشرة دون سحابة."
@@ -2169,14 +2169,14 @@
       "See and control the phone with mouse and keyboard over USB or Wi-Fi."
     ]
   },
-  "nomic.gpt4all": {
+  "DenoLand.Deno": {
     "ar": [
-      "برنامج يشغّل نماذج ذكاء اصطناعي (مثل ChatGPT) على جهازك دون إنترنت.",
-      "تسأله وتكتب به وتلخّص ملفاتك وتسأل عن محتواها، وبياناتك لا تغادر جهازك."
+      "برنامج يشغّل شيفرة JavaScript و TypeScript خارج المتصفح (سطر أوامر).",
+      "تكتب به أدوات وخوادم صغيرة، ويحتاج إليه yt-dlp لتنزيل فيديوهات يوتيوب."
     ],
     "en": [
-      "Runs AI chat models (like ChatGPT) locally on your PC, offline.",
-      "Ask questions, write, and chat with your own documents without sending data anywhere."
+      "Runs JavaScript and TypeScript outside the browser (command line).",
+      "Write small tools and servers with it; yt-dlp needs it to download from YouTube."
     ]
   },
   "Jan.Jan": {

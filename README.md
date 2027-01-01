@@ -59,7 +59,7 @@ On the PC you want to set up:
 | `basic` | Essentials | 24 | 13 |
 | `student` | Essentials, Office, Education | 74 | 53 |
 | `design` | Essentials, Designers, Audio and video | 77 | 55 |
-| `dev` | Essentials, Developers | 100 | 62 |
+| `dev` | Essentials, Developers | 101 | 63 |
 | `full` (default) | All 14 pages | 278 | 191 |
 
 The full disc is about 50 GB. Building it needs about 110 GB of free space for the downloads and the ISO together.
@@ -209,7 +209,7 @@ pwsh ./build.ps1 -Profile basic
 | `basic` | الأساسيات | 24 | 13 |
 | `student` | الأساسيات والمكتب والتعليم | 74 | 53 |
 | `design` | الأساسيات والتصميم والصوت والفيديو | 77 | 55 |
-| `dev` | الأساسيات والبرمجة | 100 | 62 |
+| `dev` | الأساسيات والبرمجة | 101 | 63 |
 | `full` (الافتراضي) | الصفحات كلها | 278 | 191 |
 
 حجم الأسطوانة الكاملة نحو 50 غيغابايت، ويحتاج بناؤها إلى نحو 110 غيغابايت من المساحة الفارغة للبرامج المنزَّلة وملف ISO معًا.

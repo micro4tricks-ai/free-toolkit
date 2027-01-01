@@ -15,6 +15,10 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 - The search knows other spellings and what people type instead of a name, and a paid program it knows no longer brings unrelated programs (Visio in Arabic found FFmpeg).
 - Fixed: a disc program added to the PATH of Windows rewrote entries such as `%SystemRoot%` as plain paths. They stay as they were.
 - When there is no internet, programs that are not on the disc are marked as needing it and stay selected. Before, the window said it had opened their page.
+- The window no longer compiles code each time it opens. Antivirus programs distrust scripts that do, and it opens slightly faster.
+- LibreOffice from the disc is asked to install its Arabic and English menus.
+- SyncTrayzor comes from the project that maintains it today, and GPT4All, which is no longer developed, was removed. Deno was added because yt-dlp needs it for some sites.
+- The notes about single programs are in Arabic too.
 - Twelve more programs are left out of a `-Edition public` disc. This time the terms of the ready-made builds were read, not only the license of the source code, and these publishers forbid passing the setup file on or do not clearly allow it: Bruno, draw.io, Duplicati, GitHub Desktop, Logseq, Nextcloud Desktop, PowerShell 7, PowerToys, Signal, Thorium, Windows Subsystem for Linux and Zed.
 - EarTrumpet, TranslucentTB and Windows Terminal are left out of it too, because Microsoft packages that may not be passed on would come with them. The personal disc still has all fifteen.
 - Bruno, Duplicati, Thorium and Windows Subsystem for Linux are marked "Free" instead of "Open source": their official builds contain closed parts.
@@ -33,6 +37,10 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 - يعرف البحث طرق كتابة أخرى للأسماء وما يكتبه الناس بدلًا منها، ولا يعرض برامج لا علاقة لها بالبرنامج المدفوع الذي يعرفه (كان البحث عن «فيزيو» يعرض FFmpeg).
 - إصلاح: كانت إضافة برنامج من الأسطوانة إلى متغيّر PATH في ويندوز تحوّل مداخل مثل <code dir="ltr">%SystemRoot%</code> إلى مسارات ثابتة. صارت تبقى كما هي.
 - عند انقطاع الإنترنت تظهر البرامج غير الموجودة على الأسطوانة بعلامة «يحتاج إلى الإنترنت» وتبقى محددة، وكانت الواجهة تقول إنها فتحت صفحاتها.
+- لم تعد الواجهة تُصرّف كودًا في كل مرة تُفتح فيها. فبرامج الحماية ترتاب من ذلك، وصارت تفتح أسرع قليلًا.
+- يُطلب من LibreOffice عند تثبيته من الأسطوانة أن يثبّت قوائمه بالعربية والإنجليزية.
+- يأتي SyncTrayzor من المشروع الذي يتولى صيانته اليوم، وحُذف GPT4All لتوقف تطويره، وأُضيف Deno لأن yt-dlp يحتاج إليه مع بعض المواقع.
+- صارت الملاحظات الخاصة ببعض البرامج بالعربية أيضًا.
 - لم تعد أسطوانة التوزيع (<code dir="ltr">-Edition public</code>) تضم اثني عشر برنامجًا آخر. قُرئت هذه المرة شروط النسخ الجاهزة نفسها، لا رخصة الكود وحدها، وناشرو هذه البرامج يمنعون توزيع ملف التثبيت أو لا يسمحون به بوضوح: Bruno و draw.io و Duplicati و GitHub Desktop و Logseq و Nextcloud Desktop و PowerShell 7 و PowerToys و Signal و Thorium و Windows Subsystem for Linux و Zed.
 - ولا تضم أيضًا EarTrumpet و TranslucentTB و Windows Terminal، لأنها كانت ستجلب معها حزمًا من Microsoft لا يجوز توزيعها. وتبقى البرامج الخمسة عشر كلها على الأسطوانة الشخصية.
 - صارت علامة Bruno و Duplicati و Thorium و Windows Subsystem for Linux «مجاني» بدلًا من «مفتوح المصدر»، لأن في نسخها الرسمية أجزاء مغلقة.

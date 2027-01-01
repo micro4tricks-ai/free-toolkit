@@ -25,6 +25,9 @@ foreach ($f in Get-ChildItem $Repo -Recurse -Include *.ps1 | Where-Object FullNa
     }
 }
 
+# Antivirus programs stop scripts that compile code when they start.
+Check 'the window compiles no code' { $hit = Select-String -Path "$Repo\app\*.ps1" -Pattern 'TypeDefinition|MemberDefinition|CSharpCodeProvider'; if ($hit) { throw "$($hit[0].Filename):$($hit[0].LineNumber)" } }
+
 Write-Host '2. Catalog'
 $c = Get-Content -Raw "$Repo\catalog\catalog.json" | ConvertFrom-Json -AsHashtable
 Check 'at least 229 programs' { $c.programs.Count -ge 229 }
@@ -34,6 +37,7 @@ Check 'every program has a page, Arabic description and license' {
     $bad = @($c.programs | Where-Object { -not $_.pages -or -not $_.description.ar -or -not $_.licenseType })
     if ($bad) { throw ($bad.id -join ', ') }
 }
+Check 'program notes are in both languages' { $bad = @($c.programs | Where-Object { $_.notes -and ($_.notes -is [string] -or -not $_.notes.ar -or -not $_.notes.en) }); if ($bad) { throw ($bad.id -join ', ') } }
 Check 'alternatives point to catalog programs' {
     $ids = @($c.programs.id)
     $bad = foreach ($a in (Get-Content -Raw "$Repo\catalog\alternatives.json" | ConvertFrom-Json)) { $a.alts | Where-Object { $ids -notcontains $_ } }
@@ -181,8 +185,8 @@ $searchTest = @'
 . '__REPO__\app\Engine.ps1'
 $src = [IO.File]::ReadAllText('__REPO__\app\FreeToolkit.ps1', [Text.Encoding]::UTF8)
 $ast = [Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-Add-Type -TypeDefinition ('namespace FreeToolkit { ' + [regex]::Match($src, '(?s)public static class TextUtil \{.*?\n    \}').Value + ' }')
-foreach ($f in 'Get-Norm', 'Get-AltMatch', 'Find-Items') { . ([scriptblock]::Create($ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $f }, $true).Extent.Text)) }
+$script:WordBreaks = [char[]]@(' ', '-', '.', '(', ')', '/', '،', ',')
+foreach ($f in 'Get-Norm', 'Get-EditDistance', 'Test-NearWord', 'Get-AltMatch', 'Find-Items') { . ([scriptblock]::Create($ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $f }, $true).Extent.Text)) }
 Add-Type -AssemblyName System.Web.Extensions
 $js = New-Object Web.Script.Serialization.JavaScriptSerializer; $js.MaxJsonLength = 50MB
 $programs = $js.DeserializeObject([IO.File]::ReadAllText('__REPO__\catalog\catalog.json', [Text.Encoding]::UTF8))['programs']
@@ -368,7 +372,7 @@ if ($out) { $out -join '; ' } else { 'OK' }
         foreach ($case in @(@{ n = 'main'; a = @() }, @{ n = 'english-dark'; a = @('-Lang', 'en', '-Theme', 'dark') },
                 @{ n = 'search'; a = @('-Search', 'photoshop') }, @{ n = 'portable'; a = @('-Page', 'portable') }, @{ n = 'install'; a = @('-SelectProfile', 'newpc', '-DryRun', '-ShowOverlay', 'install') },
                 @{ n = 'details'; a = @('-ShowOverlay', 'details') }, @{ n = 'wizard'; a = @('-ShowOverlay', 'wizard2') }, @{ n = 'wizard-apply'; a = @('-ShowOverlay', 'wizardapply') },
-                @{ n = 'favorites'; a = @('-ShowOverlay', 'favorites') }, @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') },
+                @{ n = 'favorites'; a = @('-ShowOverlay', 'favorites') }, @{ n = 'tick'; a = @('-ShowOverlay', 'tick') }, @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') },
                 @{ n = 'note-only'; a = @('-Search', 'kaspersky') }, @{ n = 'alternatives'; a = @('-Page', 'alternatives') },
                 @{ n = 'small'; root = $small; a = @() }, @{ n = 'small-wizard'; root = $small; a = @('-Lang', 'en', '-ShowOverlay', 'wizardapply') }, @{ n = 'small-site-only'; root = $small; a = @('-Search', 'davinci', '-ShowOverlay', 'details') },
                 # RustDesk is not in WinGet: this makes a stick without downloading anything.

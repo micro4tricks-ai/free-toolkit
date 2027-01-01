@@ -358,9 +358,11 @@ foreach ($p in $programs) {
             if ($pkgName) { $dp.detect['packageNames'] = @($pkgName) }
         }
         # Programs this one needs installed first: WinGet dependencies that are in the catalog, plus hand-set ones.
-        $req = @(@($p.requires) + @(if ($e.manifestFile) { Get-ManifestDependencies (Join-Path $dir $e.manifestFile) }) |
+        $need = @(@($p.requires) + @(if ($e.manifestFile) { Get-ManifestDependencies (Join-Path $dir $e.manifestFile) }) |
                 Where-Object { $_ } | ForEach-Object { if ($depAliases[$_]) { $depAliases[$_] } else { $_ } } |
-                Where-Object { $_ -and $_ -ne $p.id -and $catalogIds -contains $_ } | Select-Object -Unique)
+                Where-Object { $_ -and $_ -ne $p.id } | Select-Object -Unique)
+        $req = @($need | Where-Object { $catalogIds -contains $_ })
+        foreach ($x in $need) { if ($catalogIds -notcontains $x) { Write-Warning "$($p.id) needs $x, which is not in the catalog: without internet it may not work" } }
         if ($req) { $dp.requires = $req }
         if ($e.iconFile -and (Test-Path (Join-Path $dir $e.iconFile))) {
             $iconName = "$safe.png"

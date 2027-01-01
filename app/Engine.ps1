@@ -514,6 +514,7 @@ function Install-FtOnline($Program, [string]$WingetId, [string]$LogPath) {
         } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
     }
     $ask = "install --id `"$WingetId`" --exact --source winget --silent $common"
+    if ($inst -and $inst['extraArgs']) { $ask += " --custom `"$($inst['extraArgs'])`"" }   # added to the publisher's own switches, as from the disc
     $code = Invoke-FtProcess $wg $ask $LogPath
     if ($code -eq $script:WingetPortableRefused) {
         Write-FtLog $LogPath 'WinGet installs portable programs from an administrator window only for the whole PC; asking again'
@@ -562,7 +563,7 @@ function Install-FtProgram($Program, [string]$DiscRoot, [string]$LogPath, [switc
             if ($x -and (Get-FtSha256 (Join-Path $DiscRoot ($x['file'] -replace '/', '\'))) -ne $x['sha256']) { throw "SHA256 mismatch: $($x['file'])" }
         }
         $type = [string]$inst['type']
-        $argsText = ([string]$inst['args']).Replace('{disc}', $DiscRoot.TrimEnd('\'))   # e.g. a control script shipped on the disc
+        $argsText = ("$($inst['args']) $($inst['extraArgs'])".Trim()).Replace('{disc}', $DiscRoot.TrimEnd('\'))   # e.g. a control script shipped on the disc
         if ($DryRun) { Write-FtLog $LogPath "DRY RUN $type $file $argsText"; return @{ status = 'ok'; code = 0; message = "dry run: $type $argsText" } }
 
         $code = 0

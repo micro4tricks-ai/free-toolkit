@@ -33,115 +33,76 @@ $DiscRoot = (Resolve-Path -LiteralPath $DiscRoot).ProviderPath
 $AppDir = Join-Path $DiscRoot 'app'
 . (Join-Path $AppDir 'Engine.ps1')
 
-if (-not ('FreeToolkit.ProgramItem' -as [type])) {
-    $refs = @([System.Windows.Window].Assembly.Location, [System.Windows.UIElement].Assembly.Location,
-        [System.Windows.DependencyObject].Assembly.Location, [System.Xaml.XamlReader].Assembly.Location)
-    Add-Type -ReferencedAssemblies $refs -TypeDefinition @'
-using System.ComponentModel;
-using System.Windows;
-namespace FreeToolkit {
-    public class Observable : INotifyPropertyChanged {
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void Raise(string n) { var h = PropertyChanged; if (h != null) h(this, new PropertyChangedEventArgs(n)); }
-    }
-    public class ProgramItem : Observable {
-        public string Id { get; set; }
-        public string Name { get; set; }
-        public string Letter { get; set; }
-        public string AvatarColor { get; set; }
-        public string IconPath { get; set; }
-        public Visibility IconVisibility { get { return string.IsNullOrEmpty(IconPath) ? Visibility.Collapsed : Visibility.Visible; } }
-        public object Data { get; set; }
-        public long Size { get; set; }
-        public bool IsOss { get; set; }
-        public bool OnDisc { get; set; }
-        public int Order { get; set; }
-        public string[] Pages { get; set; }
-        public string SearchText { get; set; }
-        public string DiscVersion { get; set; }
-        public string LicenseColor { get { return IsOss ? "#1E9E58" : "#2F6FD1"; } }
-        public string LicenseBg { get { return IsOss ? "#261E9E58" : "#262F6FD1"; } }
-        // Said on the card when the program is not where the others are: downloaded at install, or only its site opens.
-        public Visibility NotOnDiscVisibility { get { return string.IsNullOrEmpty(_notOnDisc) ? Visibility.Collapsed : Visibility.Visible; } }
-        // Portable programs: "run without installing" button on the card.
-        public bool CanRun { get; set; }
-        public Visibility RunVisibility { get { return CanRun ? Visibility.Visible : Visibility.Collapsed; } }
-        string _runLabel, _runTip;
-        public string RunLabel { get { return _runLabel; } set { _runLabel = value; Raise("RunLabel"); } }
-        public string RunTip { get { return _runTip; } set { _runTip = value; Raise("RunTip"); } }
-        string _desc, _lic, _meta, _instLabel, _notOnDisc, _tip, _instVer; bool _sel, _inst;
-        public string Desc { get { return _desc; } set { _desc = value; Raise("Desc"); } }
-        public string LicenseLabel { get { return _lic; } set { _lic = value; Raise("LicenseLabel"); } }
-        public string Meta { get { return _meta; } set { _meta = value; Raise("Meta"); } }
-        public string InstalledLabel { get { return _instLabel; } set { _instLabel = value; Raise("InstalledLabel"); } }
-        public string NotOnDiscLabel { get { return _notOnDisc; } set { _notOnDisc = value; Raise("NotOnDiscLabel"); Raise("NotOnDiscVisibility"); } }
-        public string Tooltip { get { return _tip; } set { _tip = value; Raise("Tooltip"); } }
-        // Hover card: what the program is / what it's good for, in the UI language.
-        string _tipWhat, _tipUse, _tipWhatLabel, _tipUseLabel, _tipFlow = "RightToLeft";
-        public string TipWhat { get { return _tipWhat; } set { _tipWhat = value; Raise("TipWhat"); } }
-        public string TipUse { get { return _tipUse; } set { _tipUse = value; Raise("TipUse"); Raise("TipUseVisibility"); } }
-        public string TipWhatLabel { get { return _tipWhatLabel; } set { _tipWhatLabel = value; Raise("TipWhatLabel"); } }
-        public string TipUseLabel { get { return _tipUseLabel; } set { _tipUseLabel = value; Raise("TipUseLabel"); } }
-        public string TipFlow { get { return _tipFlow; } set { _tipFlow = value; Raise("TipFlow"); } }
-        public Visibility TipUseVisibility { get { return string.IsNullOrEmpty(_tipUse) ? Visibility.Collapsed : Visibility.Visible; } }
-        public string InstalledVersion { get { return _instVer; } set { _instVer = value; Raise("InstalledVersion"); } }
-        public bool IsSelected { get { return _sel; } set { if (_sel != value) { _sel = value; Raise("IsSelected"); } } }
-        public bool Installed { get { return _inst; } set { _inst = value; Raise("Installed"); Raise("InstalledVisibility"); } }
-        public Visibility InstalledVisibility { get { return _inst ? Visibility.Visible : Visibility.Collapsed; } }
-        // Favorites (star on the card) and the details panel button.
-        bool _fav; string _favTip, _infoTip;
-        public bool IsFavorite { get { return _fav; } set { _fav = value; Raise("IsFavorite"); Raise("FavGlyph"); Raise("FavColor"); } }
-        public string FavGlyph { get { return _fav ? "★" : "☆"; } }
-        public string FavColor { get { return _fav ? "#E0A100" : "#8A96A8"; } }
-        public string FavTip { get { return _favTip; } set { _favTip = value; Raise("FavTip"); } }
-        public string InfoTip { get { return _infoTip; } set { _infoTip = value; Raise("InfoTip"); } }
-        public string SearchNorm { get; set; }
-        public string NameNorm { get; set; }
-    }
-    public static class TextUtil {
-        // Edit distance, for search that forgives a typo or two.
-        public static int Lev(string a, string b) {
-            int[] prev = new int[b.Length + 1], cur = new int[b.Length + 1];
-            for (int j = 0; j <= b.Length; j++) prev[j] = j;
-            for (int i = 1; i <= a.Length; i++) {
-                cur[0] = i;
-                for (int j = 1; j <= b.Length; j++) {
-                    int c = a[i - 1] == b[j - 1] ? 0 : 1;
-                    cur[j] = System.Math.Min(System.Math.Min(cur[j - 1] + 1, prev[j] + 1), prev[j - 1] + c);
-                }
-                int[] t = prev; prev = cur; cur = t;
-            }
-            return prev[b.Length];
-        }
-        // True when every query word of 4+ letters is within 1-2 edits of a word (or of the start of a word) in the text.
-        public static bool Fuzzy(string query, string text) {
-            var words = text.Split(new char[] { ' ', '-', '.', '(', ')', '/', '،', ',' }, System.StringSplitOptions.RemoveEmptyEntries);
-            bool any = false;
-            foreach (var q in query.Split(new char[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries)) {
-                if (q.Length < 4) { if (text.Contains(q)) continue; return false; }
-                int max = q.Length >= 7 ? 2 : 1; bool hit = false;
-                foreach (var w in words) {
-                    if (System.Math.Abs(w.Length - q.Length) <= max && Lev(q, w) <= max) { hit = true; break; }
-                    if (w.Length > q.Length && Lev(q, w.Substring(0, q.Length)) <= max) { hit = true; break; }
-                }
-                if (!hit) return false;
-                any = true;
-            }
-            return any;
-        }
-    }
-    public class QueueItem : Observable {
-        public string Name { get; set; }
-        public object Program { get; set; }
-        string _status, _detail, _color = "#5B6778"; bool _run;
-        public string Status { get { return _status; } set { _status = value; Raise("Status"); } }
-        public string Detail { get { return _detail; } set { _detail = value; Raise("Detail"); } }
-        public string StatusColor { get { return _color; } set { _color = value; Raise("StatusColor"); } }
-        public bool IsRunning { get { return _run; } set { _run = value; Raise("IsRunning"); Raise("RunningVisibility"); } }
-        public Visibility RunningVisibility { get { return _run ? Visibility.Visible : Visibility.Collapsed; } }
-    }
+# The rows the window shows. They are PowerShell classes, so no C# is compiled when the window opens (antivirus programs stop
+# scripts that compile code at every start). Set the values, then call Raise() and the window reads the row again.
+# What a list shows must be typed, [ProgramItem[]]: PowerShell wraps what comes out of a pipeline, and the window does not hear a wrapped row.
+# Raise() only on the window's own thread: background work sets values and Changed, and the timer raises.
+class Row : System.ComponentModel.INotifyPropertyChanged {
+    hidden [System.ComponentModel.PropertyChangedEventHandler]$Handler
+    [void] add_PropertyChanged([System.ComponentModel.PropertyChangedEventHandler]$h) { $this.Handler = [Delegate]::Combine($this.Handler, $h) }
+    [void] remove_PropertyChanged([System.ComponentModel.PropertyChangedEventHandler]$h) { $this.Handler = [Delegate]::Remove($this.Handler, $h) }
+    [void] Raise() { if ($this.Handler) { $this.Handler.Invoke($this, [System.ComponentModel.PropertyChangedEventArgs]::new('')) } }
 }
-'@
+class ProgramItem : Row {
+    [string]$Id; [string]$Name; [string]$Letter; [string]$AvatarColor; [object]$IconPath; [string]$IconVisibility = 'Collapsed'
+    [object]$Data; [long]$Size; [bool]$IsOss; [bool]$OnDisc; [int]$Order; [string[]]$Pages; [string]$DiscVersion
+    [string]$LicenseLabel; [string]$LicenseColor = '#2F6FD1'; [string]$LicenseBg = '#262F6FD1'; [string]$Desc; [string]$Meta; [string]$Tooltip
+    [string]$NotOnDiscLabel; [string]$NotOnDiscVisibility = 'Collapsed'      # downloaded at install, or only its site opens
+    [bool]$CanRun; [string]$RunVisibility = 'Collapsed'; [string]$RunLabel; [string]$RunTip   # "run without installing"
+    [string]$TipWhat; [string]$TipUse; [string]$TipWhatLabel; [string]$TipUseLabel; [string]$TipFlow = 'RightToLeft'; [string]$TipUseVisibility = 'Collapsed'
+    [bool]$IsSelected; [bool]$Installed; [string]$InstalledVersion; [string]$InstalledLabel; [string]$InstalledVisibility = 'Collapsed'
+    [bool]$IsFavorite; [string]$FavGlyph = '☆'; [string]$FavColor = '#8A96A8'; [string]$FavTip; [string]$InfoTip
+    [string]$NameNorm; [string]$SearchNorm
+}
+class QueueItem : Row {
+    [string]$Name; [object]$Program; [string]$Status; [string]$Detail; [string]$StatusColor = '#5B6778'
+    [bool]$IsRunning; [string]$RunningVisibility = 'Collapsed'; [bool]$Changed
+}
+function New-QueueRow([string]$Name, [string]$Status, [string]$Detail, [string]$Color = '#5B6778', $Program) {
+    $q = [QueueItem]::new(); $q.Name = $Name; $q.Status = $Status; $q.Detail = $Detail; $q.StatusColor = $Color; $q.Program = $Program
+    return $q
+}
+
+# ------------------------------------------------------------------ search that forgives a typo or two
+function Get-EditDistance([string]$a, [string]$b) {
+    $n = $b.Length
+    $prev = [int[]](0..$n); $cur = New-Object int[] ($n + 1)
+    for ($i = 1; $i -le $a.Length; $i++) {
+        $cur[0] = $i; $ch = $a[$i - 1]
+        for ($j = 1; $j -le $n; $j++) {
+            $v = $prev[$j - 1]; if ($ch -cne $b[$j - 1]) { $v++ }
+            if ($cur[$j - 1] -lt $v) { $v = $cur[$j - 1] + 1 }
+            if ($prev[$j] -lt $v) { $v = $prev[$j] + 1 }
+            $cur[$j] = $v
+        }
+        $t = $prev; $prev = $cur; $cur = $t
+    }
+    return $prev[$n]
+}
+$script:WordBreaks = [char[]]@(' ', '-', '.', '(', ')', '/', '،', ',')
+function Test-NearWord([string]$q, [string]$text) {
+    # True when every query word of 4+ letters is within 1-2 edits of a word (or of the start of a word) in the text.
+    $words = $null; $any = $false
+    foreach ($w in $q.Split([char[]]@(' '), [StringSplitOptions]::RemoveEmptyEntries)) {
+        $n = $w.Length
+        if ($n -lt 4) { if ($text.Contains($w)) { continue }; return $false }
+        $max = if ($n -ge 7) { 2 } else { 1 }
+        # With 1 (2) edits, one of any 2 (3) pieces of the word is still whole: only texts and words that hold such a piece are measured.
+        $cut = [Math]::Floor($n / ($max + 1)); $p1 = $w.Substring(0, $cut)
+        if ($max -eq 2) { $p2 = $w.Substring($cut, $cut); $p3 = $w.Substring(2 * $cut) } else { $p2 = $w.Substring($cut); $p3 = $p2 }
+        if (-not ($text.Contains($p1) -or $text.Contains($p2) -or $text.Contains($p3))) { return $false }
+        if ($null -eq $words) { $words = $text.Split($script:WordBreaks, [StringSplitOptions]::RemoveEmptyEntries) }
+        $hit = $false
+        foreach ($x in $words) {
+            if (-not ($x.Contains($p1) -or $x.Contains($p2) -or $x.Contains($p3))) { continue }
+            $d = $x.Length - $n
+            if ($d -le $max -and $d -ge -$max -and (Get-EditDistance $w $x) -le $max) { $hit = $true; break }
+            if ($d -gt 0 -and (Get-EditDistance $w $x.Substring(0, $n)) -le $max) { $hit = $true; break }
+        }
+        if (-not $hit) { return $false }
+        $any = $true
+    }
+    return $any
 }
 
 # ------------------------------------------------------------------ strings
@@ -412,26 +373,31 @@ function Set-ItemFiles($it, $p) {
     $it.Data = $p; $it.OnDisc = [bool]$p['onDisc']
     $it.Size = if ($p['size']) { [int64]$p['size'] } else { 0 }
     $it.DiscVersion = [string]$p['version']
-    $it.CanRun = Test-FtCanRun $p
+    $it.CanRun = [bool](Test-FtCanRun $p); $it.RunVisibility = if ($it.CanRun) { 'Visible' } else { 'Collapsed' }
+}
+function Set-ItemInstalled($it, $found) { $it.Installed = $true; $it.InstalledVersion = [string]$found.Version; $it.InstalledVisibility = 'Visible' }
+function Set-ItemFavorite($it, [bool]$on) {
+    $it.IsFavorite = $on
+    $it.FavGlyph = if ($on) { '★' } else { '☆' }
+    $it.FavColor = if ($on) { '#E0A100' } else { '#8A96A8' }
 }
 foreach ($p in $Catalog['programs']) {
-    $it = New-Object FreeToolkit.ProgramItem
+    $it = [ProgramItem]::new()
     Set-ItemFiles $it $p
     $it.Id = $p['id']; $it.Name = [string][char]0x200E + $p['name'] + [char]0x200E
     $it.Letter = ([string]$p['name']).Substring(0, 1).ToUpperInvariant()
     $it.AvatarColor = $palette[[Math]::Abs($it.Name.GetHashCode()) % $palette.Count]
-    if ($p['icon']) { $ip = Join-Path $DiscRoot ($p['icon'] -replace '/', '\'); if (Test-Path -LiteralPath $ip) { $it.IconPath = $ip } }
+    if ($p['icon']) { $ip = Join-Path $DiscRoot ($p['icon'] -replace '/', '\'); if (Test-Path -LiteralPath $ip) { $it.IconPath = [string]$ip; $it.IconVisibility = 'Visible' } }
     $it.IsOss = ($p['licenseType'] -eq 'oss')
+    if ($it.IsOss) { $it.LicenseColor = '#1E9E58'; $it.LicenseBg = '#261E9E58' }
     $it.Order = [int]$p['order']; $it.Pages = @($p['pages'])
     $d = $p['description']
-    $it.SearchText = (@($p['name'], $p['id'], $d['ar'], $d['en'], $p['license']) -join ' ').ToLowerInvariant()
     $tp = $p['tip']; $tipText = if ($tp) { (@($tp['ar']) + @($tp['en'])) -join ' ' } else { '' }
     $it.NameNorm = Get-Norm $p['name']
     $it.SearchNorm = Get-Norm (@($p['name'], $p['id'], $d['ar'], $d['en'], $p['license'], $tipText) -join ' ')
-    $it.IsFavorite = $script:Settings.favorites -contains $p['id']
+    Set-ItemFavorite $it ($script:Settings.favorites -contains $p['id'])
     $found = Find-FtInstalled $p $Apps
-    if ($found) { $it.Installed = $true; $it.InstalledVersion = $found.Version }
-    $it.add_PropertyChanged({ param($s, $e) if ($e.PropertyName -eq 'IsSelected') { Update-Footer } })
+    if ($found) { Set-ItemInstalled $it $found }
     $Items.Add($it); $ById[$it.Id] = $it
 }
 
@@ -481,19 +447,22 @@ function Update-ItemTexts {
         $it.InstalledLabel = T 'installed'
         # In the small edition everything is downloaded: only the exceptions are marked.
         $it.NotOnDiscLabel = if ($it.OnDisc) { '' } elseif (-not (Get-FtWingetId $p)) { T 'opensSite' } elseif ($script:Medium -ne 'online') { T 'notOnDisc' } else { '' }
+        $it.NotOnDiscVisibility = if ($it.NotOnDiscLabel) { 'Visible' } else { 'Collapsed' }
         $it.RunLabel = T 'run'; $it.RunTip = T 'runTip'
         $it.FavTip = if ($it.IsFavorite) { T 'favRemove' } else { T 'favAdd' }; $it.InfoTip = T 'infoTip'
         $meta = @(); if ($it.DiscVersion) { $meta += 'v' + $it.DiscVersion }; if ($it.Size) { $meta += (Format-Size $it.Size) }
         $it.Meta = $meta -join ' · '
         $t = $p['tip']; $lang = if ($script:L -eq 'en') { 'en' } else { 'ar' }
         $pair = if ($t -and $t[$lang]) { @($t[$lang]) } else { @($it.Desc, '') }
-        $it.TipWhat = $pair[0]; $it.TipUse = $pair[1]
+        $it.TipWhat = [string]$pair[0]; $it.TipUse = [string]$pair[1]
+        $it.TipUseVisibility = if ($it.TipUse) { 'Visible' } else { 'Collapsed' }
         $it.TipWhatLabel = T 'tipWhat'; $it.TipUseLabel = T 'tipUse'
         $it.TipFlow = if ($lang -eq 'en') { 'LeftToRight' } else { 'RightToLeft' }
         $tip = $p['license']
         if ($it.Installed -and $it.InstalledVersion) { $tip += "`n$(T 'installed'): $($it.InstalledVersion)" }
-        if ($p['notes']) { $tip += "`n$($p['notes'])" }
+        if ($p['notes']) { $tip += "`n$(Get-Loc $p['notes'])" }
         $it.Tooltip = $tip
+        $it.Raise()
     }
 }
 
@@ -554,7 +523,7 @@ function Get-AltMatch($a, [string]$nq) {
     }
     if ((Get-Norm $a['paid']).Contains($nq)) { return 'name' }
     if ($names.Contains($nq)) { return 'part' }
-    if ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $names)) { return 'near' }
+    if ($nq.Length -ge 4 -and (Test-NearWord $nq $names)) { return 'near' }
     return ''
 }
 
@@ -582,7 +551,7 @@ function Find-Items([string]$q) {
         elseif ($altPart -contains $it.Id -or $altPart -contains $it.Data['safeId']) { 4 }
         elseif ($known) { -1 }
         elseif ($altNear -contains $it.Id -or $altNear -contains $it.Data['safeId']) { 5 }
-        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $it.SearchNorm)) { 6 }
+        elseif ($nq.Length -ge 4 -and (Test-NearWord $nq $it.SearchNorm)) { 6 }
         else { -1 }
         if ($r -ge 0) { [pscustomobject]@{ It = $it; R = $r } }
     }
@@ -649,7 +618,7 @@ function Show-View {
             if (-not $alts) { [void]$U.AltList.Items.Add($box); continue }
             $ic = New-Object Windows.Controls.ItemsControl
             $ic.ItemTemplate = $Win.Resources['ProgramCard']; $ic.ItemsPanel = $Win.Resources['Wrap']
-            $ic.ItemsSource = @(Get-SortedItems $alts)
+            $ic.ItemsSource = [ProgramItem[]]@(Get-SortedItems $alts)
             [void]$box.Children.Add($ic)
             [void]$U.AltList.Items.Add($box)
         }
@@ -684,11 +653,16 @@ function Show-View {
     if ($U.OssOnly.IsChecked) { $list = @($list | Where-Object IsOss) }
     # @( ) around the whole expression: an 'if' hands back a single item, not a list of one, and ItemsSource needs a list.
     $sorted = @(if ($ranked) { $list } else { Get-SortedItems $list })
-    $U.Cards.ItemsSource = $sorted
+    $U.Cards.ItemsSource = [ProgramItem[]]$sorted
     $script:VisibleItems = $sorted
     $U.EmptyText.Text = if ($script:View -eq 'favorites' -and -not $q) { T 'favEmpty' } else { T 'empty' }
     $U.EmptyText.Visibility = if ($sorted.Count -or $U.NoteList.Items.Count) { 'Collapsed' } else { 'Visible' }
     $U.Scroller.ScrollToTop()
+}
+
+function Set-Selected($list, [bool]$On) {
+    foreach ($it in $list) { if ($it.IsSelected -ne $On) { $it.IsSelected = $On; $it.Raise() } }
+    Update-Footer
 }
 
 function Update-Footer {
@@ -746,8 +720,9 @@ function Update-FromDisc {
 
 # ------------------------------------------------------------------ favorites + details panel
 function Switch-Favorite($it) {
-    $it.IsFavorite = -not $it.IsFavorite
+    Set-ItemFavorite $it (-not $it.IsFavorite)
     $it.FavTip = if ($it.IsFavorite) { T 'favRemove' } else { T 'favAdd' }
+    $it.Raise()
     $script:Settings.favorites = @($Items | Where-Object IsFavorite | ForEach-Object Id)
     Save-Settings
     $f = $script:NavItems | Where-Object Key -eq 'favorites'
@@ -907,8 +882,8 @@ function Show-Wizard([int]$Step = 1) {
 function Close-Wizard([bool]$Apply) {
     if ($Apply) {
         $picks = @(Get-WizardPicks)
-        if ($script:Wiz.replace) { foreach ($it in $Items) { $it.IsSelected = $false } }
-        foreach ($it in $picks) { $it.IsSelected = $true }
+        if ($script:Wiz.replace) { Set-Selected $Items $false }
+        Set-Selected $picks $true
         $script:View = 'selected'; $U.Search.Text = ''
         Update-Nav; Show-View
     }
@@ -921,13 +896,13 @@ function Update-Suggest {
     $q = $U.Search.Text.Trim()
     $top = @($script:LastResults | Select-Object -First 6)
     if (-not $q -or -not $top -or -not $U.Search.IsKeyboardFocusWithin) { $U.SuggestPop.IsOpen = $false; return }
-    $U.SuggestList.ItemsSource = $top
+    $U.SuggestList.ItemsSource = [ProgramItem[]]$top
     $U.SuggestPop.IsOpen = $true
 }
 
 function Select-Profile($pr) {
     $pages = @($pr['pages'])
-    foreach ($it in $Items) { if (@($it.Pages | Where-Object { $pages -contains $_ }).Count) { $it.IsSelected = $true } }
+    Set-Selected @($Items | Where-Object { @($_.Pages | Where-Object { $pages -contains $_ }).Count }) $true
 }
 
 # ------------------------------------------------------------------ overlay + background work
@@ -971,9 +946,9 @@ function Start-InstallQueue($programItems) {
     $script:LogPath = Join-Path $LogDir ('install-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
     Write-FtLog $script:LogPath "Free Toolkit $($Catalog['release']) from $DiscRoot  DryRun=$DryRun"
     $ordered = Resolve-FtQueue @($programItems | ForEach-Object { $_.Data }) $Catalog['programs'] $script:Apps
-    $queue = New-Object System.Collections.ObjectModel.ObservableCollection[object]
+    $queue = New-Object System.Collections.ObjectModel.ObservableCollection[QueueItem]
     foreach ($p in $ordered) {
-        $q = New-Object FreeToolkit.QueueItem; $q.Name = [string][char]0x200E + $p['name'] + [char]0x200E; $q.Program = $p; $q.Status = T 'waiting'
+        $q = New-QueueRow ([string][char]0x200E + $p['name'] + [char]0x200E) (T 'waiting') -Program $p
         if ($p['requiredBy']) { $q.Detail = (T 'requiredBy') -f (@($p['requiredBy']) -join (T 'sep')) }
         elseif ($p['install'] -and $p['install']['interactive']) { $q.Detail = T 'interactive' }
         $queue.Add($q)
@@ -992,11 +967,12 @@ function Start-InstallQueue($programItems) {
         Write-FtLog $sync.log "Internet: $online"
         $colors = @{ ok = '#1E9E58'; reboot = '#1E9E58'; already = '#1E9E58'; online = '#1E9E58'; failed = '#C2372F'; opened = '#A86400'; needsNet = '#A86400' }
         foreach ($q in $sync.queue) {
-            $q.IsRunning = $true; $q.Status = $sync.labels.running
+            $q.IsRunning = $true; $q.RunningVisibility = 'Visible'; $q.Status = $sync.labels.running; $q.Changed = $true
             $r = Install-FtProgram $q.Program $sync.disc $sync.log -DryRun:$sync.dry -AllowOnline:$online
-            $q.IsRunning = $false
+            $q.IsRunning = $false; $q.RunningVisibility = 'Collapsed'
             $q.Status = $sync.labels[$r.status]; $q.StatusColor = $colors[$r.status]
             if ($r.status -in 'failed', 'opened', 'online', 'needsNet' -or $sync.dry) { $q.Detail = $r.message }
+            $q.Changed = $true
             $sync.results[$q.Program['id']] = $r.status
             $sync.done++
         }
@@ -1027,9 +1003,9 @@ function Start-SaveQueue($programItems, [string]$Target) {
     $script:LogPath = Join-Path $LogDir ('save-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
     Write-FtLog $script:LogPath "Free Toolkit $($Catalog['release']) from $DiscRoot, saving to $Target"
     $ordered = @(Resolve-FtQueue @($programItems | ForEach-Object { $_.Data }) $Catalog['programs'] $null)
-    $queue = New-Object System.Collections.ObjectModel.ObservableCollection[object]
+    $queue = New-Object System.Collections.ObjectModel.ObservableCollection[QueueItem]
     foreach ($p in $ordered) {
-        $q = New-Object FreeToolkit.QueueItem; $q.Name = [string][char]0x200E + $p['name'] + [char]0x200E; $q.Program = $p; $q.Status = T 'waiting'
+        $q = New-QueueRow ([string][char]0x200E + $p['name'] + [char]0x200E) (T 'waiting') -Program $p
         if ($p['requiredBy']) { $q.Detail = (T 'requiredBy') -f (@($p['requiredBy']) -join (T 'sep')) }
         $queue.Add($q)
     }
@@ -1046,12 +1022,12 @@ function Start-SaveQueue($programItems, [string]$Target) {
         $colors = @{ saved = '#1E9E58'; kept = '#1E9E58'; partial = '#A86400'; site = '#A86400'; failed = '#C2372F' }
         try {
             $sync.result = Save-FtSelection @($sync.queue | ForEach-Object { $_.Program }) $sync.catalog $sync.disc $sync.target $sync.log {
-                param($i) $q = $sync.queue[$i]; $q.IsRunning = $true; $q.Status = $sync.labels.saving
+                param($i) $q = $sync.queue[$i]; $q.IsRunning = $true; $q.RunningVisibility = 'Visible'; $q.Status = $sync.labels.saving; $q.Changed = $true
             } {
                 param($i, $r)
-                $q = $sync.queue[$i]; $q.IsRunning = $false; $q.Status = $sync.labels[$r.status]; $q.StatusColor = $colors[$r.status]
+                $q = $sync.queue[$i]; $q.IsRunning = $false; $q.RunningVisibility = 'Collapsed'; $q.Status = $sync.labels[$r.status]; $q.StatusColor = $colors[$r.status]
                 $d = @(if ($r.status -ne 'site' -and $r.message) { [string][char]0x200E + $r.message + [char]0x200E }) + @(if ($r.with) { $sync.labels.with -f (@($r.with) -join $sync.labels.sep) })
-                $q.Detail = $d -join ' · '
+                $q.Detail = $d -join ' · '; $q.Changed = $true
                 $sync.results += $r.status; $sync.done++
             } { param($n, $of) $sync.checkN = $n; $sync.checkOf = $of } { $sync.stop }
         } catch { $sync.error = $_.Exception.Message; Write-FtLog $sync.log "FAILED: $($sync.error)" }
@@ -1065,6 +1041,8 @@ $script:Timer.Interval = [TimeSpan]::FromMilliseconds(300)
 $script:Timer.add_Tick({
         $j = $script:Job
         if (-not $j) { $script:Timer.Stop(); return }
+        $ended = [bool]$j.finished   # read before the rows: a row changed after this is raised by the next tick
+        foreach ($q in $j.queue) { if ($q.Changed) { $q.Changed = $false; $q.Raise() } }
         if ($j.kind -eq 'run') {
             if ($j.finished) {
                 $script:Timer.Stop(); $U.OvClose.IsEnabled = $true
@@ -1084,7 +1062,7 @@ $script:Timer.add_Tick({
                 $r = $j.result
                 $bad = @($r.bad) + @($r.missing)
                 if ($bad.Count -eq 0) { $U.OvSub.Text = (T 'vOk') -f $r.ok }
-                else { $U.OvSub.Text = (T 'vBad') -f $bad.Count; $U.OvList.ItemsSource = @($bad | ForEach-Object { $q = New-Object FreeToolkit.QueueItem; $q.Name = $_; $q.Status = '✗'; $q.StatusColor = '#C2372F'; $q }) }
+                else { $U.OvSub.Text = (T 'vBad') -f $bad.Count; $U.OvList.ItemsSource = [QueueItem[]]@($bad | ForEach-Object { New-QueueRow $_ '✗' -Color '#C2372F' }) }
             }
             return
         }
@@ -1092,7 +1070,7 @@ $script:Timer.add_Tick({
             $total = @($j.queue).Count; $el = [DateTime]::Now - $script:QueueStart
             if ($j.checkOf) {
                 $U.OvProgress.Maximum = $j.checkOf; $U.OvProgress.Value = $j.checkN; $U.OvSub.Text = (T 'sCheck') -f $j.checkN, $j.checkOf
-                if (-not $j.finished) { $U.OvClose.IsEnabled = $false }
+                if (-not $ended) { $U.OvClose.IsEnabled = $false }
             } else {
                 $U.OvProgress.Maximum = [Math]::Max(1, $total); $U.OvProgress.Value = $j.done
                 $U.OvSub.Text = if ($j.stop) { T 'sStopping' } else { (T 'sSub') -f $j.done, $total }
@@ -1100,7 +1078,7 @@ $script:Timer.add_Tick({
             }
             $left = if ($j.done -gt 0) { Format-Span ([TimeSpan]::FromSeconds($el.TotalSeconds / $j.done * ($total - $j.done))) } else { '…' }
             $U.OvEta.Text = (T 'eta') -f (Format-Span $el), $left
-            if ($j.finished) {
+            if ($ended) {
                 $script:Timer.Stop(); $U.OvClose.IsEnabled = $true; $U.OvClose.Content = T 'close'; $U.OvEta.Visibility = 'Collapsed'
                 if ($j.target.TrimEnd('\') -eq $DiscRoot.TrimEnd('\')) { Update-FromDisc }
                 $v = @($j.results); $count = { param($k) @($v | Where-Object { $_ -in $k }).Count }
@@ -1111,7 +1089,7 @@ $script:Timer.add_Tick({
                     $bad = @($j.result.damaged)
                     if ($bad) {
                         $failN = 1; $txt += "`n" + ((T 'sDamaged') -f $bad.Count)
-                        $U.OvList.ItemsSource = @($bad | ForEach-Object { $q = New-Object FreeToolkit.QueueItem; $q.Name = $_; $q.Status = '✗'; $q.StatusColor = '#C2372F'; $q })
+                        $U.OvList.ItemsSource = [QueueItem[]]@($bad | ForEach-Object { New-QueueRow $_ '✗' -Color '#C2372F' })
                     } else { $txt += "`n" + (T 'sHow') }
                     $U.OvAction.Content = T 'sOpen'; $U.OvAction.Tag = [string]$j.target; $U.OvAction.Visibility = 'Visible'
                 }
@@ -1129,7 +1107,7 @@ $script:Timer.add_Tick({
         $left = if ($j.done -gt 0) { Format-Span ([TimeSpan]::FromSeconds($el.TotalSeconds / $j.done * ($total - $j.done))) } else { '…' }
         $U.OvEta.Text = (T 'eta') -f (Format-Span $el), $left
         $Win.TaskbarItemInfo.ProgressValue = $j.done / [Math]::Max(1, $total)
-        if ($j.finished) {
+        if ($ended) {
             $script:Timer.Stop(); $U.OvClose.IsEnabled = $true
             $v = @($j.results.Values)
             $okN = @($v | Where-Object { $_ -in 'ok', 'reboot', 'already', 'online' }).Count
@@ -1141,9 +1119,8 @@ $script:Timer.add_Tick({
             $Win.TaskbarItemInfo.ProgressState = if ($failN) { 'Error' } else { 'None' }
             Show-Toast (T 'toastTitle') $txt
             $script:Apps = Get-FtInstalledApps
-            foreach ($it in $Items) { $f = Find-FtInstalled $it.Data $script:Apps; if ($f) { $it.Installed = $true; $it.InstalledVersion = $f.Version } }
-            foreach ($id in $j.results.Keys) { if ($j.results[$id] -notin 'failed', 'needsNet' -and $ById[$id]) { $ById[$id].IsSelected = $false } }
-            Update-Footer
+            foreach ($it in $Items) { $f = Find-FtInstalled $it.Data $script:Apps; if ($f) { Set-ItemInstalled $it $f; $it.Raise() } }
+            Set-Selected @($j.results.Keys | Where-Object { $j.results[$_] -notin 'failed', 'needsNet' -and $ById[$_] } | ForEach-Object { $ById[$_] }) $false
         }
     })
 
@@ -1198,7 +1175,7 @@ function Start-UpdateAll {
     Show-Overlay (T 'uTitle') $msg
     $U.OvProgress.Visibility = 'Collapsed'
     if ($newer) {
-        $U.OvList.ItemsSource = @($newer | ForEach-Object { $q = New-Object FreeToolkit.QueueItem; $q.Name = $_.Name; $q.Detail = "$($_.InstalledVersion)  →  $($_.DiscVersion)"; $q })
+        $U.OvList.ItemsSource = [QueueItem[]]@($newer | ForEach-Object { New-QueueRow $_.Name -Detail "$($_.InstalledVersion)  →  $($_.DiscVersion)" })
         $U.OvAction.Content = T 'uFromDisc'; $U.OvAction.Visibility = 'Visible'; $U.OvAction.Tag = $newer
     }
 }
@@ -1233,7 +1210,7 @@ $U.SuggestList.add_PreviewKeyDown({
     })
 $U.DetClose.add_Click({ Close-Details })
 $U.DetShade.add_MouseLeftButtonDown({ Close-Details })
-$U.DetSelect.add_Click({ $script:DetItem.IsSelected = -not $script:DetItem.IsSelected; Update-DetailButtons })
+$U.DetSelect.add_Click({ Set-Selected @($script:DetItem) (-not $script:DetItem.IsSelected); Update-DetailButtons })
 $U.DetFav.add_Click({ Switch-Favorite $script:DetItem })
 $U.DetRun.add_Click({ Close-Details; Start-PortableRun $script:DetItem })
 $U.DetSite.add_Click({ $h = [string]$script:DetItem.Data['homepage']; if ($h -match '^https?://') { Start-Process $h } })
@@ -1250,9 +1227,9 @@ $Win.add_PreviewKeyDown({
 $U.OssOnly.add_Click({ Show-View })
 $U.SelectPage.add_Click({
         $on = [bool]$U.SelectPage.IsChecked
-        foreach ($it in @($script:VisibleItems)) { $it.IsSelected = $on }
+        Set-Selected @($script:VisibleItems) $on
     })
-$U.BtnClear.add_Click({ foreach ($it in $Items) { $it.IsSelected = $false }; $U.SelectPage.IsChecked = $false; if ($script:View -eq 'selected') { Show-View } })
+$U.BtnClear.add_Click({ Set-Selected $Items $false; $U.SelectPage.IsChecked = $false; if ($script:View -eq 'selected') { Show-View } })
 $U.BtnLang.add_Click({ $script:L = if ($script:L -eq 'ar') { 'en' } else { 'ar' }; Update-Language })
 $U.BtnTheme.add_Click({ Set-Theme $(if ($script:ThemeName -eq 'dark') { 'light' } else { 'dark' }) })
 if ($U.BtnDocs) { $U.BtnDocs.add_Click({ Start-Process (Join-Path $DiscRoot $(if ($script:Medium -eq 'usb') { 'اقرأني.txt' } else { 'docs\اقرأني.html' })) }) }
@@ -1299,7 +1276,7 @@ $Win.add_Closing({ param($s, $e) if ($script:Job -and -not $script:Job.finished)
 $Win.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent, [Windows.RoutedEventHandler]{
         param($s, $e)
         $b = $e.OriginalSource
-        if ($b -is [Windows.Controls.Button] -and $b.Tag -in 'run', 'fav', 'info' -and $b.DataContext -is [FreeToolkit.ProgramItem]) {
+        if ($b -is [Windows.Controls.Button] -and $b.Tag -in 'run', 'fav', 'info' -and $b.DataContext -is [ProgramItem]) {
             $e.Handled = $true
             switch ($b.Tag) {
                 'run' { Start-PortableRun $b.DataContext }
@@ -1308,6 +1285,16 @@ $Win.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent, [Windows.R
             }
         }
     })
+# A tick on a card: the window writes it to the row itself, so the count below the list is refreshed here (once for many ticks).
+$script:FooterDue = $false
+$onTick = [Windows.RoutedEventHandler]{
+    param($s, $e)
+    if ($script:FooterDue -or $e.OriginalSource.DataContext -isnot [ProgramItem]) { return }
+    $script:FooterDue = $true
+    [void]$Win.Dispatcher.BeginInvoke([Windows.Threading.DispatcherPriority]::Background, [Action]{ $script:FooterDue = $false; Update-Footer })
+}
+$Win.AddHandler([Windows.Controls.Primitives.ToggleButton]::CheckedEvent, $onTick)
+$Win.AddHandler([Windows.Controls.Primitives.ToggleButton]::UncheckedEvent, $onTick)
 # Leave nothing behind from "run without installing" (folders of programs still open are kept).
 $script:KeepRunDirs = @()
 if (-not $Screenshot) {
@@ -1343,14 +1330,19 @@ if ($Screenshot) {
                     $n = if ($ShowOverlay -match '\d$') { [int]"$($ShowOverlay[-1])" } else { 1 }
                     Show-Wizard $n; $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(1); return
                 }
-                elseif ($ShowOverlay -eq 'tip') {
-                    # Open the hover card of the second program card, as if the mouse rested on it.
-                    $cont = $U.Cards.ItemContainerGenerator.ContainerFromIndex(1)
-                    $stack = New-Object System.Collections.Stack; $stack.Push($cont); $cb = $null
+                elseif ($ShowOverlay -in 'tip', 'tick') {
+                    $stack = New-Object System.Collections.Stack; $stack.Push($U.Cards.ItemContainerGenerator.ContainerFromIndex(1)); $cb = $null
                     while ($stack.Count -and -not $cb) {
                         $v = $stack.Pop(); if ($v -is [Windows.Controls.CheckBox]) { $cb = $v; break }
                         for ($i = 0; $i -lt [Windows.Media.VisualTreeHelper]::GetChildrenCount($v); $i++) { $stack.Push([Windows.Media.VisualTreeHelper]::GetChild($v, $i)) }
                     }
+                    if ($ShowOverlay -eq 'tick') {
+                        # Tick the second card, as a click does, and see that the program and the count below follow. The next tick looks.
+                        $script:TickBefore = $U.SelText.Text; $script:TickBox = $cb
+                        $peer = New-Object Windows.Automation.Peers.CheckBoxAutomationPeer $cb; $peer.GetPattern('Toggle').Toggle()
+                        $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(1); return
+                    }
+                    # Open the hover card of the second program card, as if the mouse rested on it.
                     if ($cb) { $cb.ToolTip.PlacementTarget = $cb; $cb.ToolTip.Placement = 'Bottom'; $cb.ToolTip.IsOpen = $true }
                     $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(2); return
                 }
@@ -1359,6 +1351,13 @@ if ($Screenshot) {
             }
             if ($script:ShotUntilDone) { if (-not $script:Job -or $script:Job.finished) { $script:ShotUntilDone = $false }; return }   # one more tick: the page behind is drawn again
             $script:ShotTimer.Stop()
+            if ($script:TickBox) {
+                $it = $script:TickBox.DataContext; $wrong = @()
+                if (-not $it.IsSelected -or $U.SelText.Text -eq $script:TickBefore) { $wrong += 'ticking a card does not select its program' }
+                Set-Selected @($it) $false; if ($script:TickBox.IsChecked) { $wrong += 'the card stays ticked when its program is not selected' }
+                Set-Selected @($it) $true
+                if ($wrong) { [Console]::Error.WriteLine($wrong -join '; ') }
+            }
             # Real screen capture of the window, exactly as the user sees it.
             Add-Type -AssemblyName System.Drawing
             $src = [Windows.PresentationSource]::FromVisual($Win)
