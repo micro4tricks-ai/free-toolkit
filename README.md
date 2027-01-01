@@ -76,7 +76,7 @@ Without this option you get the personal edition, which is for your own PCs only
 <td width="50%"><img src="docs/screenshots/wizard-en.png" alt="The wizard asks what you will do on this PC"></td>
 </tr>
 <tr>
-<td><b>Find a free replacement.</b> Type the name of a paid program, in English or Arabic, and see what can replace it. 58 paid programs are covered, and small spelling mistakes are forgiven.</td>
+<td><b>Find a free replacement.</b> Type the name of a paid program, in English or Arabic, and see what can replace it. 126 paid programs are covered, with a plain note where the replacement falls short or there is none, and small spelling mistakes are forgiven.</td>
 <td><b>Let the wizard choose.</b> It asks three questions, then shows a list of suitable programs to review before anything is installed.</td>
 </tr>
 <tr>
@@ -219,7 +219,7 @@ pwsh ./build.ps1 -Profile basic
 <td width="50%"><img src="docs/screenshots/wizard-ar.png" alt="المعالج يسأل: ماذا ستفعل على الجهاز؟"></td>
 </tr>
 <tr>
-<td><b>ابحث عن بديل مجاني.</b> اكتب اسم برنامج مدفوع، بالعربية أو بالإنجليزية، لترى ما يغني عنه. تضم القائمة 58 برنامجًا مدفوعًا، ويتسامح البحث مع الأخطاء الإملائية البسيطة.</td>
+<td><b>ابحث عن بديل مجاني.</b> اكتب اسم برنامج مدفوع، بالعربية أو بالإنجليزية، لترى ما يغني عنه. تضم القائمة 126 برنامجًا مدفوعًا، ومعها ملاحظة صريحة حين يكون البديل ناقصًا أو غير موجود، ويتسامح البحث مع الأخطاء الإملائية البسيطة.</td>
 <td><b>دع المعالج يختار لك.</b> يطرح ثلاثة أسئلة، ثم يعرض البرامج المناسبة لتراجعها قبل تثبيت أي شيء.</td>
 </tr>
 <tr>

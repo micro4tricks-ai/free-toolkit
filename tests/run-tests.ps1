@@ -39,6 +39,11 @@ Check 'alternatives point to catalog programs' {
     $bad = foreach ($a in (Get-Content -Raw "$Repo\catalog\alternatives.json" | ConvertFrom-Json)) { $a.alts | Where-Object { $ids -notcontains $_ } }
     if ($bad) { throw ($bad -join ', ') }
 }
+Check 'rows of the alternatives: programs or a note, notes in both languages, no row twice' {
+    $rows = Get-Content -Raw "$Repo\catalog\alternatives.json" | ConvertFrom-Json -AsHashtable
+    $bad = @($rows | Where-Object { (-not $_.alts -and -not $_.note) -or ($_.note -and (-not $_.note.ar -or -not $_.note.en)) } | ForEach-Object { $_.paid }) + @($rows.paid | Group-Object | Where-Object Count -gt 1 | ForEach-Object { "$($_.Name) twice" })
+    if ($bad) { throw ($bad -join ', ') }
+}
 Check 'add-program helpers (asset pattern, portable kind, repo detection)' {
     . "$Repo\lib\AddProgram.Helpers.ps1"
     $pat = ConvertTo-AssetPattern 'OBS-Studio-32.2.2-Windows-x64.zip'
@@ -70,6 +75,9 @@ Check 'the numbers in the readme match the catalog' {
     $more = [regex]::Matches($readme, '\*\*(?:More than|أكثر من) (\d+) (?:programs are open source|برنامج(?:ًا)? مفتوح المصدر)')
     if ($more.Count -ne 2) { $bad = @($bad) + "expected the number of open source programs once in each language, found it $($more.Count) times" }
     foreach ($m in $more) { if ([int]$m.Groups[1].Value -ge $oss) { $bad = @($bad) + "the readme says more than $($m.Groups[1].Value) open source programs, the catalog has $oss" } }
+    $rows = (Get-Content -Raw "$Repo\catalog\alternatives.json" | ConvertFrom-Json).Count
+    $paid = [regex]::Matches($readme, '(\d+) (?:paid programs are covered|برنامج(?:ًا)? مدفوع)')
+    if ($paid.Count -ne 2 -or @($paid | Where-Object { [int]$_.Groups[1].Value -ne $rows })) { $bad = @($bad) + "the list has $rows paid programs, the readme says $(@($paid | ForEach-Object { $_.Groups[1].Value }) -join ' and ')" }
     if ($bad) { throw (@($bad | Where-Object { $_ }) -join ' | ') }
 }
 
@@ -109,13 +117,72 @@ $tmp = Join-Path $env:TEMP 'ft-engine-test.ps1'; Set-Content $tmp $engineTest -E
 $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
 Check "engine unit checks ($out)" { $out -and $out -notmatch 'False' }
 
+# Downloads at install: what the engine asks WinGet for, with WinGet itself replaced by a list of answers.
+# WinGet 1.30.320 refuses portable packages in an administrator window unless they are installed for the whole PC.
+$onlineTest = @'
+. '__ENGINE__'
+$script:calls = @(); $script:links = @(); $script:codes = @(); $script:pkgRoot = Join-Path $env:TEMP 'ft-online-test'
+function Get-FtWinget { 'C:\fake\winget.exe' }
+function Invoke-FtProcess([string]$File, [string]$Arguments, [string]$LogPath) {
+    $script:calls += $Arguments
+    if ($Arguments -match '--download-directory "([^"]+)"') { Set-Content (Join-Path $Matches[1] 'setup.exe') 'x' }
+    $c = $script:codes[0]; $script:codes = @($script:codes | Select-Object -Skip 1); return $c
+}
+function New-FtShortcut([string]$Name, [string]$Target) { $script:links += "$Name=$(Split-Path $Target -Leaf)" }
+function Get-FtWingetPackageRoot { $script:pkgRoot }
+function New-Package([string]$Id, [string[]]$Files) {
+    foreach ($f in $Files) { $p = Join-Path $script:pkgRoot "${Id}_Microsoft.Winget.Source_8wekyb3d8bbwe\$f"; New-Item -ItemType Directory -Force (Split-Path $p) | Out-Null; Set-Content $p 'x' }
+}
+function Try-Online($Program, [int64[]]$Codes) {
+    $script:calls = @(); $script:links = @(); $script:codes = $Codes
+    return (Install-FtProgram $Program 'X:\none' $null -AllowOnline)
+}
+if (Test-Path $script:pkgRoot) { Remove-Item $script:pkgRoot -Recurse -Force }
+New-Package 'Rufus.Rufus' 'rufus-4.16.exe'
+New-Package 'GodotEngine.GodotEngine' 'Godot_v4.6_win64.exe', 'Godot_v4.6_win64_console.exe'
+New-Package 'CGSecurity.TestDisk' 'testdisk-7.3\testdisk_win.exe', 'testdisk-7.3\photorec_win.exe', 'testdisk-7.3\qphotorec_win.exe'
+New-Package 'Ventoy.Ventoy' 'ventoy-1.1\VentoyGUI.exe', 'ventoy-1.1\Ventoy2Disk.exe'
+$refused = -1978335107
+$rufus = @{ id = 'Rufus.Rufus'; safeId = 'Rufus.Rufus'; name = 'Rufus'; source = @{ type = 'winget'; id = 'Rufus.Rufus' } }
+$bad = @()
+$r = Try-Online $rufus @(0)
+if ($r.status -ne 'online' -or $script:calls.Count -ne 1 -or $script:calls[0] -match '--scope') { $bad += 'an accepted install must be asked once, without a scope' }
+if ($script:links) { $bad += 'a normal install makes its own shortcuts' }
+$r = Try-Online $rufus @($refused, 0)
+if ($r.status -ne 'online' -or $script:calls.Count -ne 2 -or $script:calls[1] -notmatch '--scope machine') { $bad += "a refused portable must be asked again for the whole PC (status $($r.status), $($script:calls.Count) calls)" }
+if (($script:links -join ',') -ne 'Rufus=rufus-4.16.exe') { $bad += "Rufus shortcut: $($script:links -join ',')" }
+$r = Try-Online $rufus @($refused, 5)
+if ($r.status -ne 'failed' -or $r.message -notmatch '5') { $bad += 'a second refusal is a failure' }
+$r = Try-Online $rufus @(-1978335212)
+if ($r.status -ne 'failed' -or $script:calls.Count -ne 1) { $bad += 'another error must not be tried again' }
+$r = Try-Online @{ id = 'GodotEngine.GodotEngine'; safeId = 'x'; name = 'Godot'; source = @{ type = 'winget'; id = 'GodotEngine.GodotEngine' } } @($refused, 0)
+if (($script:links -join ',') -ne 'Godot=Godot_v4.6_win64.exe') { $bad += "Godot shortcut: $($script:links -join ',')" }
+$r = Try-Online @{ id = 'CGSecurity.TestDisk'; safeId = 'x'; name = 'PhotoRec suite'; source = @{ type = 'winget'; id = 'CGSecurity.TestDisk' } } @($refused, 0)
+if (($script:links -join ',') -ne 'PhotoRec suite=testdisk-7.3') { $bad += "a set of tools gets a shortcut to its folder: $($script:links -join ',')" }
+$r = Try-Online @{ id = 'Ventoy.Ventoy'; safeId = 'x'; name = 'Ventoy'; install = @{ runFile = 'ventoy-*/Ventoy2Disk.exe' }; source = @{ type = 'winget'; id = 'Ventoy.Ventoy' } } @($refused, 0)
+if (($script:links -join ',') -ne 'Ventoy=Ventoy2Disk.exe') { $bad += "Ventoy shortcut: $($script:links -join ',')" }
+$r = Try-Online @{ id = 'Rufus.Rufus'; safeId = 'x'; name = 'Rufus'; install = @{ noShortcut = $true }; source = @{ type = 'winget'; id = 'Rufus.Rufus' } } @($refused, 0)
+if ($script:links) { $bad += 'command-line tools get no shortcut' }
+# Programs taken from GitHub for the disc are installed through WinGet when they are not on it.
+$r = Try-Online @{ id = 'Qalculate.Qalculate'; safeId = 'x'; name = 'Qalculate'; source = @{ type = 'url'; url = 'https://example.invalid'; wingetId = 'Qalculate.Qalculate' } } @(0)
+if ($r.status -ne 'online' -or "$($script:calls)" -notmatch 'install --id "Qalculate.Qalculate"') { $bad += 'a program with a WinGet id must be installed, not only its page opened' }
+# A setup that WinGet lists as portable: download it and run it, do not file it away.
+$r = Try-Online @{ id = 'Microsoft.WindowsAppRuntime.2'; safeId = 'x'; name = 'Windows App Runtime'; install = @{ type = 'exe'; args = '--quiet'; wingetDownload = $true }; source = @{ type = 'winget'; id = 'Microsoft.WindowsAppRuntime.2' } } @(0, 0)
+if ($r.status -ne 'online' -or $script:calls.Count -ne 2 -or $script:calls[0] -notmatch '^download ' -or $script:calls[1] -ne '--quiet') { $bad += "Windows App Runtime: $($r.status) $($r.message) $($script:calls -join ' | ')" }
+Remove-Item $script:pkgRoot -Recurse -Force
+if ($bad) { $bad -join '; ' } else { 'OK' }
+'@ -replace '__ENGINE__', "$Repo\app\Engine.ps1"
+$tmp = Join-Path $env:TEMP 'ft-online-test.ps1'; Set-Content $tmp $onlineTest -Encoding utf8BOM
+$online = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
+Check 'downloads at install: WinGet portables, shortcuts, programs with a WinGet id' { if ("$online" -ne 'OK') { throw "$online" } }
+
 # The window's own search, without opening the window: exact names, and one letter missing in a free or a paid name.
 $searchTest = @'
 . '__REPO__\app\Engine.ps1'
 $src = [IO.File]::ReadAllText('__REPO__\app\FreeToolkit.ps1', [Text.Encoding]::UTF8)
 $ast = [Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
 Add-Type -TypeDefinition ('namespace FreeToolkit { ' + [regex]::Match($src, '(?s)public static class TextUtil \{.*?\n    \}').Value + ' }')
-foreach ($f in 'Get-Norm', 'Find-Items') { . ([scriptblock]::Create($ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $f }, $true).Extent.Text)) }
+foreach ($f in 'Get-Norm', 'Get-AltMatch', 'Find-Items') { . ([scriptblock]::Create($ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $f }, $true).Extent.Text)) }
 Add-Type -AssemblyName System.Web.Extensions
 $js = New-Object Web.Script.Serialization.JavaScriptSerializer; $js.MaxJsonLength = 50MB
 $programs = $js.DeserializeObject([IO.File]::ReadAllText('__REPO__\catalog\catalog.json', [Text.Encoding]::UTF8))['programs']
@@ -127,6 +194,20 @@ $Items = foreach ($p in $programs) {
 $bad = foreach ($t in @(@('firefox', 'Mozilla.Firefox'), @('fierfox', 'Mozilla.Firefox'), @('photoshop', 'KDE.Krita'), @('photshop', 'KDE.Krita'), @('camtasia', 'OBSProject.OBSStudio'), @('camtesia', 'OBSProject.OBSStudio'))) {
     if (@(Find-Items $t[0] | ForEach-Object { $_.Id }) -notcontains $t[1]) { "$($t[0]) does not find $($t[1])" }
 }
+# Every name and search word of every row finds all the row's programs, and its note when it has one.
+foreach ($a in $Catalog.alternatives) {
+    $words = @(@($a['paid'] -replace '\(.*?\)', '' -split '/') + @($a['ar'] -split '،') + @([string]$a['search'] -split '،') | ForEach-Object { $_.Trim() } | Where-Object { $_.Length -ge 3 })
+    foreach ($w in $words) { if ((Get-AltMatch $a (Get-Norm $w)) -notin 'start', 'word') { $bad = @($bad) + "$w does not find the row $($a['paid'])" } }
+}
+foreach ($t in @(@('فيزيو', 'JGraph.Draw'), @('visio', 'JGraph.Draw'), @('سكتش اب', 'eTeks.SweetHome3D'), @('spss', 'RProject.R'), @('كابكات', 'OpenShot.OpenShot'), @('ضغط صور', 'SaeraSoft.CaesiumImageCompressor'))) {
+    if (@(Find-Items $t[0] | ForEach-Object { $_.Id }) -notcontains $t[1]) { $bad = @($bad) + "$($t[0]) does not find $($t[1])" }
+}
+# A known paid program never brings near misses (Visio used to find FFmpeg), and one without a replacement brings none.
+if (@(Find-Items 'فيزيو' | ForEach-Object { $_.Id }) -contains 'Gyan.FFmpeg') { $bad = @($bad) + 'Visio finds FFmpeg' }
+if (@(Find-Items 'كاسبر سكاي').Count) { $bad = @($bad) + 'Kaspersky must show only its note' }
+$bad = @($bad | Where-Object { $_ })
+if (@(Find-Items 'رسم' | ForEach-Object { $_.Id }) -contains 'RProject.R') { $bad = @($bad) + 'a general word finds whole phrases' }
+if (@(Find-Items 'fonts' | ForEach-Object { $_.Id }) -notcontains 'FontForge.FontForge') { $bad = @($bad) + 'fonts does not find FontForge' }
 if ($bad) { $bad -join '; ' } else { 'OK' }
 '@ -replace '__REPO__', $Repo
 $tmp = Join-Path $env:TEMP 'ft-search-test.ps1'; Set-Content $tmp $searchTest -Encoding utf8BOM
@@ -171,7 +252,8 @@ if ($out) { $out -join '; ' } else { 'OK' }
         foreach ($case in @(@{ n = 'main'; a = @() }, @{ n = 'english-dark'; a = @('-Lang', 'en', '-Theme', 'dark') },
                 @{ n = 'search'; a = @('-Search', 'photoshop') }, @{ n = 'portable'; a = @('-Page', 'portable') }, @{ n = 'install'; a = @('-SelectProfile', 'newpc', '-DryRun', '-ShowOverlay', 'install') },
                 @{ n = 'details'; a = @('-ShowOverlay', 'details') }, @{ n = 'wizard'; a = @('-ShowOverlay', 'wizard2') }, @{ n = 'wizard-apply'; a = @('-ShowOverlay', 'wizardapply') },
-                @{ n = 'favorites'; a = @('-ShowOverlay', 'favorites') }, @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') })) {
+                @{ n = 'favorites'; a = @('-ShowOverlay', 'favorites') }, @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') },
+                @{ n = 'note-only'; a = @('-Search', 'kaspersky') }, @{ n = 'alternatives'; a = @('-Page', 'alternatives') })) {
             Check "UI $($case.n)" {
                 $png = Join-Path $shots "$($case.n).png"; Remove-Item $png -ErrorAction SilentlyContinue
                 $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "$Disc\app\FreeToolkit.ps1", '-Screenshot', $png) + $case.a

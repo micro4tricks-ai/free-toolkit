@@ -401,6 +401,7 @@
       <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="22,4,10,16">
         <StackPanel x:Name="ViewHost">
           <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+          <ItemsControl x:Name="NoteList"/>
           <ItemsControl x:Name="Cards" ItemTemplate="{StaticResource ProgramCard}" ItemsPanel="{StaticResource Wrap}"/>
           <ItemsControl x:Name="AltList"/>
           <ItemsControl x:Name="ExtList"/>

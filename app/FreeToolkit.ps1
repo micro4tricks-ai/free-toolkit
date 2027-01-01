@@ -340,7 +340,7 @@ foreach ($p in $Catalog['programs']) {
 $xaml = [IO.File]::ReadAllText((Join-Path $AppDir 'MainWindow.xaml'), [Text.Encoding]::UTF8)
 $Win = [Windows.Markup.XamlReader]::Parse($xaml)
 $names = 'Logo', 'AppTitle', 'AppSubtitle', 'BtnLang', 'BtnTheme', 'BtnDocs', 'Search', 'SearchHint', 'Nav', 'PageTitle', 'PageDesc',
-'ProfilesLabel', 'ProfileButtons', 'ProfileBar', 'BtnClear', 'OssOnly', 'SelectPage', 'Scroller', 'Cards', 'AltList', 'ExtList', 'EmptyText',
+'ProfilesLabel', 'ProfileButtons', 'ProfileBar', 'BtnClear', 'OssOnly', 'SelectPage', 'Scroller', 'NoteList', 'Cards', 'AltList', 'ExtList', 'EmptyText',
 'BtnVerify', 'BtnUpdate', 'BtnInstall', 'BtnDrivers', 'SelText', 'StatusText', 'Overlay', 'OvTitle', 'OvSub', 'OvProgress', 'OvLog', 'OvAction', 'OvClose', 'OvList',
 'BtnWizard', 'SuggestPop', 'SuggestList', 'ViewHost', 'SpaceText', 'OvEta', 'Details', 'DetShade', 'DetPanel', 'DetShift', 'DetClose', 'DetAvatar', 'DetLetter',
 'DetIconBox', 'DetIcon', 'DetName', 'DetDesc', 'DetSelect', 'DetRun', 'DetFav', 'DetSite', 'DetWhatLabel', 'DetWhat', 'DetUseLabel', 'DetUse', 'DetRows',
@@ -429,34 +429,79 @@ function Start-Anim($target, $prop, [double]$from, [double]$to, [int]$ms) {
     $target.BeginAnimation($prop, $a)
 }
 
+# How well a search fits one row of "alternatives to paid apps": 'start' when one of its names or search words begins with it,
+# 'word' when a later word of the paid name does, 'name' when it is anywhere in the paid name, 'part' when it is anywhere in
+# the Arabic text beside it, 'near' for a letter or two off.
+# "search" holds other spellings and what people type instead of a name. One general word (video, drawing) does not stand for
+# a whole phrase there: «رسم» alone must not bring everything that begins with «رسم …».
+function Get-AltMatch($a, [string]$nq) {
+    if (-not $script:AltWords) { $script:AltWords = @{} }
+    $w = $script:AltWords[$a['paid']]
+    if (-not $w) {   # prepared once: a search runs while the user types
+        $w = @{ names = Get-Norm ($a['paid'] + ' ' + $a['ar']) }
+        foreach ($k in 'paid', 'ar', 'search') { $w[$k] = [string[]]@((Get-Norm $a[$k]) -split '[،/()]' | ForEach-Object { $_.Trim() -replace '(^| )ال', '$1' } | Where-Object { $_ }) }
+        $script:AltWords[$a['paid']] = $w
+    }
+    $names = $w.names
+    if ($nq.Length -ge 3) {
+        $bare = $nq -replace '(^| )ال', '$1'
+        $phrase = $bare.Contains(' ')
+        foreach ($e in $w.paid) { if ($e.StartsWith($bare)) { return 'start' } }
+        foreach ($e in $w.ar + $w.search) { if ($e -eq $bare -or ($e.StartsWith($bare) -and ($phrase -or -not $e.Contains(' ')))) { return 'start' } }
+        if ($bare.Length -ge 5) { foreach ($e in $w.paid) { if ($e.Contains(' ' + $bare)) { return 'word' } } }
+    }
+    if ((Get-Norm $a['paid']).Contains($nq)) { return 'name' }
+    if ($names.Contains($nq)) { return 'part' }
+    if ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $names)) { return 'near' }
+    return ''
+}
+
 # Search results, best first: name starts with the query, name contains it, a paid program it replaces,
 # anywhere in the description, then a near miss (one or two letters off: "fierfox" still finds Firefox, and
 # "camtesia" still finds what replaces Camtasia).
 function Find-Items([string]$q) {
     $nq = Get-Norm $q
     if (-not $nq) { return @() }
-    $altHits = @(); $altNear = @()
+    $altHits = @(); $altPart = @(); $altNear = @()
+    $known = $false   # one word that is a paid program in the list, or a program nothing replaces: no guesses at near misses
     foreach ($a in $Catalog['alternatives']) {
-        $paid = Get-Norm ($a['paid'] + ' ' + $a['ar'])
-        if ($paid.Contains($nq)) { $altHits += @($a['alts']) }
-        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $paid)) { $altNear += @($a['alts']) }
+        switch (Get-AltMatch $a $nq) {
+            { $_ -in 'start', 'word', 'name' } { $altHits += @($a['alts']) }
+            'start' { if (-not $nq.Contains(' ') -or -not @($a['alts']).Count) { $known = $true } }
+            'part' { $altPart += @($a['alts']) }
+            'near' { $altNear += @($a['alts']) }
+        }
     }
     $hits = foreach ($it in $Items) {
         $r = if ($it.NameNorm.StartsWith($nq)) { 0 }
         elseif ($it.NameNorm.Contains($nq)) { 1 }
         elseif ($altHits -contains $it.Id -or $altHits -contains $it.Data['safeId']) { 2 }
         elseif ($it.SearchNorm.Contains($nq)) { 3 }
-        elseif ($altNear -contains $it.Id -or $altNear -contains $it.Data['safeId']) { 4 }
-        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $it.SearchNorm)) { 5 }
+        elseif ($altPart -contains $it.Id -or $altPart -contains $it.Data['safeId']) { 4 }
+        elseif ($known) { -1 }
+        elseif ($altNear -contains $it.Id -or $altNear -contains $it.Data['safeId']) { 5 }
+        elseif ($nq.Length -ge 4 -and [FreeToolkit.TextUtil]::Fuzzy($nq, $it.SearchNorm)) { 6 }
         else { -1 }
         if ($r -ge 0) { [pscustomobject]@{ It = $it; R = $r } }
     }
     @($hits | Sort-Object R, @{ e = { if ($_.It.IsOss) { 0 } else { 1 } } }, @{ e = { $_.It.Order } } | ForEach-Object { $_.It })
 }
 
+# What a row of "alternatives to paid apps" says besides its programs: what they do not cover, or why there is none.
+function New-NoteBox([string]$text, [string]$title) {
+    $b = New-Object Windows.Controls.Border; $b.CornerRadius = 8; $b.Padding = '12,8'; $b.Margin = '0,0,12,10'; $b.HorizontalAlignment = 'Left'; $b.MaxWidth = 924
+    $b.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'AmberSoft')
+    $s = New-Object Windows.Controls.StackPanel
+    if ($title) { [void]$s.Children.Add((New-TextBlock $title 13.5 'SemiBold')) }
+    [void]$s.Children.Add((New-TextBlock $text 13))
+    $b.Child = $s
+    $b
+}
+function Get-AltTitle($a) { "$(T 'paid') $($a['paid'])" + $(if ($script:L -eq 'ar') { "  ($($a['ar']))" } else { '' }) }
+
 function Show-View {
     $q = $U.Search.Text.Trim()
-    $U.Cards.ItemsSource = $null; $U.AltList.Items.Clear(); $U.ExtList.Items.Clear()
+    $U.Cards.ItemsSource = $null; $U.NoteList.Items.Clear(); $U.AltList.Items.Clear(); $U.ExtList.Items.Clear()
     $U.ProfileBar.Visibility = 'Visible'
     # New content fades and slides in.
     Start-Anim $U.ViewHost ([Windows.UIElement]::OpacityProperty) 0 1 220
@@ -466,6 +511,11 @@ function Show-View {
         $list = @(Find-Items $q); $ranked = $true
         $script:LastResults = $list
         $U.PageTitle.Text = T 'results'; $U.PageDesc.Text = (T 'resultsDesc') -f $list.Count
+        $nq = Get-Norm $q
+        $noted = @($Catalog['alternatives'] | Where-Object { $_['note'] -and (Get-AltMatch $_ $nq) -in 'start', 'word' })
+        if ($noted.Count -gt 3) { $noted = @() }   # "adobe": too general for notes
+        if ($noted -and -not $list) { $U.PageDesc.Text = '' }
+        foreach ($a in $noted) { [void]$U.NoteList.Items.Add((New-NoteBox (Get-Loc $a['note']) (Get-AltTitle $a))) }
     } elseif ($script:View -eq 'favorites') {
         $U.PageTitle.Text = "⭐  $(T 'favPage')"; $U.PageDesc.Text = T 'favDesc'
         $list = @($Items | Where-Object IsFavorite)
@@ -485,10 +535,13 @@ function Show-View {
         foreach ($a in $Catalog['alternatives']) {
             $alts = @($a['alts'] | ForEach-Object { $ById[$_] } | Where-Object { $_ })
             if ($U.OssOnly.IsChecked) { $alts = @($alts | Where-Object IsOss) }
-            if (-not $alts) { continue }
+            # A row without programs says so in its note (no honest replacement, or Windows already has one).
+            if (-not $alts -and (@($a['alts']).Count -or -not $a['note'])) { continue }
             $box = New-Object Windows.Controls.StackPanel; $box.Margin = '0,0,0,14'
-            $head = New-TextBlock ("$(T 'paid') $($a['paid'])" + $(if ($script:L -eq 'ar') { "  ($($a['ar']))" } else { '' })) 15 'SemiBold'
+            $head = New-TextBlock (Get-AltTitle $a) 15 'SemiBold'
             $head.Margin = '0,0,0,6'; [void]$box.Children.Add($head)
+            if ($a['note']) { [void]$box.Children.Add((New-NoteBox (Get-Loc $a['note']))) }
+            if (-not $alts) { [void]$U.AltList.Items.Add($box); continue }
             $ic = New-Object Windows.Controls.ItemsControl
             $ic.ItemTemplate = $Win.Resources['ProgramCard']; $ic.ItemsPanel = $Win.Resources['Wrap']
             $ic.ItemsSource = @(Get-SortedItems $alts)
@@ -529,7 +582,7 @@ function Show-View {
     $U.Cards.ItemsSource = $sorted
     $script:VisibleItems = $sorted
     $U.EmptyText.Text = if ($script:View -eq 'favorites' -and -not $q) { T 'favEmpty' } else { T 'empty' }
-    $U.EmptyText.Visibility = if ($sorted.Count) { 'Collapsed' } else { 'Visible' }
+    $U.EmptyText.Visibility = if ($sorted.Count -or $U.NoteList.Items.Count) { 'Collapsed' } else { 'Visible' }
     $U.Scroller.ScrollToTop()
 }
 
