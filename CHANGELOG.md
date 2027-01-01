@@ -10,6 +10,7 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 - Firefox is now Mozilla's Arabic build. Its language can be changed in its settings. For an English one, set the source of `Mozilla.Firefox` in `catalog/catalog.json` back to `Mozilla.Firefox`.
 - The catalog can keep a GitHub program at one fixed release (`tag`). GanttProject stays at 3.3 because 3.4 has a fault when linking tasks.
 - Fixed: a version such as 2.0 was read as 2, so that program was downloaded again at every `-Update`.
+- Fixed: saving to a folder given by its short Windows name (such as `C:\Users\LONGNA~1`) wrote a wrong list of hashes.
 
 <div dir="rtl">
 
@@ -17,6 +18,7 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 - صار Firefox النسخة العربية من Mozilla، ويمكن تغيير لغته من إعداداته. ولمن يريد الإنجليزية: أعد مصدر `Mozilla.Firefox` في `catalog/catalog.json` إلى `Mozilla.Firefox`.
 - يمكن للقائمة أن تثبّت برنامجًا من GitHub على إصدار بعينه (`tag`). وبقي GanttProject على 3.3 لأن في 3.4 عطلًا يصيب ربط المهام.
 - إصلاح: كان الإصدار 2.0 مثلًا يُقرأ 2، فيُنزَّل برنامجه من جديد مع كل `-Update`.
+- إصلاح: كان الحفظ في مجلد مكتوب باسمه المختصر في ويندوز (مثل <code dir="ltr">C:\Users\LONGNA~1</code>) يكتب قائمة بصمات خاطئة.
 
 </div>
 

@@ -312,7 +312,7 @@ function Save([string[]]$Ids, [scriptblock]$Stop) {
     $script:now = @{}; foreach ($p in (Read-FtCatalog $stick)['programs']) { $script:now[$p['id']] = $p }
 }
 $t = Resolve-FtSaveTarget "$root\stick" $disc
-if ($t.path -ne $stick) { $bad += "target: $($t.path) $($t.error)" }
+if ($t.path -ne [IO.Path]::GetFullPath($stick)) { $bad += "target: $($t.path) $($t.error)" }
 Save @('A.Setup', 'B.NoSwitch', 'C.BadHash', 'D.Needs', 'site', 'Disc.Prog')
 $got = (@('A.Setup', 'B.NoSwitch', 'C.BadHash', 'D.Needs', 'site', 'Disc.Prog') | ForEach-Object { $script:res[$_].status }) -join ','
 if ($got -ne 'saved,failed,failed,saved,site,saved') { $bad += "results: $got $(@($script:res.Values | ForEach-Object { $_.message }) -join ' / ')" }
@@ -359,7 +359,7 @@ if ((Resolve-FtSaveTarget "$root\cut" $disc).path -ne $t2) { $bad += 'a save tha
 New-Item -ItemType Directory -Force "$root\other\FreeToolkit" | Out-Null; Set-Content "$root\other\FreeToolkit\mine.txt" 'x'
 if ((Resolve-FtSaveTarget "$root\other" $disc).error -ne 'taken') { $bad += 'a folder of someone else must be left alone' }
 if ((Resolve-FtSaveTarget "$disc\app" $disc).error -ne 'inside') { $bad += 'not inside the toolkit itself' }
-if ((Resolve-FtSaveTarget $stick $disc).path -ne $stick) { $bad += 'choosing the saved folder itself is fine' }
+if ((Resolve-FtSaveTarget $stick $disc).path -ne [IO.Path]::GetFullPath($stick)) { $bad += 'choosing the saved folder itself is fine' }
 foreach ($y in "A: &x 1", "A: {b: 1}", "A: >-`n  x", "A: 'x", "A:`n  B: 1`n C: 2", "A`n", "A: `"\q`"") { try { [void](ConvertFrom-FtYamlBlock ($y -split "`n")); $bad += "must be refused: $y" } catch { } }
 Remove-Item $root -Recurse -Force
 if ($bad) { $bad -join '; ' } else { 'OK' }

@@ -67,6 +67,12 @@ function Get-FtInstalledApps {
     return $list
 }
 
+function Get-FtRootLength([string]$Root) {
+    # How much of a listed file's full name is $Root. Windows lists C:\Users\LONGNA~1 by its long name, so the length of $Root itself can be wrong.
+    $one = Get-ChildItem -LiteralPath $Root -Force | Select-Object -First 1
+    if ($one) { $one.FullName.Length - $one.Name.Length } else { $Root.TrimEnd('\').Length + 1 }
+}
+
 function Get-FtNormalizedName([string]$s) {
     # "Mozilla Firefox (x64 en-US)" -> "mozilla firefox", "7-Zip 26.04 (x64)" -> "7-zip"
     $s = $s -replace '\(.*?\)', ' ' -replace '\bv?\d+(\.\d+)+\b', ' ' -replace '\b(x64|x86|64-bit|32-bit)\b', ' '
@@ -187,7 +193,7 @@ function Install-FtPortable($Program, [string]$SourceDir, [object[]]$Files, [str
     Get-ChildItem $dest -Recurse -File | ForEach-Object { $_.IsReadOnly = $false }
     Set-Content -Path (Join-Path $dest '.freetoolkit-version') -Value $Version
     $targets = @($Files | Where-Object { $_ })
-    if ($targets.Count -eq 0) { $targets = @(Get-ChildItem $dest -Filter *.exe -Recurse | Select-Object -First 1 | ForEach-Object { $_.FullName.Substring($dest.Length + 1) }) }
+    if ($targets.Count -eq 0) { $targets = @(Get-ChildItem $dest -Filter *.exe -Recurse | Select-Object -First 1 | ForEach-Object { $_.FullName.Substring((Get-FtRootLength $dest)) }) }
     $inst = $Program['install']
     if ($inst -and $inst['addToPath']) {
         # Command-line tools: make them runnable from any terminal, like winget does.
@@ -303,7 +309,7 @@ function Get-FtWorkRoot {
 
 function New-FtWorkDir([string]$Prefix = 'ft_') {
     $d = Join-Path (Get-FtWorkRoot) ($Prefix + [guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory $d | Out-Null
+    [void][IO.Directory]::CreateDirectory($d)   # New-Item fails below a short name (C:\Users\LONGNA~1) when the folder above is new too
     return $d
 }
 
@@ -943,7 +949,8 @@ function Save-FtSelection($Selected, $Catalog, [string]$DiscRoot, [string]$Targe
     }
     # Read everything back: the list of hashes, and a check of what was saved before.
     $known = @{}; foreach ($e in $entries.Values) { if ($e['onDisc']) { foreach ($f in Get-FtSavedRefs $e) { $known[$f['file']] = $f['sha256'] } } }
-    $files = @(Get-ChildItem -LiteralPath $Target -Recurse -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | ForEach-Object { $_.FullName.Substring($Target.TrimEnd('\').Length + 1) -replace '\\', '/' } | Sort-Object)
+    $skip = Get-FtRootLength $Target
+    $files = @(Get-ChildItem -LiteralPath $Target -Recurse -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | ForEach-Object { $_.FullName.Substring($skip) -replace '\\', '/' } | Sort-Object)
     $damaged = @(); $n = 0
     $sums = foreach ($rel in $files) {
         $n++; if ($OnCheck) { & $OnCheck $n $files.Count }
