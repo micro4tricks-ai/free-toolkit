@@ -1,5 +1,5 @@
 ﻿<#
-  Free Toolkit / حقيبة البرامج الحرّة — the disc's main window (WPF, Windows PowerShell 5.1).
+  Free Toolkit / حقيبة البرامج الحرّة — the main window of the disc, the small edition and a saved USB stick (WPF, Windows PowerShell 5.1).
   Start.exe runs this elevated. Test switches:
     -DiscRoot <folder>   use a staged disc folder (default: the folder above app\)
     -DryRun              do everything except actually running installers
@@ -14,7 +14,8 @@ param(
     [ValidateSet('', 'light', 'dark')][string]$Theme = '',
     [string]$Search,
     [string]$SelectProfile,
-    [string]$ShowOverlay
+    [string]$ShowOverlay,
+    [string]$SaveTo   # with -ShowOverlay save: saves the selection there, for a picture of it
 )
 $ErrorActionPreference = 'Stop'
 # Started from Start.cmd (or by hand) without admin rights: ask Windows for them, then continue elevated.
@@ -60,7 +61,8 @@ namespace FreeToolkit {
         public string DiscVersion { get; set; }
         public string LicenseColor { get { return IsOss ? "#1E9E58" : "#2F6FD1"; } }
         public string LicenseBg { get { return IsOss ? "#261E9E58" : "#262F6FD1"; } }
-        public Visibility NotOnDiscVisibility { get { return OnDisc ? Visibility.Collapsed : Visibility.Visible; } }
+        // Said on the card when the program is not where the others are: downloaded at install, or only its site opens.
+        public Visibility NotOnDiscVisibility { get { return string.IsNullOrEmpty(_notOnDisc) ? Visibility.Collapsed : Visibility.Visible; } }
         // Portable programs: "run without installing" button on the card.
         public bool CanRun { get; set; }
         public Visibility RunVisibility { get { return CanRun ? Visibility.Visible : Visibility.Collapsed; } }
@@ -72,7 +74,7 @@ namespace FreeToolkit {
         public string LicenseLabel { get { return _lic; } set { _lic = value; Raise("LicenseLabel"); } }
         public string Meta { get { return _meta; } set { _meta = value; Raise("Meta"); } }
         public string InstalledLabel { get { return _instLabel; } set { _instLabel = value; Raise("InstalledLabel"); } }
-        public string NotOnDiscLabel { get { return _notOnDisc; } set { _notOnDisc = value; Raise("NotOnDiscLabel"); } }
+        public string NotOnDiscLabel { get { return _notOnDisc; } set { _notOnDisc = value; Raise("NotOnDiscLabel"); Raise("NotOnDiscVisibility"); } }
         public string Tooltip { get { return _tip; } set { _tip = value; Raise("Tooltip"); } }
         // Hover card: what the program is / what it's good for, in the UI language.
         string _tipWhat, _tipUse, _tipWhatLabel, _tipUseLabel, _tipFlow = "RightToLeft";
@@ -150,6 +152,12 @@ $Strings = @{
         profiles = 'اختيار سريع:'; clear = 'إلغاء التحديد'; ossOnly = 'مفتوح المصدر فقط'; selectPage = 'تحديد كل الصفحة'
         install = 'تثبيت المحدد'; update = 'تحديث جميع البرامج'; verify = 'التحقق من سلامة الأسطوانة'; docs = 'اقرأني'
         oss = 'مفتوح المصدر'; free = 'مجاني'; installed = 'مُثبَّت لديك'; notOnDisc = 'يُنزَّل عند التثبيت'
+        opensSite = 'يُفتح موقعه الرسمي'; netNeeded = 'البرامج المحددة تُنزَّل من الإنترنت، والجهاز غير متصل به الآن. اتصل بالإنترنت ثم اضغط «تثبيت المحدد» مرة أخرى.'
+        wingetAsk = 'تحتاج الحقيبة إلى أداة WinGet من Microsoft لتنزيل البرامج، وهي غير موجودة على هذا الجهاز.
+
+ستجدها في متجر Microsoft باسم «App Installer». ثبّتها ثم افتح الحقيبة من جديد.
+
+هل تريد فتح صفحتها في المتجر الآن؟'
         selected = 'البرامج المحددة: {0} · {1}'; noneSelected = 'اختر البرامج التي تريدها، ثم اضغط «تثبيت المحدد»'
         status = 'البرامج على الأسطوانة: {0} · المُثبَّت لديك: {1} · إصدار {2}'; notAdmin = ' · ⚠ لا يعمل بصلاحيات المسؤول'; writable = ' · ⚠ تعمل من مجلد قابل للتعديل'
         writableAsk = 'تعمل الحقيبة الآن من مجلد عادي يستطيع أي برنامج على الجهاز تعديل ملفاته، وهي تعمل بصلاحيات المسؤول.
@@ -200,6 +208,24 @@ $Strings = @{
         w3Title = 'التفضيلات'; w3Sub = 'راجع الخيارات الأخيرة ثم اضغط «تحديد البرامج».'
         wEss = 'الأساسيات لأي جهاز (مكتبات التشغيل وبرامج الضغط والبحث)'; wOss = 'البرامج مفتوحة المصدر فقط'; wSkipInst = 'تجاوز البرامج المُثبَّتة مسبقًا'
         wReplace = 'استبدال التحديد الحالي'; wSummary = 'عدد البرامج التي ستُحدَّد: {0} ({1}). ستجدها في صفحة «البرامج المحددة» لمراجعتها قبل التثبيت.'
+        save = '💾 حفظ على فلاشة'; saveTip = 'يحفظ البرامج المحددة، ومعها هذه النافذة، على ذاكرة USB لتثبيتها على جهاز آخر دون إنترنت'
+        savePick = 'اختر ذاكرة USB أو أي مجلد. ستُحفظ البرامج داخل مجلد اسمه FreeToolkit.'
+        saveTaken = 'يوجد في هذا المكان مجلد اسمه FreeToolkit لم تحفظه الحقيبة، فلن تكتب فيه. اختر مكانًا آخر، أو غيّر اسم ذلك المجلد.'
+        saveInside = 'هذا المكان داخل مجلد الحقيبة نفسها. اختر مكانًا آخر.'; saveReadonly = 'لا يمكن الكتابة في هذا المكان. اختر مكانًا آخر.'
+        saveOffline = 'بعض البرامج المحددة تُنزَّل من الإنترنت، والجهاز غير متصل به الآن. اتصل بالإنترنت ثم حاول مرة أخرى.'
+        saveAsk = 'عدد البرامج التي ستُحفظ: {0}، ومعها ما تحتاج إليه.
+المكان: {1}
+المساحة المتاحة: {2}
+
+ما حُفظ هنا من قبل يبقى، ويُنزَّل الإصدار الأحدث من البرامج المحددة فقط.
+النسخ المحفوظة لأجهزتك أنت، لأن رخص بعض البرامج لا تسمح بتوزيعها.
+
+هل تريد المتابعة؟'
+        sTitle = 'حفظ البرامج على فلاشة'; sSub = 'اكتمل {0} من {1}…'; sCheck = 'جارٍ التحقق من الملفات: {0} من {1}…'; sStop = 'إيقاف بعد البرنامج الحالي'; sStopping = 'سيتوقف الحفظ بعد البرنامج الحالي…'
+        sDone = 'اكتمل الحفظ. حُفظ: {0} · محفوظ من قبل: {1} · فشل: {2} · من موقعه فقط: {3}'; sStopped = 'توقف الحفظ كما طلبت. حُفظ: {0} · محفوظ من قبل: {1} · فشل: {2} · من موقعه فقط: {3}'
+        sDamaged = 'عدد الملفات التالفة على الفلاشة: {0}. قد تكون الفلاشة معطوبة. احذف هذه الملفات ثم احفظ برامجها مرة أخرى، أو استخدم فلاشة أخرى.'
+        sHow = 'على الجهاز الآخر شغّل Start.cmd من هذا المجلد.'; sOpen = 'فتح المجلد'; sError = 'توقف الحفظ: {0}'
+        saving = 'جارٍ الحفظ…'; saved = 'حُفظ ✓'; kept = 'محفوظ من قبل'; partial = 'حُفظ، وينقصه ما يحتاج إليه'; site = 'ليس في WinGet: نزّله من موقعه'; with = 'ومعه: {0}'
         rHome = '🏠 المنزل والعائلة'; rStudent = '🎓 طالب'; rOffice = '💼 موظف وأعمال مكتبية'; rDev = '💻 مبرمج'; rDesign = '🎨 مصمم وصانع محتوى'; rEng = '📐 مهندس'; rTech = '🛠 فني صيانة'
         uOfficeW = '📄 المستندات والمكتب'; uWeb = '🌐 الإنترنت والتواصل'; uWatch = '🎬 مشاهدة الفيديو والاستماع'; uCreate = '🎥 المونتاج وصناعة المحتوى'
         uDesign = '🖌 التصميم والرسم'; uCode = '⌨ البرمجة'; uGames = '🎮 الألعاب'; uLearn = '📚 التعليم والأطفال'; uSafe = '🛡 الحماية والخصوصية'
@@ -211,6 +237,12 @@ $Strings = @{
         profiles = 'Quick pick:'; clear = 'Clear selection'; ossOnly = 'Open source only'; selectPage = 'Select whole page'
         install = 'Install selected'; update = 'Update all programs'; verify = 'Verify disc integrity'; docs = 'Read me'
         oss = 'Open source'; free = 'Free'; installed = 'Installed'; notOnDisc = 'Downloads at install'
+        opensSite = 'Opens its site'; netNeeded = 'The selected programs are downloaded from the internet, and this PC is offline. Connect it, then press "Install selected" again.'
+        wingetAsk = 'The toolkit needs WinGet, a Microsoft tool, to download programs, and this PC does not have it.
+
+It is in the Microsoft Store under the name "App Installer". Install it, then open the toolkit again.
+
+Open its Store page now?'
         selected = 'Programs selected: {0} · {1}'; noneSelected = 'Pick the programs you want, then press "Install selected"'
         status = '{0} programs on disc · {1} installed here · release {2}'; notAdmin = ' · ⚠ not running as administrator'; writable = ' · ⚠ running from a folder others can change'
         writableAsk = 'The toolkit is running from a normal folder that any program on this PC could change, and it runs as administrator.
@@ -261,13 +293,74 @@ Continue anyway?'
         w3Title = 'Preferences'; w3Sub = 'Check the last options, then press "Select programs".'
         wEss = 'Essentials for any PC (runtimes, archiver, file search)'; wOss = 'Open source programs only'; wSkipInst = 'Skip programs already installed'
         wReplace = 'Replace the current selection'; wSummary = 'Programs that will be selected: {0} ({1}). Review them on the "Selected programs" page before installing.'
+        save = '💾 Save to a USB stick'; saveTip = 'Saves the selected programs, together with this window, to a USB stick, to install them on another PC without internet'
+        savePick = 'Choose the USB stick or any folder. The programs are saved in a folder named FreeToolkit inside it.'
+        saveTaken = 'There is a folder named FreeToolkit there that this toolkit did not make, so it will not write into it. Choose another place, or rename that folder.'
+        saveInside = 'That place is inside the folder of the toolkit itself. Choose another place.'; saveReadonly = 'Nothing can be written there. Choose another place.'
+        saveOffline = 'Some of the selected programs are downloaded from the internet, and this PC is offline. Connect it and try again.'
+        saveAsk = 'Programs to save: {0}, with whatever they need.
+Place: {1}
+Free space: {2}
+
+What was saved there before stays, and only newer versions of the selected programs are downloaded.
+The saved copies are for your own PCs: the licenses of some programs do not allow passing them on.
+
+Continue?'
+        sTitle = 'Saving programs to a USB stick'; sSub = 'Finished {0} of {1}…'; sCheck = 'Checking the files: {0} of {1}…'; sStop = 'Stop after this program'; sStopping = 'Saving will stop after this program…'
+        sDone = 'Done: {0} saved · {1} saved before · {2} failed · {3} only from their site'; sStopped = 'Stopped as you asked: {0} saved · {1} saved before · {2} failed · {3} only from their site'
+        sDamaged = 'Damaged files on the stick: {0}. The stick may be failing. Delete these files and save their programs again, or use another stick.'
+        sHow = 'On the other PC, run Start.cmd from this folder.'; sOpen = 'Open the folder'; sError = 'Saving stopped: {0}'
+        saving = 'Saving…'; saved = 'Saved ✓'; kept = 'Saved before'; partial = 'Saved, but something it needs is missing'; site = 'Not in WinGet: get it from its site'; with = 'With it: {0}'
         rHome = '🏠 Home & family'; rStudent = '🎓 Student'; rOffice = '💼 Office work'; rDev = '💻 Developer'; rDesign = '🎨 Designer & creator'; rEng = '📐 Engineer'; rTech = '🛠 Technician'
         uOfficeW = '📄 Documents & office'; uWeb = '🌐 Internet & chat'; uWatch = '🎬 Watching & listening'; uCreate = '🎥 Video editing & content'
         uDesign = '🖌 Design & drawing'; uCode = '⌨ Programming'; uGames = '🎮 Games'; uLearn = '📚 Learning & kids'; uSafe = '🛡 Security & privacy'
         uBackup = '💾 Backup'; uAi = '🤖 AI'; uPhone = '📱 Phone link'; uEng = '📐 Engineering & electronics'; uFix = '🔧 PC maintenance'
     }
 }
-function T([string]$k) { $Strings[$script:L][$k] }
+# What differs when the window does not run from a disc ("medium" in catalog.json).
+$MediumStrings = @{
+    online = @{
+        ar = @{
+            status = 'عدد البرامج: {0} · المُثبَّت لديك: {1} · إصدار القائمة {2}'
+            confirmInstall = 'عدد البرامج التي ستُنزَّل من مصادرها الرسمية وتُثبَّت بصمت: {0}. قد تُغلق البرامج المفتوحة أثناء التحديث. هل تريد المتابعة؟'
+            uNone = 'الجهاز غير متصل بالإنترنت، والتحديث يحتاج إليه.'; writable = ''
+        }
+        en = @{
+            status = '{0} programs · {1} installed here · list of {2}'
+            confirmInstall = 'Programs to download from their official sources and install silently: {0}. Open programs may be closed while updating. Continue?'
+            uNone = 'This PC is offline, and updating needs the internet.'; writable = ''
+        }
+    }
+    usb = @{
+        ar = @{
+            status = 'البرامج المحفوظة هنا: {0} · المُثبَّت لديك: {1} · إصدار القائمة {2}'; verify = 'التحقق من سلامة الملفات'; vTitle = 'التحقق من سلامة الملفات'
+            vOk = 'الملفات سليمة: جميعها ({0}) كما حُفظت.'; vBad = 'عدد الملفات التالفة أو المفقودة: {0}. احفظ برامجها مرة أخرى قبل أن تثبّتها.'
+            savedPage = 'المحفوظ هنا'; savedDesc = 'هذه البرامج تُثبَّت من هنا دون إنترنت. وبقية البرامج في القائمة تُنزَّل عند التثبيت.'
+            detOnDisc = 'محفوظ هنا'; runTip = 'شغّله من هنا دون تثبيته على الجهاز'; uFromDisc = 'التحديث من النسخة المحفوظة'
+            uOffline = 'الجهاز غير متصل بالإنترنت. هذه البرامج نسختها المحفوظة هنا أحدث من المُثبَّتة لديك:'; uNone = 'البرامج المحفوظة هنا ليست أحدث من المُثبَّتة لديك.'
+            uOnlineDisc = 'وهذه البرامج نسختها المحفوظة هنا أحدث من المُثبَّتة لديك، ويمكنك تحديثها دون إنترنت:'
+            writableAsk = 'تعمل الحقيبة الآن من ذاكرة أو مجلد تستطيع البرامج الأخرى تعديل ملفاته، وهي تعمل بصلاحيات المسؤول.
+
+إذا مرّت هذه الذاكرة على جهاز لا تثق به فلا تثبّت منها، واحفظ البرامج عليها من جديد.'
+        }
+        en = @{
+            status = '{0} programs saved here · {1} installed here · list of {2}'; verify = 'Check the files'; vTitle = 'Checking the files'
+            vOk = 'The files are intact: all {0} are as they were saved.'; vBad = 'Damaged or missing files: {0}. Save their programs again before you install them.'
+            savedPage = 'Saved here'; savedDesc = 'These programs install from here without internet. The others in the list are downloaded at install.'
+            detOnDisc = 'Saved here'; runTip = 'Run it from here without installing it on this PC'; uFromDisc = 'Update from the saved copy'
+            uOffline = 'This PC is offline. These programs have a newer version saved here than what you have:'; uNone = 'Nothing saved here is newer than what you have.'
+            uOnlineDisc = 'These programs have a newer version saved here, you can update them without internet:'
+            writableAsk = 'The toolkit is running from a stick or folder whose files other programs can change, and it runs as administrator.
+
+If this stick was in a PC you do not trust, do not install from it: save the programs to it again.'
+        }
+    }
+}
+function T([string]$k) {
+    $m = $MediumStrings[$script:Medium]
+    if ($m -and $m[$script:L].ContainsKey($k)) { return $m[$script:L][$k] }
+    $Strings[$script:L][$k]
+}
 function Get-Loc($d) { if ($null -eq $d) { return '' }; $v = $d[$script:L]; if (-not $v) { $v = $d['ar'] }; if (-not $v) { $v = $d['en'] }; [string]$v }
 function Format-Size([double]$b) {
     $lrm = [string][char]0x200E
@@ -276,6 +369,7 @@ function Format-Size([double]$b) {
 
 # ------------------------------------------------------------------ data
 $Catalog = Read-FtCatalog $DiscRoot
+$script:Medium = if ($Catalog['medium']) { [string]$Catalog['medium'] } else { 'disc' }
 $script:L = if ($Lang) { $Lang } else { 'ar' }
 $IsAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 # Elevated + files that non-admins can edit = their edits would run as admin: say so (read-only media is safe).
@@ -313,17 +407,22 @@ $palette = '#1E4E8C', '#7A3E9D', '#1E9E58', '#C2372F', '#A86400', '#2F6FD1', '#0
 $Apps = Get-FtInstalledApps
 $Items = New-Object System.Collections.Generic.List[object]
 $ById = @{}
+function Set-ItemFiles($it, $p) {
+    # What changes when programs are saved to the folder this window runs from.
+    $it.Data = $p; $it.OnDisc = [bool]$p['onDisc']
+    $it.Size = if ($p['size']) { [int64]$p['size'] } else { 0 }
+    $it.DiscVersion = [string]$p['version']
+    $it.CanRun = Test-FtCanRun $p
+}
 foreach ($p in $Catalog['programs']) {
     $it = New-Object FreeToolkit.ProgramItem
-    $it.Id = $p['id']; $it.Name = [string][char]0x200E + $p['name'] + [char]0x200E; $it.Data = $p
+    Set-ItemFiles $it $p
+    $it.Id = $p['id']; $it.Name = [string][char]0x200E + $p['name'] + [char]0x200E
     $it.Letter = ([string]$p['name']).Substring(0, 1).ToUpperInvariant()
     $it.AvatarColor = $palette[[Math]::Abs($it.Name.GetHashCode()) % $palette.Count]
     if ($p['icon']) { $ip = Join-Path $DiscRoot ($p['icon'] -replace '/', '\'); if (Test-Path -LiteralPath $ip) { $it.IconPath = $ip } }
-    $it.IsOss = ($p['licenseType'] -eq 'oss'); $it.OnDisc = [bool]$p['onDisc']
-    $it.Size = if ($p['size']) { [int64]$p['size'] } else { 0 }
+    $it.IsOss = ($p['licenseType'] -eq 'oss')
     $it.Order = [int]$p['order']; $it.Pages = @($p['pages'])
-    $it.DiscVersion = [string]$p['version']
-    $it.CanRun = Test-FtCanRun $p
     $d = $p['description']
     $it.SearchText = (@($p['name'], $p['id'], $d['ar'], $d['en'], $p['license']) -join ' ').ToLowerInvariant()
     $tp = $p['tip']; $tipText = if ($tp) { (@($tp['ar']) + @($tp['en'])) -join ' ' } else { '' }
@@ -341,7 +440,7 @@ $xaml = [IO.File]::ReadAllText((Join-Path $AppDir 'MainWindow.xaml'), [Text.Enco
 $Win = [Windows.Markup.XamlReader]::Parse($xaml)
 $names = 'Logo', 'AppTitle', 'AppSubtitle', 'BtnLang', 'BtnTheme', 'BtnDocs', 'Search', 'SearchHint', 'Nav', 'PageTitle', 'PageDesc',
 'ProfilesLabel', 'ProfileButtons', 'ProfileBar', 'BtnClear', 'OssOnly', 'SelectPage', 'Scroller', 'NoteList', 'Cards', 'AltList', 'ExtList', 'EmptyText',
-'BtnVerify', 'BtnUpdate', 'BtnInstall', 'BtnDrivers', 'SelText', 'StatusText', 'Overlay', 'OvTitle', 'OvSub', 'OvProgress', 'OvLog', 'OvAction', 'OvClose', 'OvList',
+'BtnVerify', 'BtnUpdate', 'BtnSave', 'BtnInstall', 'BtnDrivers', 'SelText', 'StatusText', 'Overlay', 'OvTitle', 'OvSub', 'OvProgress', 'OvLog', 'OvAction', 'OvClose', 'OvList',
 'BtnWizard', 'SuggestPop', 'SuggestList', 'ViewHost', 'SpaceText', 'OvEta', 'Details', 'DetShade', 'DetPanel', 'DetShift', 'DetClose', 'DetAvatar', 'DetLetter',
 'DetIconBox', 'DetIcon', 'DetName', 'DetDesc', 'DetSelect', 'DetRun', 'DetFav', 'DetSite', 'DetWhatLabel', 'DetWhat', 'DetUseLabel', 'DetUse', 'DetRows',
 'Wizard', 'WizCard', 'WStep', 'WDots', 'WTitle', 'WSub', 'WSkip', 'WBack', 'WNext', 'WChips', 'WOpts', 'WSumBox', 'WSummary'
@@ -369,7 +468,7 @@ try { $sysLight = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVer
 Set-Theme $(if ($Theme) { $Theme } elseif ($sysLight -eq 0) { 'dark' } else { 'light' })
 
 # ------------------------------------------------------------------ views
-$script:View = 'page:' + $Catalog['pages'][0]['id']
+$script:View = if ($script:Medium -eq 'usb') { 'saved' } else { 'page:' + $Catalog['pages'][0]['id'] }
 function Get-SortedItems($list) {
     $list | Sort-Object @{ e = { if ($_.IsOss) { 0 } else { 1 } } }, @{ e = { $_.Order } }
 }
@@ -380,7 +479,8 @@ function Update-ItemTexts {
         $it.Desc = Get-Loc $p['description']
         $it.LicenseLabel = if ($it.IsOss) { T 'oss' } else { T 'free' }
         $it.InstalledLabel = T 'installed'
-        $it.NotOnDiscLabel = T 'notOnDisc'
+        # In the small edition everything is downloaded: only the exceptions are marked.
+        $it.NotOnDiscLabel = if ($it.OnDisc) { '' } elseif (-not (Get-FtWingetId $p)) { T 'opensSite' } elseif ($script:Medium -ne 'online') { T 'notOnDisc' } else { '' }
         $it.RunLabel = T 'run'; $it.RunTip = T 'runTip'
         $it.FavTip = if ($it.IsFavorite) { T 'favRemove' } else { T 'favAdd' }; $it.InfoTip = T 'infoTip'
         $meta = @(); if ($it.DiscVersion) { $meta += 'v' + $it.DiscVersion }; if ($it.Size) { $meta += (Format-Size $it.Size) }
@@ -399,11 +499,13 @@ function Update-ItemTexts {
 
 function Update-Nav {
     $nav = New-Object System.Collections.Generic.List[object]
+    if ($script:Medium -eq 'usb') { $nav.Add([pscustomobject]@{ Key = 'saved'; Icon = '💾'; Title = T 'savedPage'; Count = @($Items | Where-Object OnDisc).Count }) }
     foreach ($pg in $Catalog['pages']) {
         $n = @($Items | Where-Object { $_.Pages -contains $pg['id'] }).Count
         $nav.Add([pscustomobject]@{ Key = 'page:' + $pg['id']; Icon = $pg['icon']; Title = Get-Loc $pg['title']; Count = $n })
     }
-    $nav.Add([pscustomobject]@{ Key = 'portable'; Icon = '🎒'; Title = T 'portablePage'; Count = @($Items | Where-Object CanRun).Count })
+    $canRun = @($Items | Where-Object CanRun).Count
+    if ($canRun) { $nav.Add([pscustomobject]@{ Key = 'portable'; Icon = '🎒'; Title = T 'portablePage'; Count = $canRun }) }
     $nav.Add([pscustomobject]@{ Key = 'favorites'; Icon = '⭐'; Title = T 'favPage'; Count = @($Items | Where-Object IsFavorite).Count })
     $nav.Add([pscustomobject]@{ Key = 'alternatives'; Icon = '🔁'; Title = T 'alternatives'; Count = @($Catalog['alternatives']).Count })
     $nav.Add([pscustomobject]@{ Key = 'extensions'; Icon = '🧩'; Title = T 'extensions'; Count = @($Catalog['extensions']).Count })
@@ -527,6 +629,9 @@ function Show-View {
     } elseif ($script:View -eq 'selected') {
         $U.PageTitle.Text = T 'selectedPage'; $U.PageDesc.Text = T 'selectedDesc'
         $list = @($Items | Where-Object IsSelected)
+    } elseif ($script:View -eq 'saved') {
+        $U.PageTitle.Text = "💾  $(T 'savedPage')"; $U.PageDesc.Text = T 'savedDesc'
+        $list = @($Items | Where-Object OnDisc)
     } elseif ($script:View -eq 'portable') {
         $U.PageTitle.Text = "🎒  $(T 'portablePage')"; $U.PageDesc.Text = T 'portableDesc'
         $list = @($Items | Where-Object CanRun)
@@ -590,16 +695,16 @@ function Update-Footer {
     $sel = @($Items | Where-Object IsSelected)
     if ($sel.Count) {
         $sum = [double](($sel | Measure-Object Size -Sum).Sum)
-        $U.SelText.Text = (T 'selected') -f $sel.Count, (Format-Size $sum)
-        $U.BtnInstall.IsEnabled = $true
+        $U.SelText.Text = ((T 'selected') -f $sel.Count, (Format-Size $sum)).TrimEnd(' ', '·')
+        $U.BtnInstall.IsEnabled = $true; $U.BtnSave.IsEnabled = $true
         # Space counter: installed programs take roughly 2.5x their setup file.
         $script:SpaceNeed = $sum * 2.5
         $script:SpaceFree = try { [double]([IO.DriveInfo]::new($env:SystemDrive)).AvailableFreeSpace } catch { 0 }
         $script:SpaceLow = $script:SpaceFree -gt 0 -and $script:SpaceNeed -gt ($script:SpaceFree - 2GB)
         $U.SpaceText.Text = (T $(if ($script:SpaceLow) { 'spaceLow' } else { 'space' })) -f (Format-Size $script:SpaceNeed), $env:SystemDrive, (Format-Size $script:SpaceFree)
         $U.SpaceText.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, $(if ($script:SpaceLow) { 'Red' } else { 'SubText' }))
-        $U.SpaceText.Visibility = 'Visible'
-    } else { $U.SelText.Text = T 'noneSelected'; $U.BtnInstall.IsEnabled = $false; $U.SpaceText.Visibility = 'Collapsed'; $script:SpaceLow = $false }
+        $U.SpaceText.Visibility = if ($sum) { 'Visible' } else { 'Collapsed' }   # no sizes in the small edition
+    } else { $U.SelText.Text = T 'noneSelected'; $U.BtnInstall.IsEnabled = $false; $U.BtnSave.IsEnabled = $false; $U.SpaceText.Visibility = 'Collapsed'; $script:SpaceLow = $false }
     if ($script:NavItems) {
         $s = $script:NavItems | Where-Object Key -eq 'selected'
         if ($s -and $s.Count -ne $sel.Count) { $s.Count = $sel.Count; $U.Nav.Items.Refresh() }
@@ -611,7 +716,7 @@ function Update-Language {
     $U.AppTitle.Text = T 'title'; $U.AppSubtitle.Text = T 'subtitle'; $U.SearchHint.Text = T 'search'
     $U.BtnLang.Content = T 'lang'; $U.ProfilesLabel.Text = T 'profiles'; $U.BtnClear.Content = T 'clear'
     $U.OssOnly.Content = T 'ossOnly'; $U.SelectPage.Content = T 'selectPage'
-    $U.BtnInstall.Content = T 'install'; $U.BtnUpdate.Content = T 'update'; $U.BtnVerify.Content = T 'verify'
+    $U.BtnInstall.Content = T 'install'; $U.BtnUpdate.Content = T 'update'; $U.BtnVerify.Content = T 'verify'; $U.BtnSave.Content = T 'save'; $U.BtnSave.ToolTip = T 'saveTip'
     if ($U.BtnDocs) { $U.BtnDocs.Content = T 'docs' }
     $U.BtnWizard.Content = T 'wizard'; $U.BtnWizard.ToolTip = T 'wizardTip'
     $U.BtnDrivers.Content = T 'drivers'; $U.BtnDrivers.ToolTip = T 'driversTip'
@@ -622,12 +727,21 @@ function Update-Language {
         $b.add_Click({ param($s) Select-Profile $s.Tag })
         [void]$U.ProfileButtons.Children.Add($b)
     }
-    $onDisc = @($Items | Where-Object OnDisc).Count
+    $U.BtnVerify.Visibility = if ($script:Medium -eq 'online') { 'Collapsed' } else { 'Visible' }
+    $onDisc = if ($script:Medium -eq 'online') { $Items.Count } else { @($Items | Where-Object OnDisc).Count }
     $U.StatusText.Text = ((T 'status') -f $onDisc, @($Items | Where-Object Installed).Count, $Catalog['release']) + $(if (-not $IsAdmin) { T 'notAdmin' } else { '' }) + $(if (-not $script:DiscProtected) { T 'writable' } else { '' })
     $U.StatusText.ToolTip = $U.StatusText.Text
     Update-ItemTexts; Update-Nav; Update-Footer; Show-View
     if ($U.Details.Visibility -eq 'Visible' -and $script:DetItem) { Show-Details $script:DetItem -NoAnim }
     if ($U.Wizard.Visibility -eq 'Visible') { Show-WizardStep }
+}
+
+function Update-FromDisc {
+    # Saved to the folder this window runs from: the catalog there is new, and older packages are gone.
+    try { $script:Catalog = Read-FtCatalog $DiscRoot } catch { return }
+    $script:Medium = [string]$Catalog['medium']
+    foreach ($p in $Catalog['programs']) { if ($ById[$p['id']]) { Set-ItemFiles $ById[$p['id']] $p } }
+    Update-Language
 }
 
 # ------------------------------------------------------------------ favorites + details panel
@@ -674,7 +788,7 @@ function Show-Details($it, [switch]$NoAnim) {
     Add-DetRow (T 'detSize') (Format-Size $it.Size)
     Add-DetRow (T 'detLicense') ("$($it.LicenseLabel) · $lrm$($p['license'])$lrm")
     Add-DetRow (T 'detStatus') $(if ($it.Installed) { (T 'detInstalled') -f ($lrm + $it.InstalledVersion + $lrm) } else { T 'detNotInstalled' })
-    Add-DetRow (T 'detSource') $(if ($it.OnDisc) { T 'detOnDisc' } else { T 'notOnDisc' })
+    Add-DetRow (T 'detSource') $(if ($it.OnDisc) { T 'detOnDisc' } elseif (Get-FtWingetId $p) { T 'notOnDisc' } else { T 'opensSite' })
     if ($it.CanRun) { Add-DetRow '▶' (T 'detPortable') }
     $pageNames = @($Catalog['pages'] | Where-Object { $it.Pages -contains $_['id'] } | ForEach-Object { Get-Loc $_['title'] })
     Add-DetRow (T 'detPages') ($pageNames -join (T 'sep'))
@@ -724,7 +838,7 @@ function Get-WizardPicks {
     $seen = @{}
     foreach ($id in $ids) {
         $it = $ById[$id]
-        if (-not $it -or $seen[$id] -or -not $it.OnDisc) { continue }
+        if (-not $it -or $seen[$id] -or -not ($it.OnDisc -or ($script:Medium -eq 'online' -and (Get-FtWingetId $it.Data)))) { continue }
         if ($w.oss -and -not $it.IsOss) { continue }
         if ($w.skipInst -and $it.Installed) { continue }
         $seen[$id] = $true; $it
@@ -779,7 +893,7 @@ function Show-WizardStep {
 
 function Update-WizardSummary {
     $picks = @(Get-WizardPicks)
-    $U.WSummary.Text = (T 'wSummary') -f $picks.Count, (Format-Size (($picks | Measure-Object Size -Sum).Sum))
+    $U.WSummary.Text = ((T 'wSummary') -f $picks.Count, (Format-Size (($picks | Measure-Object Size -Sum).Sum))).Replace(' ()', '')
 }
 
 function Show-Wizard([int]$Step = 1) {
@@ -892,6 +1006,60 @@ function Start-InstallQueue($programItems) {
     $script:Timer.Start()
 }
 
+# Asks where to save, and checks the place. Returns the folder, or nothing.
+function Select-SaveFolder($programItems) {
+    Add-Type -AssemblyName System.Windows.Forms
+    $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
+    $dlg.Description = T 'savePick'; $dlg.ShowNewFolderButton = $true
+    $usb = [IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Removable' -and $_.IsReady } | Select-Object -First 1
+    if ($usb) { $dlg.SelectedPath = $usb.RootDirectory.FullName }
+    try { if ($dlg.ShowDialog() -ne 'OK') { return } ; $folder = $dlg.SelectedPath } finally { $dlg.Dispose() }
+    $needNet = @($programItems | Where-Object { -not $_.OnDisc -and (Get-FtWingetId $_.Data) })
+    $to = Resolve-FtSaveTarget $folder $DiscRoot
+    $stop = if ($to.error) { T ('save' + $to.error) } elseif (($needNet -or $to.same) -and -not (Test-FtInternet)) { T 'saveOffline' } elseif ($needNet -and -not (Get-FtWinget)) { T 'uNoWinget' }
+    if ($stop) { [void][Windows.MessageBox]::Show($Win, $stop, (T 'title'), 'OK', 'Warning'); return }
+    $free = try { Format-Size ([double]([IO.DriveInfo]::new([IO.Path]::GetPathRoot($to.path))).AvailableFreeSpace) } catch { '?' }
+    $lrm = [string][char]0x200E
+    if ([Windows.MessageBox]::Show($Win, ((T 'saveAsk') -f @($programItems).Count, ($lrm + $to.path + $lrm), $free), (T 'title'), 'OKCancel', 'Question') -eq 'OK') { $to.path }
+}
+
+function Start-SaveQueue($programItems, [string]$Target) {
+    $script:LogPath = Join-Path $LogDir ('save-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+    Write-FtLog $script:LogPath "Free Toolkit $($Catalog['release']) from $DiscRoot, saving to $Target"
+    $ordered = @(Resolve-FtQueue @($programItems | ForEach-Object { $_.Data }) $Catalog['programs'] $null)
+    $queue = New-Object System.Collections.ObjectModel.ObservableCollection[object]
+    foreach ($p in $ordered) {
+        $q = New-Object FreeToolkit.QueueItem; $q.Name = [string][char]0x200E + $p['name'] + [char]0x200E; $q.Program = $p; $q.Status = T 'waiting'
+        if ($p['requiredBy']) { $q.Detail = (T 'requiredBy') -f (@($p['requiredBy']) -join (T 'sep')) }
+        $queue.Add($q)
+    }
+    Show-Overlay (T 'sTitle') ((T 'sSub') -f 0, $queue.Count)
+    $U.OvList.ItemsSource = $queue; $U.OvClose.Content = T 'sStop'
+    $script:QueueStart = [DateTime]::Now; $U.OvEta.Visibility = 'Visible'; $U.OvEta.Text = ''
+    $Win.TaskbarItemInfo.ProgressState = 'Normal'; $Win.TaskbarItemInfo.ProgressValue = 0
+    $labels = @{}; foreach ($k in 'saving', 'saved', 'kept', 'partial', 'site', 'failed', 'with', 'sep') { $labels[$k] = T $k }
+    $sync = [hashtable]::Synchronized(@{ kind = 'save'; queue = @($queue); catalog = $Catalog; disc = $DiscRoot; target = $Target; log = $script:LogPath; engine = (Join-Path $AppDir 'Engine.ps1')
+            labels = $labels; done = 0; checkN = 0; checkOf = 0; stop = $false; finished = $false; results = @(); result = $null; error = $null })
+    $script:Job = $sync
+    Start-Background {
+        . $sync.engine
+        $colors = @{ saved = '#1E9E58'; kept = '#1E9E58'; partial = '#A86400'; site = '#A86400'; failed = '#C2372F' }
+        try {
+            $sync.result = Save-FtSelection @($sync.queue | ForEach-Object { $_.Program }) $sync.catalog $sync.disc $sync.target $sync.log {
+                param($i) $q = $sync.queue[$i]; $q.IsRunning = $true; $q.Status = $sync.labels.saving
+            } {
+                param($i, $r)
+                $q = $sync.queue[$i]; $q.IsRunning = $false; $q.Status = $sync.labels[$r.status]; $q.StatusColor = $colors[$r.status]
+                $d = @(if ($r.status -ne 'site' -and $r.message) { [string][char]0x200E + $r.message + [char]0x200E }) + @(if ($r.with) { $sync.labels.with -f (@($r.with) -join $sync.labels.sep) })
+                $q.Detail = $d -join ' · '
+                $sync.results += $r.status; $sync.done++
+            } { param($n, $of) $sync.checkN = $n; $sync.checkOf = $of } { $sync.stop }
+        } catch { $sync.error = $_.Exception.Message; Write-FtLog $sync.log "FAILED: $($sync.error)" }
+        $sync.finished = $true
+    } $sync
+    $script:Timer.Start()
+}
+
 $script:Timer = New-Object Windows.Threading.DispatcherTimer
 $script:Timer.Interval = [TimeSpan]::FromMilliseconds(300)
 $script:Timer.add_Tick({
@@ -920,6 +1088,39 @@ $script:Timer.add_Tick({
             }
             return
         }
+        if ($j.kind -eq 'save') {
+            $total = @($j.queue).Count; $el = [DateTime]::Now - $script:QueueStart
+            if ($j.checkOf) {
+                $U.OvProgress.Maximum = $j.checkOf; $U.OvProgress.Value = $j.checkN; $U.OvSub.Text = (T 'sCheck') -f $j.checkN, $j.checkOf
+                if (-not $j.finished) { $U.OvClose.IsEnabled = $false }
+            } else {
+                $U.OvProgress.Maximum = [Math]::Max(1, $total); $U.OvProgress.Value = $j.done
+                $U.OvSub.Text = if ($j.stop) { T 'sStopping' } else { (T 'sSub') -f $j.done, $total }
+                $Win.TaskbarItemInfo.ProgressValue = $j.done / [Math]::Max(1, $total)
+            }
+            $left = if ($j.done -gt 0) { Format-Span ([TimeSpan]::FromSeconds($el.TotalSeconds / $j.done * ($total - $j.done))) } else { '…' }
+            $U.OvEta.Text = (T 'eta') -f (Format-Span $el), $left
+            if ($j.finished) {
+                $script:Timer.Stop(); $U.OvClose.IsEnabled = $true; $U.OvClose.Content = T 'close'; $U.OvEta.Visibility = 'Collapsed'
+                if ($j.target.TrimEnd('\') -eq $DiscRoot.TrimEnd('\')) { Update-FromDisc }
+                $v = @($j.results); $count = { param($k) @($v | Where-Object { $_ -in $k }).Count }
+                $failN = & $count 'failed'
+                if ($j.error) { $txt = (T 'sError') -f $j.error; $failN = 1 }
+                else {
+                    $txt = (T $(if ($j.result.stopped) { 'sStopped' } else { 'sDone' })) -f (& $count 'saved', 'partial'), (& $count 'kept'), $failN, (& $count 'site')
+                    $bad = @($j.result.damaged)
+                    if ($bad) {
+                        $failN = 1; $txt += "`n" + ((T 'sDamaged') -f $bad.Count)
+                        $U.OvList.ItemsSource = @($bad | ForEach-Object { $q = New-Object FreeToolkit.QueueItem; $q.Name = $_; $q.Status = '✗'; $q.StatusColor = '#C2372F'; $q })
+                    } else { $txt += "`n" + (T 'sHow') }
+                    $U.OvAction.Content = T 'sOpen'; $U.OvAction.Tag = [string]$j.target; $U.OvAction.Visibility = 'Visible'
+                }
+                $U.OvSub.Text = $txt
+                $Win.TaskbarItemInfo.ProgressState = if ($failN) { 'Error' } else { 'None' }
+                Show-Toast (T 'sTitle') $txt
+            }
+            return
+        }
         $total = @($j.queue).Count
         $U.OvProgress.Maximum = [Math]::Max(1, $total); $U.OvProgress.Value = $j.done
         $U.OvSub.Text = (T 'qSub') -f $j.done, $total
@@ -941,7 +1142,7 @@ $script:Timer.add_Tick({
             Show-Toast (T 'toastTitle') $txt
             $script:Apps = Get-FtInstalledApps
             foreach ($it in $Items) { $f = Find-FtInstalled $it.Data $script:Apps; if ($f) { $it.Installed = $true; $it.InstalledVersion = $f.Version } }
-            foreach ($id in $j.results.Keys) { if ($j.results[$id] -ne 'failed' -and $ById[$id]) { $ById[$id].IsSelected = $false } }
+            foreach ($id in $j.results.Keys) { if ($j.results[$id] -notin 'failed', 'needsNet' -and $ById[$id]) { $ById[$id].IsSelected = $false } }
             Update-Footer
         }
     })
@@ -1054,16 +1255,23 @@ $U.SelectPage.add_Click({
 $U.BtnClear.add_Click({ foreach ($it in $Items) { $it.IsSelected = $false }; $U.SelectPage.IsChecked = $false; if ($script:View -eq 'selected') { Show-View } })
 $U.BtnLang.add_Click({ $script:L = if ($script:L -eq 'ar') { 'en' } else { 'ar' }; Update-Language })
 $U.BtnTheme.add_Click({ Set-Theme $(if ($script:ThemeName -eq 'dark') { 'light' } else { 'dark' }) })
-if ($U.BtnDocs) { $U.BtnDocs.add_Click({ Start-Process (Join-Path $DiscRoot 'docs\اقرأني.html') }) }
+if ($U.BtnDocs) { $U.BtnDocs.add_Click({ Start-Process (Join-Path $DiscRoot $(if ($script:Medium -eq 'usb') { 'اقرأني.txt' } else { 'docs\اقرأني.html' })) }) }
 $U.BtnInstall.add_Click({
         $sel = @($Items | Where-Object IsSelected)
         if (-not $sel) { return }
+        if ($script:Medium -eq 'online' -and -not (Test-FtInternet)) { [void][Windows.MessageBox]::Show($Win, (T 'netNeeded'), (T 'title'), 'OK', 'Warning'); return }
         if ($script:SpaceLow) {
             $sp = [Windows.MessageBox]::Show($Win, ((T 'spaceAsk') -f $env:SystemDrive, (Format-Size $script:SpaceNeed), (Format-Size $script:SpaceFree)), (T 'title'), 'YesNo', 'Warning')
             if ($sp -ne 'Yes') { return }
         }
         $ans = [Windows.MessageBox]::Show($Win, ((T 'confirmInstall') -f $sel.Count), (T 'title'), 'OKCancel', 'Question')
         if ($ans -eq 'OK') { Start-InstallQueue $sel }
+    })
+$U.BtnSave.add_Click({
+        $sel = @($Items | Where-Object IsSelected)
+        if (-not $sel) { return }
+        $to = Select-SaveFolder $sel
+        if ($to) { Start-SaveQueue $sel $to }
     })
 $U.BtnUpdate.add_Click({ Start-UpdateAll })
 $U.BtnVerify.add_Click({ Start-Verify })
@@ -1080,9 +1288,12 @@ if ($Catalog['drivers']) {
             Start-Process $exe -WorkingDirectory (Split-Path $exe -Parent) -ArgumentList "-log_dir:`"$tmp\logs`"", "-output_dir:`"$tmp\txt`"", "-extractdir:`"$tmp\extract`"", '-preservecfg', '-nosnapshot', '-license:1', "-lang:$(if ($script:L -eq 'en') { 'english' } else { 'arabic' })"
         })
 }
-$U.OvClose.add_Click({ $U.Overlay.Visibility = 'Collapsed'; if ($script:View -eq 'selected') { Show-View } })
+$U.OvClose.add_Click({
+        if ($script:Job -and $script:Job.kind -eq 'save' -and -not $script:Job.finished) { $script:Job.stop = $true; $U.OvClose.IsEnabled = $false; return }
+        $U.Overlay.Visibility = 'Collapsed'; if ($script:View -eq 'selected') { Show-View }
+    })
 $U.OvLog.add_Click({ if ($script:LogPath -and (Test-Path $script:LogPath)) { Start-Process notepad.exe $script:LogPath } })
-$U.OvAction.add_Click({ $list = $U.OvAction.Tag; if ($list) { Start-InstallQueue @($list) } })
+$U.OvAction.add_Click({ $list = $U.OvAction.Tag; if ($list -is [string]) { Start-Process explorer.exe "`"$list`"" } elseif ($list) { Start-InstallQueue @($list) } })
 $Win.add_Closing({ param($s, $e) if ($script:Job -and -not $script:Job.finished) { $e.Cancel = $true } })
 # "▶ Run" buttons live inside the card template: catch their clicks here.
 $Win.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent, [Windows.RoutedEventHandler]{
@@ -1106,7 +1317,7 @@ if (-not $Screenshot) {
 
 # ------------------------------------------------------------------ start
 $Win.add_Closed({ if ($script:ToastIcon) { try { $script:ToastIcon.Dispose() } catch { } } })
-if ($Page) { $script:View = if ($Page -match ':' -or $Page -in 'alternatives', 'extensions', 'selected', 'portable', 'favorites') { $Page } else { "page:$Page" } }
+if ($Page) { $script:View = if ($Page -match ':' -or $Page -in 'alternatives', 'extensions', 'selected', 'portable', 'favorites', 'saved') { $Page } else { "page:$Page" } }
 Update-Language
 if ($SelectProfile) { Select-Profile ($Catalog['profiles'] | Where-Object { $_['id'] -eq $SelectProfile }) }
 if ($Search) { $U.Search.Text = $Search }
@@ -1121,6 +1332,7 @@ if ($Screenshot) {
                 if ($ShowOverlay -eq 'verify') { Start-Verify }
                 elseif ($ShowOverlay -eq 'install') { Start-InstallQueue @($Items | Where-Object IsSelected | Select-Object -First 8) }
                 elseif ($ShowOverlay -eq 'update') { Start-UpdateAll }
+                elseif ($ShowOverlay -eq 'save') { Start-SaveQueue @($script:VisibleItems | Select-Object -First 3) (Resolve-FtSaveTarget $SaveTo $DiscRoot).path; $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(1); $script:ShotUntilDone = $true; return }
                 elseif ($ShowOverlay -eq 'details') { Show-Details @($script:VisibleItems)[0]; $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(1); return }
                 elseif ($ShowOverlay -eq 'wizardapply') { Show-Wizard 3; Close-Wizard $true; $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(1); return }
                 elseif ($ShowOverlay -eq 'favorites') {
@@ -1145,6 +1357,7 @@ if ($Screenshot) {
                 if ($ShowOverlay) { $script:ShotTimer.Interval = [TimeSpan]::FromSeconds(10) }
                 return
             }
+            if ($script:ShotUntilDone) { if (-not $script:Job -or $script:Job.finished) { $script:ShotUntilDone = $false }; return }   # one more tick: the page behind is drawn again
             $script:ShotTimer.Stop()
             # Real screen capture of the window, exactly as the user sees it.
             Add-Type -AssemblyName System.Drawing
@@ -1167,7 +1380,13 @@ if (-not $script:Settings.wizardDone -and -not $Screenshot) {
     # First start on this PC: offer the three-question wizard (Skip or Esc closes it for good).
     $Win.add_ContentRendered({ Show-Wizard })
 }
-if ($IsAdmin -and -not $script:DiscProtected -and -not $Screenshot -and -not $DryRun) {
+if ($script:Medium -eq 'online' -and -not $Screenshot -and -not (Get-FtWinget)) {
+    $Win.add_ContentRendered({
+            if ([Windows.MessageBox]::Show($Win, (T 'wingetAsk'), (T 'title'), 'YesNo', 'Warning') -eq 'Yes') { Start-Process 'ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1' }
+        })
+}
+# Not in the small edition: it is unzipped like any download, and there is no safer way to start it.
+if ($IsAdmin -and $script:Medium -ne 'online' -and -not $script:DiscProtected -and -not $Screenshot -and -not $DryRun) {
     # Said once at start: the toolkit is elevated, but its own files sit where non-admins could change them.
     $Win.add_ContentRendered({ [void][Windows.MessageBox]::Show($Win, (T 'writableAsk'), (T 'title'), 'OK', 'Warning') })
 }

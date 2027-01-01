@@ -412,19 +412,22 @@
 
     <!-- Footer -->
     <Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="18,10">
-      <DockPanel>
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-          <Button x:Name="BtnDrivers" Style="{StaticResource Btn}" Visibility="Collapsed"/>
-          <Button x:Name="BtnVerify" Style="{StaticResource Btn}"/>
-          <Button x:Name="BtnUpdate" Style="{StaticResource Btn}"/>
-          <Button x:Name="BtnInstall" Style="{StaticResource PrimaryBtn}" Padding="22,8"/>
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <!-- Five buttons on a disc with drivers: they go on a second line instead of pushing the text out. -->
+        <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button x:Name="BtnDrivers" Style="{StaticResource Btn}" Visibility="Collapsed" Margin="4,3"/>
+          <Button x:Name="BtnVerify" Style="{StaticResource Btn}" Margin="4,3"/>
+          <Button x:Name="BtnUpdate" Style="{StaticResource Btn}" Margin="4,3"/>
+          <Button x:Name="BtnSave" Style="{StaticResource Btn}" Margin="4,3"/>
+          <Button x:Name="BtnInstall" Style="{StaticResource PrimaryBtn}" Padding="22,8" Margin="4,3"/>
+        </WrapPanel>
+        <StackPanel VerticalAlignment="Center" MaxWidth="350">
+          <TextBlock x:Name="SelText" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="SpaceText" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed"/>
+          <TextBlock x:Name="StatusText" Foreground="{DynamicResource SubText}" FontSize="12" TextWrapping="Wrap"/>
         </StackPanel>
-        <StackPanel VerticalAlignment="Center">
-          <TextBlock x:Name="SelText" FontWeight="SemiBold"/>
-          <TextBlock x:Name="SpaceText" FontSize="12" Visibility="Collapsed"/>
-          <TextBlock x:Name="StatusText" Foreground="{DynamicResource SubText}" FontSize="12"/>
-        </StackPanel>
-      </DockPanel>
+      </Grid>
     </Border>
 
     <!-- Details panel: slides in from the side when ⓘ is pressed on a card -->

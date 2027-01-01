@@ -3,13 +3,8 @@
 # WinGet writes UTF-8. Without this PowerShell reads it with the console's old code page, and characters such as “ ” © arrive broken.
 try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) } catch { }   # no console: nothing to set
 
-$script:DefaultSilent = @{
-    inno     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
-    nullsoft = '/S'
-    msi      = '/qn /norestart'
-    wix      = '/qn /norestart'
-    burn     = '/quiet /norestart'
-}
+# The part that the window needs too (to save programs to a USB stick): silent switches, recipes, MSIX packages.
+. (Join-Path (Split-Path $PSScriptRoot -Parent) 'app\Recipe.ps1')
 
 function Get-SafeName([string]$s) { ($s -replace '[^A-Za-z0-9._+-]', '_') }
 
@@ -48,15 +43,6 @@ function Get-InstallerTypeFromFile([string]$Path) {
     if ($ascii -match 'Inno Setup' -or $uni -match 'Inno Setup') { return 'inno' }
     if ($ascii -match 'Nullsoft|NSIS' -or $uni -match 'Nullsoft') { return 'nullsoft' }
     return 'exe'
-}
-
-function Get-FileSignatureInfo([string]$Path) {
-    try {
-        $sig = Get-AuthenticodeSignature -LiteralPath $Path
-        $subject = if ($sig.SignerCertificate) { $sig.SignerCertificate.Subject } else { $null }
-        $cn = if ($subject -match 'CN="?([^,"]+)') { $Matches[1] } else { $subject }
-        [ordered]@{ status = "$($sig.Status)"; signer = $cn; thumbprint = $sig.SignerCertificate.Thumbprint }
-    } catch { [ordered]@{ status = 'Unknown'; signer = $null; thumbprint = $null } }
 }
 
 function Get-WingetLatestVersion([string]$Id) {
@@ -160,127 +146,7 @@ function Resolve-DirectSource($Source) {
     }
 }
 
-function Get-InstallSpec($Manifest, [string]$File) {
-    # Turns a winget merged manifest (hashtable) into the install recipe the disc UI executes offline.
-    $inst = $Manifest.Installers | Select-Object -First 1
-    $type = if ($inst.InstallerType) { $inst.InstallerType } else { $Manifest.InstallerType }
-    $sw = if ($inst.InstallerSwitches) { $inst.InstallerSwitches } else { $Manifest.InstallerSwitches }
-    $spec = [ordered]@{ type = $type; args = $null; nestedType = $null; nestedFiles = @(); successCodes = @(0, 3010, 1641); alreadyInstalledCodes = @() }
-
-    foreach ($rc in @($inst.ExpectedReturnCodes) + @($Manifest.ExpectedReturnCodes)) {
-        if ($rc.ReturnResponse -in 'alreadyInstalled', 'installedSuccessfullyButNeedsReboot', 'rebootRequiredToFinish', 'rebootInitiated') {
-            if ($rc.ReturnResponse -eq 'alreadyInstalled') { $spec.alreadyInstalledCodes += [int64]$rc.InstallerReturnCode }
-            else { $spec.successCodes += [int64]$rc.InstallerReturnCode }
-        }
-    }
-    foreach ($c in @($inst.InstallerSuccessCodes) + @($Manifest.InstallerSuccessCodes)) { if ($null -ne $c) { $spec.successCodes += [int64]$c } }
-    $spec.successCodes = @($spec.successCodes | Select-Object -Unique)
-
-    if ($type -eq 'zip') {
-        $spec.nestedType = if ($inst.NestedInstallerType) { $inst.NestedInstallerType } else { $Manifest.NestedInstallerType }
-        $nf = if ($inst.NestedInstallerFiles) { $inst.NestedInstallerFiles } else { $Manifest.NestedInstallerFiles }
-        $spec.nestedFiles = @($nf | ForEach-Object { [ordered]@{ path = $_.RelativeFilePath; alias = $_.PortableCommandAlias } })
-    }
-    $effective = if ($type -eq 'zip') { $spec.nestedType } else { $type }
-    $silent = $null
-    if ($sw -and $sw.Silent) { $silent = $sw.Silent }
-    elseif ($script:DefaultSilent.ContainsKey($effective)) { $silent = $script:DefaultSilent[$effective] }
-    if ($sw -and $sw.Custom) { $silent = "$silent $($sw.Custom)".Trim() }
-    if ($effective -in 'inno', 'nullsoft', 'msi', 'wix', 'burn', 'exe' -and -not $silent) {
-        $spec.warning = 'No silent switch in manifest'
-    }
-    $spec.args = $silent
-    return $spec
-}
-
-# MSIX frameworks a fresh/offline Windows may lack, and the WinGet package that ships each one.
-$script:MsixFrameworkSources = @{
-    'Microsoft.VCLibs.140.00.UWPDesktop' = 'Microsoft.VCLibs.Desktop.14'
-    'Microsoft.VCLibs.140.00'            = 'Microsoft.VCLibs.14'
-    'Microsoft.UI.Xaml.2.8'              = 'Microsoft.UI.Xaml.2.8'
-}
-
-function Read-ZipXml($Zip, [string]$EntryName) {
-    $entry = $Zip.GetEntry($EntryName)
-    if (-not $entry) { return $null }
-    $r = [IO.StreamReader]::new($entry.Open())
-    try { return [xml]$r.ReadToEnd() } finally { $r.Dispose() }
-}
-
-function Get-MsixInfo([string]$Path) {
-    # @{ name; arch; frameworks = @(names) } of an .msix/.appx, or of a bundle's x64 (else x86, else first) app package.
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $zip = [IO.Compression.ZipFile]::OpenRead($Path)
-    try {
-        $x = Read-ZipXml $zip 'AppxManifest.xml'
-        if ($x) {
-            return @{ name = $x.Package.Identity.Name; arch = [string]$x.Package.Identity.ProcessorArchitecture
-                frameworks = @($x.Package.Dependencies.PackageDependency | Where-Object { $_ } | ForEach-Object { $_.Name }) }
-        }
-        $b = Read-ZipXml $zip 'AppxMetadata/AppxBundleManifest.xml'
-        if (-not $b) { return $null }
-        $apps = @($b.Bundle.Packages.Package | Where-Object { $_.Type -eq 'application' })
-        $pick = @($apps | Where-Object Architecture -eq 'x64') + @($apps | Where-Object Architecture -eq 'x86') + $apps | Select-Object -First 1
-        $tmp = Join-Path $env:TEMP ('ft_' + [guid]::NewGuid().ToString('N') + '.msix')
-        [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry($pick.FileName), $tmp, $true)
-        try { $inner = Get-MsixInfo $tmp } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
-        $inner.name = $b.Bundle.Identity.Name
-        return $inner
-    } finally { $zip.Dispose() }
-}
-
-function Get-MsixFrameworkFiles([string]$Name, [string]$Arch, [string]$CacheDir) {
-    # Downloads a framework once (official WinGet source) and returns its .appx/.msix files for $Arch (or neutral).
-    $id = $script:MsixFrameworkSources[$Name]
-    if (-not $id) { return @() }
-    $dir = Join-Path $CacheDir "$Name-$Arch"
-    if (-not (Test-Path (Join-Path $dir '.done'))) {
-        if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
-        $dl = Join-Path $dir 'download'; New-Item -ItemType Directory -Force $dl | Out-Null
-        & winget download --id $id --exact --source winget --architecture $Arch --download-directory $dl --skip-dependencies `
-            --accept-source-agreements --accept-package-agreements --disable-interactivity 2>&1 | Out-Null
-        foreach ($z in Get-ChildItem $dl -Filter *.zip -File) { Expand-Archive $z.FullName (Join-Path $dl $z.BaseName) -Force }
-        foreach ($f in Get-ChildItem $dl -Recurse -File | Where-Object Extension -in '.appx', '.msix') {
-            $i = Get-MsixInfo $f.FullName
-            if ($i -and $i.name -eq $Name -and $i.arch -in $Arch, 'neutral') { Copy-Item $f.FullName $dir }
-        }
-        Remove-Item $dl -Recurse -Force
-        if (Get-ChildItem $dir -File) { Set-Content (Join-Path $dir '.done') $id }
-    }
-    return @(Get-ChildItem $dir -File | Where-Object Extension -in '.appx', '.msix')
-}
-
-function Get-MsixIdentityName([string]$Path) {
-    # MSIX apps never appear under Uninstall; the UI finds them by package identity name (Get-AppxPackage).
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $zip = [IO.Compression.ZipFile]::OpenRead($Path)
-    try {
-        $entry = $zip.GetEntry('AppxManifest.xml')
-        if (-not $entry) { $entry = $zip.GetEntry('AppxMetadata/AppxBundleManifest.xml') }
-        if (-not $entry) { return $null }
-        $r = [IO.StreamReader]::new($entry.Open())
-        try { [xml]$x = $r.ReadToEnd() } finally { $r.Dispose() }
-        return $x.DocumentElement.Identity.Name
-    } finally { $zip.Dispose() }
-}
-
 function Get-ManifestDependencies([string]$YamlPath) {
-    # WinGet PackageDependencies (package-level and per-installer), e.g. VC++ / .NET runtimes, Git for TortoiseGit.
     if (-not (Test-Path -LiteralPath $YamlPath)) { return @() }
-    $m = Get-Content -Raw -LiteralPath $YamlPath | ConvertFrom-Yaml
-    $deps = @($m.Dependencies.PackageDependencies) + @($m.Installers | ForEach-Object { $_.Dependencies.PackageDependencies })
-    return @($deps | Where-Object { $_ } | ForEach-Object { $_.PackageIdentifier } | Select-Object -Unique)
-}
-
-function Get-DetectSpec($Manifest, [string]$Name) {
-    $inst = $Manifest.Installers | Select-Object -First 1
-    $names = [System.Collections.Generic.List[string]]::new()
-    $codes = [System.Collections.Generic.List[string]]::new()
-    foreach ($e in @($inst.AppsAndFeaturesEntries) + @($Manifest.AppsAndFeaturesEntries)) {
-        if ($e.DisplayName) { $names.Add($e.DisplayName) }
-        if ($e.ProductCode) { $codes.Add($e.ProductCode) }
-    }
-    if ($inst.ProductCode) { $codes.Add($inst.ProductCode) }
-    if ($names.Count -eq 0) { $names.Add($(if ($Manifest.PackageName) { $Manifest.PackageName } else { $Name })) }
-    [ordered]@{ displayNames = @($names | Select-Object -Unique); productCodes = @($codes | Select-Object -Unique) }
+    return @(Get-DependencyIds (Get-Content -Raw -LiteralPath $YamlPath | ConvertFrom-Yaml))
 }

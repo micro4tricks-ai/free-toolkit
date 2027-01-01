@@ -5,7 +5,7 @@
     2. catalog: 229+ programs, 14 pages, page counts, unique ids, every program reachable, readme numbers
     3. engine (under Windows PowerShell 5.1): version compare, name matching, installed detection, search
     4. disc folder: SHA256SUMS matches, every on-disc package has an install recipe with a silent switch
-    5. UI under Windows PowerShell 5.1: renders, dry-run install queue, integrity check
+    5. UI under Windows PowerShell 5.1: renders, dry-run install queue, integrity check; the small edition and a saved stick too
   Usage: ./tests/run-tests.ps1 [-Disc C:\FreeToolkit-build\disc-basic-personal]
 #>
 param([string]$Disc = 'C:\FreeToolkit-build\disc-basic-personal', [switch]$SkipUi)
@@ -214,6 +214,122 @@ $tmp = Join-Path $env:TEMP 'ft-search-test.ps1'; Set-Content $tmp $searchTest -E
 $found = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
 Check 'search finds free and paid names, also with a typo' { if ("$found" -ne 'OK') { throw "$found" } }
 
+# Saving to a USB stick, with WinGet replaced by a folder of made-up packages: what is kept, replaced, refused and noticed.
+$saveTest = @'
+. '__REPO__\app\Engine.ps1'
+$root = Join-Path $env:TEMP 'ft-save-test'; if (Test-Path $root) { Remove-Item $root -Recurse -Force }
+$disc = "$root\disc"; $stick = "$root\stick\FreeToolkit"
+New-Item -ItemType Directory -Force "$disc\app", "$disc\tools", "$disc\packages\Disc.Prog\portable", "$root\stick" | Out-Null
+foreach ($f in 'app\FreeToolkit.ps1', 'Start.cmd', 'tools\update-all.cmd', 'packages\Disc.Prog\setup.exe', 'packages\Disc.Prog\extra.7z', 'packages\Disc.Prog\portable\p.zip') { Set-Content "$disc\$f" $f }
+(Get-Item "$disc\packages\Disc.Prog\setup.exe").IsReadOnly = $true   # as on a real disc
+$script:ver = @{ 'A.Setup' = '1.10'; 'B.NoSwitch' = '1'; 'C.BadHash' = '1'; 'D.Needs' = '1'; 'E.Lib' = '1'; 'F.Needs' = '1' }; $script:downloads = @()
+function Get-FtWinget { 'winget' }
+function Get-FtWingetVersion($w, $id) { if ($id -eq $script:noNet) { throw 'no network' }; $script:ver[$id] }
+function Invoke-FtProcess([string]$File, [string]$Arguments, [string]$LogPath) {
+    if ($Arguments -notmatch 'download --id "([^"]+)".*--download-directory "([^"]+)"') { throw "unexpected: $Arguments" }
+    $id = $Matches[1]; $dir = $Matches[2]
+    if ($id -eq $script:noNet) { return 9 }
+    if ($Arguments -match '--scope machine') { return 5 }   # packages without a whole-PC setup: the next try must work
+    $script:downloads += $id
+    Set-Content "$dir\$id.exe" "$id $($script:ver[$id])"
+    $hash = (Get-FtSha256 "$dir\$id.exe").ToUpperInvariant(); if ($id -eq 'C.BadHash') { $hash = '0' * 64 }
+    $type = if ($id -eq 'B.NoSwitch') { 'exe' } else { 'inno' }
+    $deps = if ($id -in 'D.Needs', 'F.Needs') { "  Dependencies:`n    PackageDependencies:`n    - PackageIdentifier: E.Lib`n      MinimumVersion: 1.0`n    - PackageIdentifier: Not.InList`n" } else { '' }
+    $yaml = "# Created by a test`nPackageIdentifier: $id`nPackageVersion: $($script:ver[$id])`nIcons:`n- IconUrl: https://example.invalid/a.ico`nDescription: |-`n  two`n    lines: of text`n" +
+    "ShortDescription: `"caf\xE9 and a long\`n  \ line`"`nPackageName: 'It''s $id`n`n  second'`nReleaseNotes: {not: read}`nInstallers:`n- Architecture: x64`n  InstallerType: $type`n  InstallerSha256: $hash`n  InstallerSwitches:`n    Custom: /X=`"a b`" /Y`n" +
+    "  ExpectedReturnCodes:`n  - InstallerReturnCode: 1638`n    ReturnResponse: alreadyInstalled`n$deps  ProductCode: '{1234}'`nManifestType: merged`n"
+    if ($id -eq 'B.NoSwitch') { $yaml = $yaml -replace '(?m)^    Custom:.*\n', "    Upgrade: /u`n" }
+    [IO.File]::WriteAllText("$dir\$id.yaml", $yaml)
+    return 0
+}
+$n = 0
+$programs = @(foreach ($id in 'A.Setup', 'B.NoSwitch', 'C.BadHash', 'D.Needs', 'E.Lib', 'F.Needs') { @{ id = $id; safeId = $id; name = $id; order = $n++; onDisc = $false; source = @{ type = 'winget'; id = $id } } })
+$programs += @{ id = 'site'; safeId = 'site'; name = 'site'; order = 9; onDisc = $false; source = @{ type = 'url'; url = 'https://example.invalid' } }
+$programs += @{ id = 'Disc.Prog'; safeId = 'Disc.Prog'; name = 'Disc'; order = 10; onDisc = $true; version = '3'; source = @{ type = 'winget'; id = 'Disc.Prog' }; file = 'packages/Disc.Prog/setup.exe'; sha256 = Get-FtSha256 "$disc\packages\Disc.Prog\setup.exe"
+    install = @{ type = 'inno'; args = '/S'; extraFiles = @(@{ file = 'packages/Disc.Prog/extra.7z'; sha256 = Get-FtSha256 "$disc\packages\Disc.Prog\extra.7z" }) }
+    portable = @{ kind = 'zip'; file = 'packages/Disc.Prog/portable/p.zip'; sha256 = Get-FtSha256 "$disc\packages\Disc.Prog\portable\p.zip" } }
+$programs[0].handSet = @{ install = @{ noShortcut = $true }; detect = @{ displayNames = @('By hand') } }
+Write-FtCatalog @{ medium = 'disc'; name = 'x'; release = '2027-01'; pages = @(@{ id = 'p' }); profiles = @(); alternatives = @(); extensions = @(); programs = $programs } $disc
+$bad = @()
+function Save([string[]]$Ids, [scriptblock]$Stop) {
+    $script:downloads = @(); $script:res = @{}; $cat = Read-FtCatalog $disc
+    $sel = @(foreach ($i in $Ids) { $cat['programs'] | Where-Object { $_['id'] -eq $i } })
+    $script:end = Save-FtSelection $sel $cat $disc $stick $null $null { param($i, $r) $script:res[$sel[$i]['id']] = $r } $null $Stop
+    $script:now = @{}; foreach ($p in (Read-FtCatalog $stick)['programs']) { $script:now[$p['id']] = $p }
+}
+$t = Resolve-FtSaveTarget "$root\stick" $disc
+if ($t.path -ne $stick) { $bad += "target: $($t.path) $($t.error)" }
+Save @('A.Setup', 'B.NoSwitch', 'C.BadHash', 'D.Needs', 'site', 'Disc.Prog')
+$got = (@('A.Setup', 'B.NoSwitch', 'C.BadHash', 'D.Needs', 'site', 'Disc.Prog') | ForEach-Object { $script:res[$_].status }) -join ','
+if ($got -ne 'saved,failed,failed,saved,site,saved') { $bad += "results: $got $(@($script:res.Values | ForEach-Object { $_.message }) -join ' / ')" }
+if ($script:res['C.BadHash'].message -notmatch 'SHA256 mismatch') { $bad += 'a wrong hash must be named' }
+if (@($script:res['D.Needs'].with) -join ',' -ne 'E.Lib' -or -not $now['E.Lib']['onDisc']) { $bad += 'what a program needs must be saved with it' }
+$a = $now['A.Setup']
+if ($a['version'] -ne '1.10' -or $a['install']['args'] -ne '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /X="a b" /Y' -or -not $a['install']['noShortcut'] -or $a['detect']['displayNames'][0] -ne 'By hand' -or $a['install']['alreadyInstalledCodes'][0] -ne 1638) { $bad += "recipe: $(ConvertTo-Json $a -Compress -Depth 5)" }
+if ($now['D.Needs']['detect']['displayNames'][0] -ne "It's D.Needs`nsecond" -or $now['D.Needs']['detect']['productCodes'][0] -ne '{1234}') { $bad += "quoted text: $($now['D.Needs']['detect']['displayNames'][0])" }
+if (@((Read-FtCatalog $stick)['programs']).Count -ne 8 -or (Read-FtCatalog $stick)['medium'] -ne 'usb') { $bad += 'the stick needs the whole list' }
+foreach ($id in 'B.NoSwitch', 'C.BadHash', 'site') { if ($now[$id]['onDisc']) { $bad += "$id is not on the stick" } }
+if (@(Get-ChildItem "$stick\packages" -Directory).Count -ne 4) { $bad += "folders: $(@(Get-ChildItem "$stick\packages" -Directory).Name -join ',')" }
+if (-not (Test-FtCanRun $now['Disc.Prog']) -or -not (Test-FtSaved $now['Disc.Prog'] $stick) -or -not (Test-Path (Join-Path $stick $now['Disc.Prog']['install']['extraFiles'][0]['file']))) { $bad += 'a program from the disc must come with its other files' }
+$v = Test-FtDisc $stick; if ($v.ok -ne $v.total -or $v.total -lt 9) { $bad += "sums: $($v.ok) of $($v.total)" }
+foreach ($p in $now.Values) { if ($p['onDisc']) { $r = Install-FtProgram $p $stick $null -DryRun; if ($r.status -ne 'ok') { $bad += "$($p['id']) cannot be installed from the stick: $($r.message)" } } }
+# Again: nothing new to fetch. Then a newer version: the old folder goes, and programs that were not chosen stay.
+Save @('A.Setup', 'Disc.Prog'); if ($script:res['A.Setup'].status -ne 'kept' -or $script:res['Disc.Prog'].status -ne 'kept' -or $script:downloads) { $bad += 'what is there must not be fetched again' }
+$script:ver['A.Setup'] = '1.11'
+Save @('A.Setup', 'D.Needs') { @($script:res.Keys).Count -ge 1 }
+if (-not $script:end.stopped -or $now['A.Setup']['version'] -ne '1.11' -or -not $now['D.Needs']['onDisc'] -or -not $now['Disc.Prog']['onDisc']) { $bad += 'stopping must keep what is there' }
+if (@(Get-ChildItem "$stick\packages" -Directory -Filter 'A.Setup-*').Count -ne 1) { $bad += 'the older version must be removed' }
+# A failed update keeps the version that was there.
+$script:ver['A.Setup'] = '1.12'; $real = ${function:Get-FtDownload}; function Get-FtDownload { throw 'no network' }
+Save @('A.Setup'); if ($script:res['A.Setup'].status -ne 'failed' -or $now['A.Setup']['version'] -ne '1.11' -or -not (Test-FtSaved $now['A.Setup'] $stick)) { $bad += 'a failed update must leave the old version' }
+${function:Get-FtDownload} = $real; $script:ver['A.Setup'] = '1.11'
+# A damaged file is noticed, and its real hash stays in the list so that the later check finds it too.
+Set-Content (Join-Path $stick $now['E.Lib']['file']) 'damaged'
+Save @('A.Setup'); if (@($script:end.damaged).Count -ne 1 -or @((Test-FtDisc $stick).bad).Count -ne 1) { $bad += 'a damaged file must be reported' }
+# Saving it again repairs it, also as something another program needs.
+Save @('D.Needs'); if ($script:res['D.Needs'].status -ne 'kept' -or @($script:end.damaged).Count -or $script:downloads -notcontains 'E.Lib' -or @((Test-FtDisc $stick).bad).Count) { $bad += 'saving again must repair a damaged file' }
+# Every program that needs the one that failed says so, also when that one was chosen too.
+$f = Join-Path $stick $now['E.Lib']['file']; Remove-Item $f; $script:noNet = 'E.Lib'
+Save @('D.Needs', 'F.Needs'); if ($script:res['D.Needs'].status -ne 'partial' -or $script:res['F.Needs'].status -ne 'partial') { $bad += "both lack E.Lib: $($script:res['D.Needs'].status), $($script:res['F.Needs'].status)" }
+Save @('E.Lib', 'F.Needs'); if ($script:res['E.Lib'].status -ne 'failed' -or $script:res['F.Needs'].status -ne 'partial') { $bad += "chosen and failed: $($script:res['F.Needs'].status)" }
+$script:noNet = ''; Save @('F.Needs'); if ($script:res['F.Needs'].status -ne 'kept' -or -not (Test-FtSaved $now['E.Lib'] $stick -Intact)) { $bad += 'the missing one comes with the next save' }
+# An older disc does not replace what is newer on the stick.
+$sc = Read-FtCatalog $stick; foreach ($p in $sc['programs']) { if ($p['id'] -eq 'Disc.Prog') { $p['version'] = '4'; $p['sha256'] = (Get-FtSha256 "$disc\Start.cmd"); Copy-Item "$disc\Start.cmd" (Join-Path $stick $p['file']) -Force } }; Write-FtCatalog $sc $stick
+Save @('Disc.Prog'); if ($script:res['Disc.Prog'].status -ne 'kept' -or $now['Disc.Prog']['version'] -ne '4') { $bad += "a newer version must stay: $($script:res['Disc.Prog'].status) $($now['Disc.Prog']['version'])" }
+# Cut off half way: the folder is still known as ours, and the check does not call it intact.
+Remove-Item "$stick\SHA256SUMS.txt"; $v = Test-FtDisc $stick; if (@($v.missing).Count -ne 1 -or $v.ok -lt 5) { $bad += "without the list: $($v.ok) fine, missing $($v.missing -join ',')" }
+$real = ${function:Copy-FtChecked}; function Copy-FtChecked { throw 'stick pulled out' }
+$t2 = (Resolve-FtSaveTarget "$root\cut" $disc).path; try { [void](Save-FtSelection @() (Read-FtCatalog $disc) $disc $t2) } catch { }
+${function:Copy-FtChecked} = $real
+if ((Resolve-FtSaveTarget "$root\cut" $disc).path -ne $t2) { $bad += 'a save that was cut off must be possible again' }
+New-Item -ItemType Directory -Force "$root\other\FreeToolkit" | Out-Null; Set-Content "$root\other\FreeToolkit\mine.txt" 'x'
+if ((Resolve-FtSaveTarget "$root\other" $disc).error -ne 'taken') { $bad += 'a folder of someone else must be left alone' }
+if ((Resolve-FtSaveTarget "$disc\app" $disc).error -ne 'inside') { $bad += 'not inside the toolkit itself' }
+if ((Resolve-FtSaveTarget $stick $disc).path -ne $stick) { $bad += 'choosing the saved folder itself is fine' }
+foreach ($y in "A: &x 1", "A: {b: 1}", "A: >-`n  x", "A: 'x", "A:`n  B: 1`n C: 2", "A`n", "A: `"\q`"") { try { [void](ConvertFrom-FtYamlBlock ($y -split "`n")); $bad += "must be refused: $y" } catch { } }
+Remove-Item $root -Recurse -Force
+if ($bad) { $bad -join '; ' } else { 'OK' }
+'@ -replace '__REPO__', $Repo
+$tmp = Join-Path $env:TEMP 'ft-save-test.ps1'; Set-Content $tmp $saveTest -Encoding utf8BOM
+$saved = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
+Check 'saving to a USB stick: new, kept, replaced, refused, damaged' { if ("$saved" -ne 'OK') { throw "$saved" } }
+
+# The small edition: a zip with the window and the list, no programs, and nothing that gets old (versions).
+$onlineRoot = Join-Path $env:TEMP 'ft-online-build'
+$small = "$onlineRoot\online\FreeToolkit"
+Check 'the small edition builds, without downloads' {
+    if (Test-Path $onlineRoot) { Remove-Item $onlineRoot -Recurse -Force }
+    $log = & pwsh -NoProfile -File "$Repo\build.ps1" -Edition online -BuildRoot $onlineRoot 2>&1 | Out-String
+    $zip = Get-ChildItem "$onlineRoot\out\*.zip"
+    if (@($zip).Count -ne 1) { throw $log }
+    $sc = Get-Content -Raw "$small\catalog.json" | ConvertFrom-Json -AsHashtable
+    $bad = @(if ($sc.medium -ne 'online') { 'medium' }; if ($sc.programs.Count -ne $c.programs.Count) { 'programs missing' }; if ($sc.programs | Where-Object { $_.version -or $_.onDisc }) { 'versions or files listed' }; if (@($sc.programs | Where-Object id -eq 'Apache.NetBeans').requires -notcontains 'EclipseAdoptium.Temurin.21.JDK') { 'NetBeans does not ask for Java' }
+        if (Get-ChildItem $small -Recurse -Include Start.exe, autorun.inf, packages) { 'parts of the disc inside' }; if ($zip.Length -gt 3MB) { "$($zip.Length) bytes" })
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::OpenRead($zip.FullName); try { if ($z.Entries.FullName -replace '\\', '/' -notcontains 'FreeToolkit/Start.cmd') { $bad += 'no FreeToolkit/Start.cmd in the zip' } } finally { $z.Dispose() }
+    if ($bad) { throw ($bad -join ', ') }
+}
+
 if (Test-Path $Disc) {
     Write-Host "4. Disc folder $Disc"
     $dc = Get-Content -Raw "$Disc\catalog.json" | ConvertFrom-Json -AsHashtable
@@ -253,10 +369,15 @@ if ($out) { $out -join '; ' } else { 'OK' }
                 @{ n = 'search'; a = @('-Search', 'photoshop') }, @{ n = 'portable'; a = @('-Page', 'portable') }, @{ n = 'install'; a = @('-SelectProfile', 'newpc', '-DryRun', '-ShowOverlay', 'install') },
                 @{ n = 'details'; a = @('-ShowOverlay', 'details') }, @{ n = 'wizard'; a = @('-ShowOverlay', 'wizard2') }, @{ n = 'wizard-apply'; a = @('-ShowOverlay', 'wizardapply') },
                 @{ n = 'favorites'; a = @('-ShowOverlay', 'favorites') }, @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') },
-                @{ n = 'note-only'; a = @('-Search', 'kaspersky') }, @{ n = 'alternatives'; a = @('-Page', 'alternatives') })) {
+                @{ n = 'note-only'; a = @('-Search', 'kaspersky') }, @{ n = 'alternatives'; a = @('-Page', 'alternatives') },
+                @{ n = 'small'; root = $small; a = @() }, @{ n = 'small-wizard'; root = $small; a = @('-Lang', 'en', '-ShowOverlay', 'wizardapply') }, @{ n = 'small-site-only'; root = $small; a = @('-Search', 'davinci', '-ShowOverlay', 'details') },
+                # RustDesk is not in WinGet: this makes a stick without downloading anything.
+                @{ n = 'save'; root = $small; a = @('-Search', 'rustdesk', '-ShowOverlay', 'save', '-SaveTo', $onlineRoot) }, @{ n = 'stick'; root = "$onlineRoot\FreeToolkit"; a = @() },
+                # Into the folder it runs from, which makes that one a stick: last, because it changes $small.
+                @{ n = 'save-here'; root = $small; a = @('-Search', 'rustdesk', '-ShowOverlay', 'save', '-SaveTo', "$onlineRoot\online") })) {
             Check "UI $($case.n)" {
                 $png = Join-Path $shots "$($case.n).png"; Remove-Item $png -ErrorAction SilentlyContinue
-                $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "$Disc\app\FreeToolkit.ps1", '-Screenshot', $png) + $case.a
+                $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "$(if ($case.root) { $case.root } else { $Disc })\app\FreeToolkit.ps1", '-Screenshot', $png) + $case.a
                 $p = Start-Process powershell.exe -ArgumentList $args2 -PassThru -NoNewWindow -RedirectStandardError "$shots\err.txt"
                 if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'timeout' }
                 $err = Get-Content "$shots\err.txt" -Raw; if ($err) { throw $err }

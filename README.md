@@ -68,6 +68,12 @@ The full disc is about 50 GB. Building it needs about 110 GB of free space for t
 
 Without this option you get the personal edition, which is for your own PCs only. In both editions, programs that are not on the disc still appear in the window. Most are downloaded through WinGet when you install them; for a few, such as DaVinci Resolve, the window opens the official page instead.
 
+### Only need a few programs?
+
+The **small edition** is the same window without the disc: a zip of less than 1 MB with no programs in it. Make it with `pwsh ./build.ps1 -Edition online`. Extract the whole zip on any PC that has WinGet and internet, run `Start.cmd`, pick programs and press **Install selected**. WinGet downloads each one and checks its hash. Five programs that are not in WinGet open their own page instead.
+
+**For a PC without internet**, pick programs and press **Save to a USB stick**. The stick gets this window, the programs you picked and what they need, such as Visual C++ or Java, and then installs them offline. Save to the same stick again later and only what changed is downloaded. The button is on the disc too, for taking part of it along. What you save is for your own PCs: some licenses do not allow passing the files on. Every file is checked as it is written, and **Check the files** finds damage later. It cannot tell you that someone changed the stick on purpose, so do not install from one that was in a PC you do not trust.
+
 ### What the window can do
 
 <table>
@@ -117,6 +123,7 @@ It also has favorites, a details panel for every program, a check of free space 
 | Choose where the ISO goes | add `-IsoPath D:\FreeToolkit.iso` |
 | Keep the downloads on another NTFS drive | add `-BuildRoot E:\FreeToolkit-build` to `build.ps1`, and to `fetch-drivers.ps1` and `export-kit.ps1` when you use them |
 | Leave the drivers out | add `-NoDrivers` |
+| Make the small edition, a zip with no programs in it | `pwsh ./build.ps1 -Edition online` |
 | Add, remove or check programs in a window | double-click `Free Toolkit Manager.cmd` |
 | Copy the toolkit and its downloads to a USB drive | `pwsh ./tools/export-kit.ps1 -To D:\FreeToolkit-Kit` |
 | Rebuild the full personal disc automatically every four weeks | `pwsh ./tools/register-monthly-update.ps1` (add `-Profile basic` for the small personal disc) |
@@ -131,7 +138,7 @@ See also: [how to add a program to the disc](docs/add-programs.md).
 | Folder | Contents |
 |---|---|
 | `catalog/` | The program list, descriptions, replacements for paid programs, and browser add-ons |
-| `app/` | The window (WPF on Windows PowerShell 5.1) and the installation engine |
+| `app/` | The window (WPF on Windows PowerShell 5.1), the installation engine, and saving to a USB stick |
 | `build.ps1`, `lib/` | Downloading, checking, putting the disc together and writing the ISO |
 | `launcher/`, `disc-static/` | `Start.exe`, `Start.cmd` and the other files at the top of the disc |
 | `tools/`, `tests/` | The program manager, drivers, test tools and the project's tests |
@@ -211,6 +218,12 @@ pwsh ./build.ps1 -Profile basic
 
 ومن دون هذا الخيار تحصل على النسخة الشخصية، وهي لأجهزتك أنت فقط. وفي النسختين تظهر البرامج غير الموجودة على الأسطوانة في الواجهة أيضًا، ويُنزَّل معظمها عبر WinGet عند تثبيتها. وبعضها، مثل DaVinci Resolve، تفتح الواجهة صفحته الرسمية بدلًا من تنزيله.
 
+### هل تحتاج إلى برامج قليلة فقط؟
+
+**النسخة الصغيرة** هي الواجهة نفسها دون الأسطوانة: ملف zip أصغر من ميغابايت واحد، وليس فيه أي برنامج. اصنعه بالأمر `pwsh ./build.ps1 -Edition online`. فُكّ ضغط الملف كله على أي جهاز فيه WinGet وإنترنت، وشغّل `Start.cmd`، ثم حدّد البرامج واضغط **تثبيت المحدد**. ينزّل WinGet كل برنامج ويتحقق من بصمته. أما البرامج الخمسة غير الموجودة في WinGet فتُفتح صفحاتها.
+
+**ولجهاز بلا إنترنت** حدّد البرامج واضغط **حفظ على فلاشة**. تُحفظ على ذاكرة USB هذه الواجهة والبرامج التي حدّدتها وما تحتاج إليه، مثل Visual C++&lrm; أو Java، ثم تُثبَّت منها دون إنترنت. وإذا حفظت على الذاكرة نفسها لاحقًا فلا يُنزَّل إلا ما تغيّر. والزر موجود في الأسطوانة أيضًا، لتأخذ منها جزءًا معك. وما تحفظه لأجهزتك أنت، لأن بعض الرخص لا تسمح بتوزيع الملفات. يُتحقَّق من كل ملف عند كتابته، ويكشف زر **التحقق من سلامة الملفات** ما يتلف بعد ذلك. لكنه لا يكشف تعديلًا متعمدًا، فلا تثبّت من ذاكرة مرّت على جهاز لا تثق به.
+
 ### ماذا تقدّم الواجهة؟
 
 <table>
@@ -262,6 +275,7 @@ pwsh ./build.ps1 -Profile basic
 | اختيار مكان ملف ISO | أضف <code dir="ltr">-IsoPath D:\FreeToolkit.iso</code> |
 | حفظ البرامج المنزَّلة على قرص NTFS آخر | أضف <code dir="ltr">-BuildRoot E:\FreeToolkit-build</code> إلى `build.ps1`، وكذلك إلى `fetch-drivers.ps1` و `export-kit.ps1` عند استخدامهما |
 | الاستغناء عن التعريفات | أضف <code dir="ltr">-NoDrivers</code> |
+| صنع النسخة الصغيرة، وهي ملف zip بلا برامج | `pwsh ./build.ps1 -Edition online` |
 | إضافة البرامج أو حذفها أو فحصها من نافذة | انقر `Free Toolkit Manager.cmd` نقرًا مزدوجًا |
 | نسخ الأداة وما نزّلته إلى ذاكرة USB | `pwsh ./tools/export-kit.ps1 -To D:\FreeToolkit-Kit` |
 | إعادة بناء الأسطوانة الكاملة الشخصية تلقائيًا كل أربعة أسابيع | `pwsh ./tools/register-monthly-update.ps1` (وللأسطوانة الصغيرة الشخصية أضف <code dir="ltr">-Profile basic</code>) |

@@ -6,11 +6,15 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 
 ## 2027-01-01
 
+- New: a small edition, `./build.ps1 -Edition online`. It is a zip of less than 1 MB with the window and the list, and it downloads what you pick through WinGet.
+- New: **Save to a USB stick**, on the disc too. It saves the programs you pick, what they need and the window itself, to install on a PC without internet. Saving again fetches only what changed.
 - Fixed: about twenty portable programs, such as Rufus, Ventoy, FFmpeg and yt-dlp, could no longer be installed when they are not on the disc. Since its version of December 8, 2026, WinGet refuses them in an administrator window unless it is asked to install them for the whole PC; the window now does that, and adds a Start menu shortcut for them.
 - Fixed: Windows App Runtime was copied to the PC but not installed, from the disc too, because WinGet lists its setup as a portable program.
 - Qalculate!, Synfig Studio and Scratch are installed through WinGet when they are not on the disc. Before, only their page was opened.
 - 68 more paid programs in the list of replacements, 126 in all. Where the replacement falls short, or there is no honest one, a note says so, on the page and in the search results. The rows for AutoCAD and Photoshop have such a note too.
 - The search knows other spellings and what people type instead of a name, and a paid program it knows no longer brings unrelated programs (Visio in Arabic found FFmpeg).
+- Fixed: a disc program added to the PATH of Windows rewrote entries such as `%SystemRoot%` as plain paths. They stay as they were.
+- When there is no internet, programs that are not on the disc are marked as needing it and stay selected. Before, the window said it had opened their page.
 - Twelve more programs are left out of a `-Edition public` disc. This time the terms of the ready-made builds were read, not only the license of the source code, and these publishers forbid passing the setup file on or do not clearly allow it: Bruno, draw.io, Duplicati, GitHub Desktop, Logseq, Nextcloud Desktop, PowerShell 7, PowerToys, Signal, Thorium, Windows Subsystem for Linux and Zed.
 - EarTrumpet, TranslucentTB and Windows Terminal are left out of it too, because Microsoft packages that may not be passed on would come with them. The personal disc still has all fifteen.
 - Bruno, Duplicati, Thorium and Windows Subsystem for Linux are marked "Free" instead of "Open source": their official builds contain closed parts.
@@ -20,11 +24,15 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 
 <div dir="rtl">
 
+- جديد: نسخة صغيرة تُصنع بالأمر <code dir="ltr">./build.ps1 -Edition online</code>. هي ملف zip أصغر من ميغابايت واحد فيه الواجهة والقائمة، وتنزّل ما تختاره عبر WinGet.
+- جديد: **حفظ على فلاشة**، وهو في الأسطوانة أيضًا. يحفظ البرامج التي تختارها وما تحتاج إليه والواجهة نفسها، لتثبّتها على جهاز بلا إنترنت. وإذا حفظت مرة أخرى فلا يُنزَّل إلا ما تغيّر.
 - إصلاح: تعذّر تثبيت نحو عشرين برنامجًا محمولًا، مثل Rufus و Ventoy و FFmpeg و yt-dlp، إذا لم تكن على الأسطوانة. فمنذ إصدار 8 ديسمبر 2026 يرفضها WinGet في نافذة المسؤول إلا إذا طُلب تثبيتها للجهاز كله. صارت الواجهة تطلب ذلك، وتضيف لها اختصارًا في قائمة ابدأ.
 - إصلاح: كان Windows App Runtime يُنسخ إلى الجهاز ولا يُثبَّت، حتى من الأسطوانة، لأن WinGet يصف ملف تثبيته بأنه برنامج محمول.
 - يُثبَّت Qalculate!‎ و Synfig Studio و Scratch عبر WinGet إذا لم تكن على الأسطوانة، وكانت الواجهة تفتح صفحاتها فقط.
 - أُضيف 68 برنامجًا مدفوعًا إلى قائمة البدائل فصارت 126. وحين يكون البديل ناقصًا أو لا يوجد بديل يصح الاعتماد عليه تظهر ملاحظة صريحة، في الصفحة وفي نتائج البحث. ولبرنامجي AutoCAD و Photoshop ملاحظة كذلك.
 - يعرف البحث طرق كتابة أخرى للأسماء وما يكتبه الناس بدلًا منها، ولا يعرض برامج لا علاقة لها بالبرنامج المدفوع الذي يعرفه (كان البحث عن «فيزيو» يعرض FFmpeg).
+- إصلاح: كانت إضافة برنامج من الأسطوانة إلى متغيّر PATH في ويندوز تحوّل مداخل مثل <code dir="ltr">%SystemRoot%</code> إلى مسارات ثابتة. صارت تبقى كما هي.
+- عند انقطاع الإنترنت تظهر البرامج غير الموجودة على الأسطوانة بعلامة «يحتاج إلى الإنترنت» وتبقى محددة، وكانت الواجهة تقول إنها فتحت صفحاتها.
 - لم تعد أسطوانة التوزيع (<code dir="ltr">-Edition public</code>) تضم اثني عشر برنامجًا آخر. قُرئت هذه المرة شروط النسخ الجاهزة نفسها، لا رخصة الكود وحدها، وناشرو هذه البرامج يمنعون توزيع ملف التثبيت أو لا يسمحون به بوضوح: Bruno و draw.io و Duplicati و GitHub Desktop و Logseq و Nextcloud Desktop و PowerShell 7 و PowerToys و Signal و Thorium و Windows Subsystem for Linux و Zed.
 - ولا تضم أيضًا EarTrumpet و TranslucentTB و Windows Terminal، لأنها كانت ستجلب معها حزمًا من Microsoft لا يجوز توزيعها. وتبقى البرامج الخمسة عشر كلها على الأسطوانة الشخصية.
 - صارت علامة Bruno و Duplicati و Thorium و Windows Subsystem for Linux «مجاني» بدلًا من «مفتوح المصدر»، لأن في نسخها الرسمية أجزاء مغلقة.
