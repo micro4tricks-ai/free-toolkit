@@ -9,6 +9,7 @@ $ErrorActionPreference = 'Stop'
 $recipe = Join-Path (Split-Path $PSScriptRoot -Parent) 'app\Recipe.ps1'
 . $recipe
 Import-Module powershell-yaml
+. (Join-Path (Split-Path $PSScriptRoot -Parent) 'lib\Build.Helpers.ps1')
 $work = Join-Path $env:TEMP ('ft-manifests-' + $PID); New-Item -ItemType Directory $work | Out-Null
 $files = @(Get-ChildItem -LiteralPath $Folder -Recurse -Filter *.yaml -File)
 Set-Content "$work\list.txt" $files.FullName -Encoding utf8BOM
@@ -34,7 +35,7 @@ function Sort-Keys($v) {
 $bad = 0; $types = @{}
 for ($i = 0; $i -lt $files.Count; $i++) {
     $m = [IO.File]::ReadAllText($files[$i].FullName) | ConvertFrom-Yaml
-    $want = [ordered]@{ version = [string]$m.PackageVersion; name = [string]$m.PackageName; url = [string]$m.PackageUrl; hash = [string]@($m.Installers)[0].InstallerSha256; about = [string]$m.ShortDescription
+    $want = [ordered]@{ version = Get-ManifestVersion $files[$i].FullName; name = [string]$m.PackageName; url = [string]$m.PackageUrl; hash = [string]@($m.Installers)[0].InstallerSha256; about = [string]$m.ShortDescription
         install = Get-InstallSpec $m 'x'; detect = Get-DetectSpec $m 'x'; deps = @(Get-DependencyIds $m) }
     $a = Flat $want; $b = Flat (Get-Content -Raw "$work\$i.json" | ConvertFrom-Json -AsHashtable)
     $types["$($want.install.type)$(if ($want.install.nestedType) { '/' + $want.install.nestedType })"]++

@@ -57,10 +57,10 @@ On the PC you want to set up:
 | Profile | Pages | Programs on the disc | Of these, you may share |
 |---|---|---:|---:|
 | `basic` | Essentials | 24 | 13 |
-| `student` | Essentials, Office, Education | 74 | 53 |
-| `design` | Essentials, Designers, Audio and video | 77 | 55 |
+| `student` | Essentials, Office, Education | 77 | 55 |
+| `design` | Essentials, Designers, Audio and video | 78 | 55 |
 | `dev` | Essentials, Developers | 101 | 63 |
-| `full` (default) | All 14 pages | 278 | 191 |
+| `full` (default) | All 14 pages | 285 | 195 |
 
 The full disc is about 50 GB. Building it needs about 110 GB of free space for the downloads and the ISO together.
 
@@ -112,7 +112,7 @@ It also has favorites, a details panel for every program, cards or a compact lis
 | Silent installation in Windows Sandbox, no network | 223 installed. MySQL failed because the sandbox has no VBScript. Four were left out: two ask questions, one needs the internet, and Docker Desktop cannot run in a sandbox. |
 | VirusTotal, 256 files | 209 clean, 30 flagged by one or two engines, 5 flagged by three or more (one of them is `Start.exe`), 12 too large to upload. |
 
-50 programs were added after these tests: one later the same day and 49 two days later. They passed the hash checks, but these two results do not cover them. Full results: [installation](docs/reports/sandbox-test-2026-10.md), [VirusTotal](docs/reports/virustotal-2026-10.md).
+58 programs were added after these tests: 50 in the same week and eight in January 2027. They passed the hash checks, but these two results do not cover them. Full results: [installation](docs/reports/sandbox-test-2026-10.md), [VirusTotal](docs/reports/virustotal-2026-10.md).
 
 ### Commands
 
@@ -207,10 +207,10 @@ pwsh ./build.ps1 -Profile basic
 | الاسم في الأمر | الصفحات | البرامج على الأسطوانة | ما يجوز توزيعه منها |
 |---|---|---:|---:|
 | `basic` | الأساسيات | 24 | 13 |
-| `student` | الأساسيات والمكتب والتعليم | 74 | 53 |
-| `design` | الأساسيات والتصميم والصوت والفيديو | 77 | 55 |
+| `student` | الأساسيات والمكتب والتعليم | 77 | 55 |
+| `design` | الأساسيات والتصميم والصوت والفيديو | 78 | 55 |
 | `dev` | الأساسيات والبرمجة | 101 | 63 |
-| `full` (الافتراضي) | الصفحات كلها | 278 | 191 |
+| `full` (الافتراضي) | الصفحات كلها | 285 | 195 |
 
 حجم الأسطوانة الكاملة نحو 50 غيغابايت، ويحتاج بناؤها إلى نحو 110 غيغابايت من المساحة الفارغة للبرامج المنزَّلة وملف ISO معًا.
 
@@ -264,7 +264,7 @@ pwsh ./build.ps1 -Profile basic
 | تثبيت صامت داخل Windows Sandbox دون شبكة | ثُبّت 223 برنامجًا. فشل MySQL لأن بيئة الاختبار لا تضم VBScript. واستُثنيت أربعة برامج: اثنان يطرحان أسئلة، وواحد يحتاج إلى الإنترنت، و Docker Desktop لا يعمل داخل بيئة الاختبار. |
 | فحص 256 ملفًا على VirusTotal | 209 ملفات سليمة، و30 ملفًا حذّر منها محرك أو محركان، و5 ملفات حذّرت منها ثلاثة محركات أو أكثر (أحد هذه الملفات `Start.exe`)، و12 ملفًا أكبر من الحد المسموح برفعه. |
 
-أُضيف 50 برنامجًا بعد ذلك: واحد في اليوم نفسه، و49 بعد يومين. اجتازت هذه البرامج مطابقة البصمات، لكنها لم تدخل في نتائج هذين الاختبارين. النتائج الكاملة: [التثبيت](docs/reports/sandbox-test-2026-10.md)، و[VirusTotal](docs/reports/virustotal-2026-10.md).
+أُضيف 58 برنامجًا بعد ذلك: 50 في الأسبوع نفسه، و8 في يناير 2027. اجتازت هذه البرامج مطابقة البصمات، لكنها لم تدخل في نتائج هذين الاختبارين. النتائج الكاملة: [التثبيت](docs/reports/sandbox-test-2026-10.md)، و[VirusTotal](docs/reports/virustotal-2026-10.md).
 
 ### الأوامر
 

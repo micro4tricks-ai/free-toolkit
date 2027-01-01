@@ -65,6 +65,14 @@ Check 'add-program helpers (asset pattern, portable kind, repo detection)' {
     (Get-GitHubRepoFromText @('https://www.videolan.org', 'https://github.com/obsproject/obs-studio/releases')) -eq 'obsproject/obs-studio' -and
     @((Get-Content -Raw "$Repo\catalog\catalog.json" | ConvertFrom-Json).programs | Where-Object { $_.portable -and -not $_.portable.resolver }).Count -eq 0
 }
+Check 'versions are read as text: 2.0 is not 2, 3.10 is not 3.1' {
+    . "$Repo\lib\Build.Helpers.ps1"
+    $f = Join-Path ([IO.Path]::GetTempPath()) "ft-ver-$PID.yaml"
+    try {
+        $got = foreach ($v in '2.0', "'3.10'", '"1.5.0"', '26.12 # note') { Set-Content -LiteralPath $f "PackageIdentifier: A.B`nPackageVersion: $v`nManifestVersion: 1.28.0"; Get-ManifestVersion $f }
+        ($got -join '|') -eq '2.0|3.10|1.5.0|26.12'
+    } finally { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue }
+}
 Check 'removing a program takes its logo too' {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) "ft-rm-$PID"
     try {

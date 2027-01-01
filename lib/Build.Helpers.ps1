@@ -87,7 +87,9 @@ function Resolve-DirectSource($Source) {
     $h = @{ 'User-Agent' = 'FreeToolkit-Builder' }
     switch ($Source.resolver) {
         'github' {
-            $rel = if ($Source.tagPrefix) {
+            $rel = if ($Source.tag) {   # one fixed release, when a newer one is worse for an offline PC (the catalog's note says why)
+                Invoke-RestMethod "https://api.github.com/repos/$($Source.repo)/releases/tags/$($Source.tag)" -Headers $h
+            } elseif ($Source.tagPrefix) {
                 # Monorepos (bitwarden/clients) publish several apps; take the newest release of the one we want.
                 $all = Invoke-RestMethod "https://api.github.com/repos/$($Source.repo)/releases?per_page=50" -Headers $h   # one array object: enumerate it below
                 $all | Where-Object { -not $_.prerelease -and -not $_.draft -and $_.tag_name.StartsWith($Source.tagPrefix) } | Select-Object -First 1
@@ -144,6 +146,13 @@ function Resolve-DirectSource($Source) {
         }
         default { return $null }   # manual: shown on the disc as a link to the official page
     }
+}
+
+function Get-ManifestVersion([string]$YamlPath) {
+    # Read as text: a YAML reader makes the number 2 of version 2.0, and 3.1 of 3.10.
+    $m = [regex]::Match([IO.File]::ReadAllText($YamlPath), '(?m)^PackageVersion:[ \t]*(?<q>[''"]?)(?<v>[^''"\r\n#]+)')
+    if (-not $m.Success) { throw "No PackageVersion in $YamlPath" }
+    $m.Groups['v'].Value.Trim()
 }
 
 function Get-ManifestDependencies([string]$YamlPath) {

@@ -104,7 +104,7 @@ if (-not $SkipDownload) {
                 $inst = $m.Installers | Select-Object -First 1
                 $install = Get-InstallSpec $m $dl.file
                 $entry = [ordered]@{
-                    id = $p.id; version = "$($m.PackageVersion)"; file = [IO.Path]::GetFileName($dl.file)
+                    id = $p.id; version = Get-ManifestVersion $dl.yaml; file = [IO.Path]::GetFileName($dl.file)
                     manifestFile = 'manifest.yaml'; install = $install; detect = Get-DetectSpec $m $p.name
                     descriptionEn = $m.ShortDescription; publisher = $m.Publisher; homepage = $(if ($m.PackageUrl) { $m.PackageUrl } else { $m.PublisherUrl })
                     licenseUrl = $m.LicenseUrl; sourceUrl = $inst.InstallerUrl; scope = $inst.Scope; architecture = $inst.Architecture

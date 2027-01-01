@@ -414,12 +414,16 @@
       ],
       "source": {
         "type": "winget",
-        "id": "Mozilla.Firefox"
+        "id": "Mozilla.Firefox.ar"
       },
       "specVersion": "157.0.1",
       "suggested": false,
       "redistributable": true,
-      "order": 6
+      "order": 6,
+      "notes": {
+        "en": "Its menus are in Arabic. To change them: Settings, General, Language.",
+        "ar": "قوائمه بالعربية، ويمكن تغييرها من الإعدادات ثم «عام» ثم «اللغة»."
+      }
     },
     {
       "id": "KeePassXCTeam.KeePassXC",
@@ -1206,7 +1210,11 @@
       "specVersion": "2.3.10",
       "suggested": false,
       "redistributable": true,
-      "order": 39
+      "order": 39,
+      "notes": {
+        "en": "Open it once with internet: it downloads the board files it needs to compile.",
+        "ar": "افتحه مرة واحدة والجهاز متصل بالإنترنت لينزّل ملفات اللوحات، فلا يُترجم الكود من دونها."
+      }
     },
     {
       "id": "Audacity.Audacity",
@@ -6738,6 +6746,212 @@
       "order": 279.0,
       "addedBy": "add-program",
       "addedAt": "2026-10-13T03:28:33"
+    },
+    {
+      "id": "Manager.io",
+      "name": "Manager.io",
+      "description": {
+        "ar": "محاسبة وفواتير ومخزون لمنشأة صغيرة، بواجهة عربية",
+        "en": "Accounting, invoices and stock for a small business on one PC"
+      },
+      "license": "FSL-1.1, source available",
+      "licenseType": "freeware",
+      "pages": [
+        "office"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://www.manager.io/download/",
+        "resolver": "github",
+        "repo": "managerhq/Manager",
+        "assetPattern": "^Manager-x64\\.appx$",
+        "installerType": "msix"
+      },
+      "specVersion": "26.12.29",
+      "suggested": true,
+      "redistributable": false,
+      "order": 280,
+      "notes": {
+        "en": "For one user on one PC. Government e-invoicing needs an online service. Books opened in a newer version do not open in an older one.",
+        "ar": "لمستخدم واحد على جهاز واحد. تحتاج الفاتورة الإلكترونية الحكومية إلى خدمة عبر الإنترنت. وما يُفتح من الدفاتر في إصدار أحدث لا يفتحه إصدار أقدم."
+      },
+      "detect": {
+        "displayNames": [],
+        "productCodes": [],
+        "packageNames": [
+          "Manager"
+        ]
+      }
+    },
+    {
+      "id": "QElectroTech.QElectroTech",
+      "name": "QElectroTech",
+      "description": {
+        "ar": "رسم المخططات الكهربائية ولوحات التحكم",
+        "en": "Wiring diagrams for control panels, machines and buildings"
+      },
+      "license": "GPL-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "QElectroTech.QElectroTech"
+      },
+      "specVersion": "0.100.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 281,
+      "notes": {
+        "en": "It draws, it does not calculate. Leave \"Use the whole page\" unticked when printing, or the edge of the sheet is cut off.",
+        "ar": "يرسم ولا يحسب. اترك خيار «Use the whole page» غير محدَّد عند الطباعة، وإلا قُطع طرف اللوحة."
+      }
+    },
+    {
+      "id": "amir1376.ABDownloadManager",
+      "name": "AB Download Manager",
+      "description": {
+        "ar": "مدير تنزيلات مفتوح المصدر بواجهة عربية، بديل عن IDM",
+        "en": "Open source download manager, an IDM alternative"
+      },
+      "license": "Apache-2.0",
+      "licenseType": "oss",
+      "pages": [
+        "internet"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "amir1376.ABDownloadManager"
+      },
+      "specVersion": "1.12.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 282,
+      "notes": {
+        "en": "The browser add-on comes from the browser's store and needs the internet. Use this or Free Download Manager, not both.",
+        "ar": "تُضاف إضافة المتصفح من متجره عبر الإنترنت. ويكفيك هو أو Free Download Manager، فلا حاجة إلى الاثنين."
+      }
+    },
+    {
+      "id": "SimulIDE.SimulIDE",
+      "name": "SimulIDE",
+      "description": {
+        "ar": "محاكاة دوائر Arduino و PIC و AVR قبل شراء القطع",
+        "en": "Simulates Arduino, PIC and AVR circuits before you buy parts"
+      },
+      "license": "GPL-3.0 / AGPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "engineers",
+        "education"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "SimulIDE.SimulIDE"
+      },
+      "specVersion": "1.1.0",
+      "suggested": true,
+      "redistributable": true,
+      "order": 283,
+      "notes": {
+        "en": "Runs ready .hex files offline. To compile new code, open the Arduino IDE once with internet first. Analog results are approximate.",
+        "ar": "يشغّل ملفات hex الجاهزة دون إنترنت. ولترجمة كود جديد افتح Arduino IDE مرة واحدة والجهاز متصل بالإنترنت. ونتائجه التماثلية تقريبية."
+      }
+    },
+    {
+      "id": "GanttProject.GanttProject",
+      "name": "GanttProject",
+      "description": {
+        "ar": "جداول المشاريع ومخططات جانت",
+        "en": "Project schedules and Gantt charts"
+      },
+      "license": "GPL-3.0",
+      "licenseType": "oss",
+      "pages": [
+        "office",
+        "engineers"
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-3.3.3330",
+        "resolver": "github",
+        "repo": "bardsoftware/ganttproject",
+        "tag": "ganttproject-3.3.3330",
+        "tagPrefix": "ganttproject-",
+        "assetPattern": "^ganttproject-[\\d.]+\\.msi$",
+        "installerType": "msi",
+        "args": "/qn /norestart"
+      },
+      "specVersion": "3.3.3330",
+      "suggested": true,
+      "redistributable": true,
+      "order": 284,
+      "notes": {
+        "en": "Reads .mpp files but does not save them. Export charts as PNG: Arabic may come out broken in PDF. Kept at 3.3 because 3.4 has a fault when linking tasks.",
+        "ar": "يقرأ ملفات mpp ولا يحفظها، وواجهته العربية غير مكتملة. صدّر المخطط صورة PNG، فقد لا تظهر العربية سليمة في PDF. ثُبّت على الإصدار 3.3 لأن في 3.4 عطلًا يصيب ربط المهام."
+      },
+      "detect": {
+        "displayNames": [
+          "GanttProject-3.3",
+          "GanttProject"
+        ],
+        "productCodes": []
+      },
+      "portable": {
+        "resolver": "msiAdmin",
+        "runFile": "GanttProject-3.3.exe"
+      }
+    },
+    {
+      "id": "Atola.MultiDrive",
+      "name": "MultiDrive",
+      "description": {
+        "ar": "نسخ القرص كاملًا، ولو كانت فيه قطاعات تالفة، ومسحه قبل بيعه",
+        "en": "Clones, images and erases whole disks, damaged ones too"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "backup"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Atola.MultiDrive"
+      },
+      "specVersion": "2.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 285,
+      "notes": {
+        "en": "Check the disk before you start: choosing the wrong one erases it for good. It cannot clone the running Windows disk. It sends usage data unless you switch that off in Preferences.",
+        "ar": "تأكد من القرص قبل أن تبدأ: اختيار القرص الخطأ يمحو ما عليه نهائيًا. ولا ينسخ قرص ويندوز وهو يعمل. ويرسل بيانات الاستخدام ما لم توقف ذلك من Preferences."
+      }
+    },
+    {
+      "id": "Icons8.Lunacy",
+      "name": "Lunacy",
+      "description": {
+        "ar": "تصميم واجهات المواقع والتطبيقات دون إنترنت",
+        "en": "Designs app and web screens offline"
+      },
+      "license": "Freeware",
+      "licenseType": "freeware",
+      "pages": [
+        "designers"
+      ],
+      "source": {
+        "type": "winget",
+        "id": "Icons8.Lunacy"
+      },
+      "specVersion": "16.0.0.0",
+      "suggested": true,
+      "redistributable": false,
+      "order": 286,
+      "notes": {
+        "en": "Works on local files without an account. Right-aligned Arabic text may stick out of its box.",
+        "ar": "يعمل على ملفاتك دون حساب. وقد يخرج النص العربي المحاذى إلى اليمين عن إطاره."
+      }
     }
   ]
 }

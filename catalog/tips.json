@@ -2788,5 +2788,75 @@
       "The daily test build of Chrome.",
       "To try new Chrome features early; not for everyday use."
     ]
+  },
+  "Manager.io": {
+    "ar": [
+      "برنامج محاسبة مجاني يعمل دون إنترنت ودون حساب.",
+      "عروض أسعار وفواتير ومشتريات وبنوك ومخزون ورواتب، وإقرار ضريبة القيمة المضافة لبعض دول الخليج."
+    ],
+    "en": [
+      "Free accounting that works offline, without an account.",
+      "Quotes, invoices, purchases, bank, stock and payroll, and a VAT return for some Gulf countries."
+    ]
+  },
+  "QElectroTech.QElectroTech": {
+    "ar": [
+      "برنامج لرسم المخططات الكهربائية.",
+      "مخططات القوى والتحكم، وترقيم تلقائي، وقائمة بالقطع، وآلاف الرموز الجاهزة."
+    ],
+    "en": [
+      "Draws electrical diagrams.",
+      "Power and control diagrams, automatic numbering, parts lists and thousands of ready symbols."
+    ]
+  },
+  "amir1376.ABDownloadManager": {
+    "ar": [
+      "مدير تنزيلات مفتوح المصدر، بديل عن IDM.",
+      "ينزّل الملف على أجزاء، ويستأنفه إذا انقطع الإنترنت، وينظّم التنزيلات في قوائم ومواعيد."
+    ],
+    "en": [
+      "Open source download manager, an IDM alternative.",
+      "Downloads in parts, resumes after drops, with queues and schedules."
+    ]
+  },
+  "SimulIDE.SimulIDE": {
+    "ar": [
+      "محاكي دوائر يشغّل برنامج المتحكم نفسه.",
+      "جرّب Arduino Uno أو Mega مع شاشات ومحركات وحساسات قبل شراء القطع."
+    ],
+    "en": [
+      "Circuit simulator that runs the real microcontroller program.",
+      "Try an Arduino Uno or Mega with displays, motors and sensors before buying parts."
+    ]
+  },
+  "GanttProject.GanttProject": {
+    "ar": [
+      "برنامج لجداول المشاريع، بديل عن Microsoft Project.",
+      "مهام مترابطة ومراحل وموارد، ومخطط جانت تصدّره صورة."
+    ],
+    "en": [
+      "Project scheduling, a Microsoft Project alternative.",
+      "Linked tasks, milestones and resources, with a Gantt chart you can export as a picture."
+    ]
+  },
+  "Atola.MultiDrive": {
+    "ar": [
+      "أداة لنسخ الأقراص وفحصها ومسحها.",
+      "انقل قرصًا كاملًا إلى آخر، أو احفظه في ملف، أو امسحه قبل بيع الجهاز."
+    ],
+    "en": [
+      "Clones, checks and erases disks.",
+      "Copy a whole disk to another or to a file, or erase it before selling the PC."
+    ]
+  },
+  "Icons8.Lunacy": {
+    "ar": [
+      "برنامج لتصميم واجهات المواقع والتطبيقات يعمل دون إنترنت.",
+      "شاشات وأيقونات، ويفتح ملفات Sketch ويستورد من Figma."
+    ],
+    "en": [
+      "UI design program that works offline.",
+      "Screens and icons; opens Sketch files and imports from Figma."
+    ]
   }
 }
