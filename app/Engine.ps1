@@ -899,9 +899,9 @@ function Save-FtSelection($Selected, $Catalog, [string]$DiscRoot, [string]$Targe
         foreach ($rel in 'Start.cmd', 'tools\update-all.cmd') { Copy-FtChecked (Join-Path $DiscRoot $rel) (Join-Path $Target $rel) (Get-FtSha256 (Join-Path $DiscRoot $rel)) }
     }
     $text = @(
-        'حقيبة البرامج الحرّة — نسخة محفوظة على ذاكرة USB', '', 'شغّل Start.cmd ووافق على صلاحيات المسؤول، ثم اختر البرامج واضغط «تثبيت المحدد». تُثبَّت البرامج المحفوظة هنا دون إنترنت.',
+        'حقيبة البرامج الحرّة — نسخة محفوظة على ذاكرة USB', '', 'شغّل Start.cmd ووافق على صلاحيات المسؤول، ثم اختر البرامج واضغط «تثبيت». تُثبَّت البرامج المحفوظة هنا دون إنترنت.',
         'هذه النسخة لأجهزتك أنت، لأن رخص بعض البرامج لا تسمح بتوزيعها.', 'زر «التحقق من سلامة الملفات» يكشف الملفات التالفة. لكنه لا يحميك إذا عدّل أحد الملفات عمدًا، فلا تشغّلها من ذاكرة مرّت على جهاز لا تثق به.', '',
-        'Free Toolkit: saved to a USB stick', '', 'Run Start.cmd, allow administrator rights, pick programs and press "Install selected". The programs saved here install without internet.',
+        'Free Toolkit: saved to a USB stick', '', 'Run Start.cmd, allow administrator rights, pick programs and press "Install". The programs saved here install without internet.',
         'This copy is for your own PCs: the licenses of some programs do not allow passing them on.', '"Check the files" finds damaged files. It does not protect you from someone who changed them on purpose, so do not run it from a stick that was in a PC you do not trust.')
     [IO.File]::WriteAllText((Join-Path $Target 'اقرأني.txt'), ($text -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding $true))
 

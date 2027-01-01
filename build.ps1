@@ -364,7 +364,7 @@ foreach ($p in $programs) {
         $req = @($need | Where-Object { $catalogIds -contains $_ })
         foreach ($x in $need) { if ($catalogIds -notcontains $x) { Write-Warning "$($p.id) needs $x, which is not in the catalog: without internet it may not work" } }
         if ($req) { $dp.requires = $req }
-        if ($e.iconFile -and (Test-Path (Join-Path $dir $e.iconFile))) {
+        if (-not (Test-Path "$Repo\catalog\icons\$safe.png") -and $e.iconFile -and (Test-Path (Join-Path $dir $e.iconFile))) {
             $iconName = "$safe.png"
             if (ConvertTo-IconPng (Join-Path $dir $e.iconFile) "$discRoot\app\icons\$iconName") { $dp.icon = "app/icons/$iconName" }
         }
@@ -374,6 +374,10 @@ foreach ($p in $programs) {
         $dp.detect = if ($p.detect) { $p.detect } else { [ordered]@{ displayNames = @($p.name); productCodes = @() } }
         $req = @(@($p.requires) | Where-Object { $_ } | ForEach-Object { if ($depAliases[$_]) { $depAliases[$_] } else { $_ } } | Where-Object { $_ -ne $p.id -and $catalogIds -contains $_ } | Select-Object -Unique)
         if ($req) { $dp.requires = $req }
+    }
+    # The program's own logo, kept in the repository so that every edition shows it. Without one, the icon of the setup file is used (above).
+    if (Test-Path "$Repo\catalog\icons\$safe.png") {
+        Copy-Item "$Repo\catalog\icons\$safe.png" "$discRoot\app\icons"; $dp.icon = "app/icons/$safe.png"
     }
     if ($onDisc) {
         $pkgDir = New-Item -ItemType Directory -Force "$discRoot\packages\$safe"

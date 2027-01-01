@@ -15,7 +15,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-en-dark.png">
-  <img src="docs/screenshots/main-en.png" width="860" alt="Free Toolkit: a sidebar with 14 pages of programs, quick-pick buttons, and a card for each program with its version, size and license">
+  <img src="docs/screenshots/main-en.png" width="860" alt="The home page of Free Toolkit: ready-made sets of programs, paid programs with what replaces them, and the bag at the bottom that holds what you pick">
 </picture>
 
 </div>
@@ -48,9 +48,9 @@ The script adds the small `powershell-yaml` module for your user account if it i
 On the PC you want to set up:
 
 1. Double-click the ISO. Windows opens it as a drive.
-2. Run `Start.exe` and accept the administrator prompt. It appears once. The window opens in Arabic, and the first time a short wizard covers it: press **Esc** to close the wizard, then press **English** at the top.
-3. Press **Wizard** and answer three questions: it chooses only from the programs on the disc. Or pick programs yourself. Cards marked **Downloads at install** are not on the disc and need the internet. Of the quick picks, only **New PC** stays within this small disc; the others, such as **Student**, also select programs that are not on it.
-4. Press **Install selected**.
+2. Run `Start.exe` and accept the administrator prompt. It appears once. The window opens in Arabic: press **English** at the top, and it stays in English from then on.
+3. Fill the bag at the bottom of the window. Press **Help me choose** and answer three questions: it chooses only from the programs on the disc. Or press programs yourself, and press one again to take it out. Cards marked **Downloads at install** are not on the disc and need the internet. Of the ready-made sets, only **New PC** stays within this small disc; the others, such as **Student**, also bring programs that are not on it.
+4. Press **Install**.
 
 ### Choose the size of your disc
 
@@ -70,7 +70,7 @@ Without this option you get the personal edition, which is for your own PCs only
 
 ### Only need a few programs?
 
-The **small edition** is the same window without the disc: a zip of less than 1 MB with no programs in it. Make it with `pwsh ./build.ps1 -Edition online`. Extract the whole zip on any PC that has WinGet and internet, run `Start.cmd`, pick programs and press **Install selected**. WinGet downloads each one and checks its hash. Five programs that are not in WinGet open their own page instead.
+The **small edition** is the same window without the disc: a zip of about 1 MB with no programs in it. Make it with `pwsh ./build.ps1 -Edition online`. Extract the whole zip on any PC that has WinGet and internet, run `Start.cmd`, pick programs and press **Install**. WinGet downloads each one and checks its hash. Five programs that are not in WinGet open their own page instead.
 
 **For a PC without internet**, pick programs and press **Save to a USB stick**. The stick gets this window, the programs you picked and what they need, such as Visual C++ or Java, and then installs them offline. Save to the same stick again later and only what changed is downloaded. The button is on the disc too, for taking part of it along. What you save is for your own PCs: some licenses do not allow passing the files on. Every file is checked as it is written, and **Check the files** finds damage later. It cannot tell you that someone changed the stick on purpose, so do not install from one that was in a PC you do not trust.
 
@@ -79,11 +79,11 @@ The **small edition** is the same window without the disc: a zip of less than 1 
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/search-en.png" alt="Searching for Photoshop shows Krita, GIMP, Affinity and Paint.NET"></td>
-<td width="50%"><img src="docs/screenshots/wizard-en.png" alt="The wizard asks what you will do on this PC"></td>
+<td width="50%"><img src="docs/screenshots/wizard-en.png" alt="The questions of Help me choose: what will you do on this PC"></td>
 </tr>
 <tr>
 <td><b>Find a free replacement.</b> Type the name of a paid program, in English or Arabic, and see what can replace it. 126 paid programs are covered, with a plain note where the replacement falls short or there is none, and small spelling mistakes are forgiven.</td>
-<td><b>Let the wizard choose.</b> It asks three questions, then shows a list of suitable programs to review before anything is installed.</td>
+<td><b>Get help choosing.</b> Three questions fill the bag with suitable programs, and you review them before anything is installed.</td>
 </tr>
 <tr>
 <td><img src="docs/screenshots/install-en.png" alt="The installation queue with a result beside each program"></td>
@@ -95,7 +95,7 @@ The **small edition** is the same window without the disc: a zip of less than 1 
 </tr>
 </table>
 
-It also has favorites, a details panel for every program, a check of free space before you install, **Update all programs**, and **Verify disc integrity**, which compares every file with its recorded hash.
+It also has favorites, a details panel for every program, cards or a compact list, light and dark colors, a check of free space before you install, **Update all programs**, and **Verify disc integrity**, which compares every file with its recorded hash.
 
 **No network after a fresh Windows install?** Run `pwsh ./tools/fetch-drivers.ps1` before you build. It adds 21 packs of network, Wi-Fi, Bluetooth and sound drivers (5.7 GB) that install from the disc with Snappy Driver Installer Origin. They go on the personal edition only.
 
@@ -173,7 +173,7 @@ The license does not cover the programs the build script downloads, their names 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-ar-dark.png">
-  <img src="docs/screenshots/main-ar.png" width="860" alt="واجهة حقيبة البرامج الحرّة: شريط جانبي فيه 14 صفحة، وأزرار اختيار سريع، وبطاقة لكل برنامج فيها إصداره وحجمه ورخصته">
+  <img src="docs/screenshots/main-ar.png" width="860" alt="الصفحة الرئيسية لحقيبة البرامج الحرّة: مجموعات جاهزة، وبرامج مدفوعة أمامها بدائلها، والحقيبة في الأسفل وفيها ما تختاره">
 </picture>
 </div>
 
@@ -199,8 +199,8 @@ pwsh ./build.ps1 -Profile basic
 
 1. انقر ملف ISO نقرًا مزدوجًا، فيفتحه ويندوز كأنه قرص.
 2. شغّل `Start.exe` ووافق على صلاحيات المسؤول. يظهر الطلب مرة واحدة.
-3. أجب عن أسئلة **المعالج** الثلاثة، فيختار لك من البرامج الموجودة على الأسطوانة، أو حدّد البرامج بنفسك. أما البطاقات التي عليها عبارة «يُنزَّل عند التثبيت» فبرامجها ليست على الأسطوانة وتحتاج إلى الإنترنت. والاختيار السريع **جهاز جديد** لا يحدّد إلا برامج موجودة على هذه الأسطوانة الصغيرة، وبقية الاختيارات السريعة، مثل **طالب**، تحدّد أيضًا برامج ليست عليها.
-4. اضغط **تثبيت المحدد**.
+3. املأ الحقيبة التي في أسفل النافذة. اضغط **ساعدني في الاختيار** وأجب عن ثلاثة أسئلة، فتمتلئ ببرامج موجودة على الأسطوانة. أو اضغط على البرامج بنفسك، واضغط على البرنامج مرة أخرى لإخراجه. أما البطاقات التي عليها عبارة «يُنزَّل عند التثبيت» فبرامجها ليست على الأسطوانة وتحتاج إلى الإنترنت. ومن المجموعات الجاهزة لا تقتصر على هذه الأسطوانة الصغيرة إلا **جهاز جديد**، وبقيتها، مثل **طالب**، فيها أيضًا برامج ليست عليها.
+4. اضغط **تثبيت**.
 
 ### اختر حجم الأسطوانة
 
@@ -220,20 +220,20 @@ pwsh ./build.ps1 -Profile basic
 
 ### هل تحتاج إلى برامج قليلة فقط؟
 
-**النسخة الصغيرة** هي الواجهة نفسها دون الأسطوانة: ملف zip أصغر من ميغابايت واحد، وليس فيه أي برنامج. اصنعه بالأمر `pwsh ./build.ps1 -Edition online`. فُكّ ضغط الملف كله على أي جهاز فيه WinGet وإنترنت، وشغّل `Start.cmd`، ثم حدّد البرامج واضغط **تثبيت المحدد**. ينزّل WinGet كل برنامج ويتحقق من بصمته. أما البرامج الخمسة غير الموجودة في WinGet فتُفتح صفحاتها.
+**النسخة الصغيرة** هي الواجهة نفسها دون الأسطوانة: ملف zip حجمه نحو ميغابايت واحد، وليس فيه أي برنامج. اصنعه بالأمر `pwsh ./build.ps1 -Edition online`. فُكّ ضغط الملف كله على أي جهاز فيه WinGet وإنترنت، وشغّل `Start.cmd`، ثم اختر البرامج واضغط **تثبيت**. ينزّل WinGet كل برنامج ويتحقق من بصمته. أما البرامج الخمسة غير الموجودة في WinGet فتُفتح صفحاتها.
 
-**ولجهاز بلا إنترنت** حدّد البرامج واضغط **حفظ على فلاشة**. تُحفظ على ذاكرة USB هذه الواجهة والبرامج التي حدّدتها وما تحتاج إليه، مثل Visual C++&lrm; أو Java، ثم تُثبَّت منها دون إنترنت. وإذا حفظت على الذاكرة نفسها لاحقًا فلا يُنزَّل إلا ما تغيّر. والزر موجود في الأسطوانة أيضًا، لتأخذ منها جزءًا معك. وما تحفظه لأجهزتك أنت، لأن بعض الرخص لا تسمح بتوزيع الملفات. يُتحقَّق من كل ملف عند كتابته، ويكشف زر **التحقق من سلامة الملفات** ما يتلف بعد ذلك. لكنه لا يكشف تعديلًا متعمدًا، فلا تثبّت من ذاكرة مرّت على جهاز لا تثق به.
+**ولجهاز بلا إنترنت** اختر البرامج واضغط **حفظ على فلاشة**. تُحفظ على ذاكرة USB هذه الواجهة والبرامج التي اخترتها وما تحتاج إليه، مثل Visual C++&lrm; أو Java، ثم تُثبَّت منها دون إنترنت. وإذا حفظت على الذاكرة نفسها لاحقًا فلا يُنزَّل إلا ما تغيّر. والزر موجود في الأسطوانة أيضًا، لتأخذ منها جزءًا معك. وما تحفظه لأجهزتك أنت، لأن بعض الرخص لا تسمح بتوزيع الملفات. يُتحقَّق من كل ملف عند كتابته، ويكشف زر **التحقق من سلامة الملفات** ما يتلف بعد ذلك. لكنه لا يكشف تعديلًا متعمدًا، فلا تثبّت من ذاكرة مرّت على جهاز لا تثق به.
 
 ### ماذا تقدّم الواجهة؟
 
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/search-ar.png" alt="البحث عن فوتوشوب يعرض أربعة بدائل مجانية"></td>
-<td width="50%"><img src="docs/screenshots/wizard-ar.png" alt="المعالج يسأل: ماذا ستفعل على الجهاز؟"></td>
+<td width="50%"><img src="docs/screenshots/wizard-ar.png" alt="من أسئلة المساعدة في الاختيار: ماذا ستفعل على الجهاز؟"></td>
 </tr>
 <tr>
 <td><b>ابحث عن بديل مجاني.</b> اكتب اسم برنامج مدفوع، بالعربية أو بالإنجليزية، لترى ما يغني عنه. تضم القائمة 126 برنامجًا مدفوعًا، ومعها ملاحظة صريحة حين يكون البديل ناقصًا أو غير موجود، ويتسامح البحث مع الأخطاء الإملائية البسيطة.</td>
-<td><b>دع المعالج يختار لك.</b> يطرح ثلاثة أسئلة، ثم يعرض البرامج المناسبة لتراجعها قبل تثبيت أي شيء.</td>
+<td><b>اطلب المساعدة في الاختيار.</b> ثلاثة أسئلة تملأ الحقيبة بالبرامج المناسبة، ثم تراجعها قبل تثبيت أي شيء.</td>
 </tr>
 <tr>
 <td><img src="docs/screenshots/install-ar.png" alt="قائمة التثبيت، وأمام كل برنامج نتيجته"></td>
@@ -247,7 +247,7 @@ pwsh ./build.ps1 -Profile basic
 
 **التشغيل دون تثبيت:** على أكثر من 50 برنامجًا في الأسطوانة الكاملة زر «تشغيل» يفتح البرنامج مباشرة، ومنها LibreOffice و VLC و OBS و Krita و Blender و VS Code.
 
-وفي الواجهة أيضًا: المفضلة، والتحقق من المساحة الفارغة قبل التثبيت، و«تحديث جميع البرامج»، و«التحقق من سلامة الأسطوانة» الذي يقارن كل ملف ببصمته المسجَّلة.
+وفي الواجهة أيضًا: المفضلة، وعرض البرامج بطاقاتٍ أو قائمةً مختصرة، والألوان الفاتحة والداكنة، والتحقق من المساحة الفارغة قبل التثبيت، و«تحديث جميع البرامج»، و«التحقق من سلامة الأسطوانة» الذي يقارن كل ملف ببصمته المسجَّلة.
 
 **هل الجهاز بلا إنترنت بعد تثبيت ويندوز؟** شغّل `pwsh ./tools/fetch-drivers.ps1` قبل البناء. يضيف 21 حزمة من تعريفات الشبكة والواي فاي والبلوتوث والصوت (5.7 غيغابايت)، وتُثبَّت من الأسطوانة ببرنامج Snappy Driver Installer Origin. ولا تدخل هذه الحزم إلا في النسخة الشخصية.
 

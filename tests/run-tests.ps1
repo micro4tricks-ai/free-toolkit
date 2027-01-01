@@ -38,6 +38,15 @@ Check 'every program has a page, Arabic description and license' {
     if ($bad) { throw ($bad.id -join ', ') }
 }
 Check 'program notes are in both languages' { $bad = @($c.programs | Where-Object { $_.notes -and ($_.notes -is [string] -or -not $_.notes.ar -or -not $_.notes.en) }); if ($bad) { throw ($bad.id -join ', ') } }
+Check 'logos: each belongs to a program, small and square' {
+    Add-Type -AssemblyName System.Drawing
+    $safe = @($c.programs.id | ForEach-Object { $_ -replace '[^A-Za-z0-9._+-]', '_' })
+    $bad = foreach ($f in Get-ChildItem "$Repo\catalog\icons" -Filter *.png) {
+        $i = [System.Drawing.Image]::FromFile($f.FullName); $size = "$($i.Width)x$($i.Height)"; $odd = $i.Width -ne $i.Height -or $i.Width -lt 32 -or $i.Width -gt 96; $i.Dispose()
+        if ($safe -notcontains $f.BaseName -or $odd -or $f.Length -gt 30KB) { "$($f.Name) $size $($f.Length)" }
+    }
+    if ($bad) { throw ($bad -join ', ') }
+}
 Check 'alternatives point to catalog programs' {
     $ids = @($c.programs.id)
     $bad = foreach ($a in (Get-Content -Raw "$Repo\catalog\alternatives.json" | ConvertFrom-Json)) { $a.alts | Where-Object { $ids -notcontains $_ } }
@@ -55,6 +64,15 @@ Check 'add-program helpers (asset pattern, portable kind, repo detection)' {
     (Get-PortableKind 'PortableGit-2.56.0-64-bit.7z.exe') -eq 'sfx7z' -and (Get-PortableKind 'x.zip') -eq 'zip' -and (Get-PortableKind 'x.7z') -eq '7z' -and
     (Get-GitHubRepoFromText @('https://www.videolan.org', 'https://github.com/obsproject/obs-studio/releases')) -eq 'obsproject/obs-studio' -and
     @((Get-Content -Raw "$Repo\catalog\catalog.json" | ConvertFrom-Json).programs | Where-Object { $_.portable -and -not $_.portable.resolver }).Count -eq 0
+}
+Check 'removing a program takes its logo too' {
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) "ft-rm-$PID"
+    try {
+        New-Item -ItemType Directory -Force $tmp | Out-Null; Copy-Item "$Repo\lib", "$Repo\catalog", "$Repo\app" $tmp -Recurse
+        $n = (Get-ChildItem "$tmp\catalog\icons").Count
+        & pwsh -NoProfile -Command ". '$tmp\lib\AddProgram.Helpers.ps1'; Remove-CatalogProgram 'Rufus.Rufus'" | Out-Null
+        -not (Test-Path "$tmp\catalog\icons\Rufus.Rufus.png") -and (Get-ChildItem "$tmp\catalog\icons").Count -eq $n - 1
+    } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 Check 'export-kit: older versions go, and nothing that is only on the kit is lost' {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) "ft-kit-$PID"
@@ -393,20 +411,37 @@ if ($out) { $out -join '; ' } else { 'OK' }
     if (-not $SkipUi) {
         Write-Host '5. UI (Windows PowerShell 5.1, dry run)'
         $shots = Join-Path $env:TEMP 'ft-ui-test'; New-Item -ItemType Directory -Force $shots | Out-Null
-        foreach ($case in @(@{ n = 'main'; a = @() }, @{ n = 'english-dark'; a = @('-Lang', 'en', '-Theme', 'dark') },
-                @{ n = 'search'; a = @('-Search', 'photoshop') }, @{ n = 'portable'; a = @('-Page', 'portable') }, @{ n = 'install'; a = @('-SelectProfile', 'newpc', '-DryRun', '-ShowOverlay', 'install') },
-                @{ n = 'details'; a = @('-ShowOverlay', 'details') }, @{ n = 'wizard'; a = @('-ShowOverlay', 'wizard2') }, @{ n = 'wizard-apply'; a = @('-ShowOverlay', 'wizardapply') },
-                @{ n = 'favorites'; a = @('-ShowOverlay', 'favorites') }, @{ n = 'tick'; a = @('-ShowOverlay', 'tick') }, @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') },
-                @{ n = 'note-only'; a = @('-Search', 'kaspersky') }, @{ n = 'alternatives'; a = @('-Page', 'alternatives') },
-                @{ n = 'small'; root = $small; a = @() }, @{ n = 'small-wizard'; root = $small; a = @('-Lang', 'en', '-ShowOverlay', 'wizardapply') }, @{ n = 'small-site-only'; root = $small; a = @('-Search', 'davinci', '-ShowOverlay', 'details') },
-                # RustDesk is not in WinGet: this makes a stick without downloading anything.
-                @{ n = 'save'; root = $small; a = @('-Search', 'rustdesk', '-ShowOverlay', 'save', '-SaveTo', $onlineRoot) }, @{ n = 'stick'; root = "$onlineRoot\FreeToolkit"; a = @() },
+        $exe = { param($case) @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "$(if ($case.root) { $case.root } else { $Disc })\app\FreeToolkit.ps1", '-Screenshot', "$shots\$($case.n).png") + $case.a }
+        # The windows draw themselves into the picture, so four can be open at a time.
+        $together = @(@{ n = 'main'; a = @() }, @{ n = 'english-dark'; a = @('-Lang', 'en', '-Theme', 'dark') }, @{ n = 'page'; a = @('-Page', 'office') }, @{ n = 'smallest'; a = @('-Page', 'office', '-Width', '980', '-Height', '620', '-SelectProfile', 'newpc') },
+            @{ n = 'list'; a = @('-Page', 'developers', '-Mode', 'list') }, @{ n = 'bag'; a = @('-Page', 'selected', '-SelectProfile', 'newpc') }, @{ n = 'bag-empty'; a = @('-Page', 'selected') }, @{ n = 'extensions'; a = @('-Page', 'extensions') },
+            @{ n = 'search'; a = @('-Search', 'photoshop') }, @{ n = 'portable'; a = @('-Page', 'portable') }, @{ n = 'install'; a = @('-SelectProfile', 'newpc', '-DryRun', '-ShowOverlay', 'install') },
+            @{ n = 'details'; a = @('-Page', 'office', '-ShowOverlay', 'details') }, @{ n = 'wizard'; a = @('-ShowOverlay', 'wizard2') }, @{ n = 'wizard-apply'; a = @('-ShowOverlay', 'wizardapply') },
+            @{ n = 'favorites'; a = @('-Page', 'office', '-ShowOverlay', 'favorites') }, @{ n = 'tick'; a = @('-Page', 'office', '-ShowOverlay', 'tick') }, @{ n = 'tick-list'; a = @('-Page', 'office', '-Mode', 'list', '-ShowOverlay', 'tick') }, @{ n = 'home-click'; a = @('-ShowOverlay', 'home') },
+            @{ n = 'fuzzy-search'; a = @('-Search', 'fierfox') }, @{ n = 'one-result'; a = @('-Search', 'LibreOffice') },
+            @{ n = 'note-only'; a = @('-Search', 'kaspersky') }, @{ n = 'alternatives'; a = @('-Page', 'alternatives') },
+            @{ n = 'small'; root = $small; a = @() }, @{ n = 'small-wizard'; root = $small; a = @('-Lang', 'en', '-ShowOverlay', 'wizardapply') }, @{ n = 'small-site-only'; root = $small; a = @('-Search', 'davinci', '-ShowOverlay', 'details') })
+        $together | ForEach-Object { Remove-Item "$shots\$($_.n).png" -ErrorAction SilentlyContinue; $_.args = & $exe $_ }
+        $ran = $together | ForEach-Object -ThrottleLimit 4 -Parallel {
+            $err = "$using:shots\$($_.n).txt"
+            $p = Start-Process powershell.exe -ArgumentList $_.args -PassThru -NoNewWindow -RedirectStandardError $err
+            $late = -not $p.WaitForExit(180000); if ($late) { $p.Kill() }
+            @{ n = $_.n; error = if ($late) { 'timeout' } else { Get-Content $err -Raw } }
+        }
+        foreach ($case in $together) {
+            Check "UI $($case.n)" {
+                $r = $ran | Where-Object { $_.n -eq $case.n }
+                if (-not $r) { throw 'did not run' }; if ($r.error) { throw $r.error }
+                Test-Path "$shots\$($case.n).png"
+            }
+        }
+        # RustDesk is not in WinGet: this makes a stick without downloading anything. One after another: each uses what the one before made.
+        foreach ($case in @(@{ n = 'save'; root = $small; a = @('-Search', 'rustdesk', '-ShowOverlay', 'save', '-SaveTo', $onlineRoot) }, @{ n = 'stick'; root = "$onlineRoot\FreeToolkit"; a = @() },
                 # Into the folder it runs from, which makes that one a stick: last, because it changes $small.
                 @{ n = 'save-here'; root = $small; a = @('-Search', 'rustdesk', '-ShowOverlay', 'save', '-SaveTo', "$onlineRoot\online") })) {
             Check "UI $($case.n)" {
-                $png = Join-Path $shots "$($case.n).png"; Remove-Item $png -ErrorAction SilentlyContinue
-                $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "$(if ($case.root) { $case.root } else { $Disc })\app\FreeToolkit.ps1", '-Screenshot', $png) + $case.a
-                $p = Start-Process powershell.exe -ArgumentList $args2 -PassThru -NoNewWindow -RedirectStandardError "$shots\err.txt"
+                $png = "$shots\$($case.n).png"; Remove-Item $png -ErrorAction SilentlyContinue
+                $p = Start-Process powershell.exe -ArgumentList (& $exe $case) -PassThru -NoNewWindow -RedirectStandardError "$shots\err.txt"
                 if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'timeout' }
                 $err = Get-Content "$shots\err.txt" -Raw; if ($err) { throw $err }
                 Test-Path $png

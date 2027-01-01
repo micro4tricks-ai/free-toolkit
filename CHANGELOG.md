@@ -6,7 +6,10 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 
 ## 2027-01-01
 
-- New: a small edition, `./build.ps1 -Edition online`. It is a zip of less than 1 MB with the window and the list, and it downloads what you pick through WinGet.
+- New: a small edition, `./build.ps1 -Edition online`. It is a zip of about 1 MB with the window and the list, and it downloads what you pick through WinGet.
+- New look. What you pick goes into a bag at the bottom of the window, where you see it and take it out again. A home page has ready-made sets, paid programs with their replacements, and the tools. Programs show their real logos, as cards or as a compact list, and the window remembers that choice, the language and the colors. The wizard no longer covers the window at the first start: it is **Help me choose** on the home page.
+- New: a button hides the programs that are already installed.
+- Fixed: on the page of replacements, "Select whole page" selected the programs of the page seen before it.
 - New: **Save to a USB stick**, on the disc too. It saves the programs you pick, what they need and the window itself, to install on a PC without internet. Saving again fetches only what changed.
 - Fixed: about twenty portable programs, such as Rufus, Ventoy, FFmpeg and yt-dlp, could no longer be installed when they are not on the disc. Since its version of December 8, 2026, WinGet refuses them in an administrator window unless it is asked to install them for the whole PC; the window now does that, and adds a Start menu shortcut for them.
 - Fixed: Windows App Runtime was copied to the PC but not installed, from the disc too, because WinGet lists its setup as a portable program.
@@ -29,7 +32,10 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 
 <div dir="rtl">
 
-- جديد: نسخة صغيرة تُصنع بالأمر <code dir="ltr">./build.ps1 -Edition online</code>. هي ملف zip أصغر من ميغابايت واحد فيه الواجهة والقائمة، وتنزّل ما تختاره عبر WinGet.
+- جديد: نسخة صغيرة تُصنع بالأمر <code dir="ltr">./build.ps1 -Edition online</code>. هي ملف zip حجمه نحو ميغابايت واحد فيه الواجهة والقائمة، وتنزّل ما تختاره عبر WinGet.
+- شكل جديد. ما تختاره يدخل إلى حقيبة في أسفل النافذة، فتراه وتخرجه منها متى شئت. وفي الصفحة الرئيسية مجموعات جاهزة، وبرامج مدفوعة أمامها بدائلها، والأدوات. تظهر البرامج بشعاراتها الحقيقية، بطاقاتٍ أو قائمةً مختصرة، وتتذكر النافذة ذلك الاختيار واللغة والألوان. ولم يعد المعالج يغطي النافذة عند أول تشغيل، فهو الآن «ساعدني في الاختيار» في الصفحة الرئيسية.
+- جديد: زر يخفي البرامج المثبَّتة لديك.
+- إصلاح: كان «تحديد كل الصفحة» في صفحة البدائل يحدّد برامج الصفحة التي كانت مفتوحة قبلها.
 - جديد: **حفظ على فلاشة**، وهو في الأسطوانة أيضًا. يحفظ البرامج التي تختارها وما تحتاج إليه والواجهة نفسها، لتثبّتها على جهاز بلا إنترنت. وإذا حفظت مرة أخرى فلا يُنزَّل إلا ما تغيّر.
 - إصلاح: تعذّر تثبيت نحو عشرين برنامجًا محمولًا، مثل Rufus و Ventoy و FFmpeg و yt-dlp، إذا لم تكن على الأسطوانة. فمنذ إصدار 8 ديسمبر 2026 يرفضها WinGet في نافذة المسؤول إلا إذا طُلب تثبيتها للجهاز كله. صارت الواجهة تطلب ذلك، وتضيف لها اختصارًا في قائمة ابدأ.
 - إصلاح: كان Windows App Runtime يُنسخ إلى الجهاز ولا يُثبَّت، حتى من الأسطوانة، لأن WinGet يصف ملف تثبيته بأنه برنامج محمول.
