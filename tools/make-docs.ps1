@@ -54,7 +54,7 @@ code { background: var(--bs); padding: 1px 6px; border-radius: 4px; direction: l
 <header><img src="../app/logo.png" alt=""><div><h1>حقيبة البرامج الحرّة</h1><div style="color:var(--m)">Free Toolkit · إصدار $(Enc $c.release) · عدد البرامج: $($c.programs.Count)، منها $onDisc على الأسطوانة</div></div></header>
 
 <div class="card">
-<p>أسطوانة تضم برامج <b>مجانية ومفتوحة المصدر فقط</b>، وملفاتها هي النسخ <b>الرسمية</b> من مواقع الشركات والمطوّرين، نُزِّلت عبر WinGet أو من صفحات ناشريها وسُجّلت بصمة SHA256 لكل ملف. ومن الاستثناءات: FFmpeg من إعداد Gyan Doshi، و OpenSSL من إعداد Shining Light Productions، و LosslessCut و mpv من إعداد متطوعين، و PostgreSQL من شركة EDB، و MSI Afterburner من موقع مرآة (mirror). لا توجد أي برامج مقرصنة.</p>
+<p>أسطوانة تضم برامج <b>مجانية ومفتوحة المصدر فقط</b>، وملفاتها هي النسخ <b>الرسمية</b> من مواقع الشركات والمطوّرين، نُزِّلت عبر WinGet أو من صفحات ناشريها وسُجّلت بصمة SHA256 لكل ملف. ومن الاستثناءات في القائمة أدناه (ويبيّن عمود «المكان» ما هو على الأسطوانة منها): FFmpeg من إعداد Gyan Doshi، و OpenSSL من إعداد Shining Light Productions، و LosslessCut و mpv من إعداد متطوعين، و PostgreSQL من شركة EDB، و MSI Afterburner من موقع مرآة (mirror). لا توجد أي برامج مقرصنة.</p>
 $(if ($c.edition -eq 'public') { '<p><b>صُنعت هذه الأسطوانة لتُوزَّع مجانًا</b>، ولا تضم إلا البرامج التي تسمح رخصها بتوزيعها. وتحتاج بعض برامجها، مثل LibreOffice، إلى مكتبة &lrm;.NET أو Visual C++&lrm; من Microsoft، وهما ليستا على الأسطوانة. فإن لم تكن المكتبة على الجهاز فاتصل بالإنترنت قبل تثبيت هذه البرامج.</p>' } else { '<p><b>هذه نسخة شخصية لأجهزتك أنت فقط</b>، لأن فيها برامج مجانية لا يسمح ناشروها بتوزيعها. ولصنع أسطوانة لغيرك ابنِها بالخيار <code>-Edition public</code>.</p>' })
 <h3>طريقة الاستخدام</h3>
 <ol>
