@@ -278,6 +278,7 @@ Copy-Item "$Repo\launcher\bin\Start.exe" $discRoot
 Copy-Item "$Repo\app\icon.ico" $discRoot
 Copy-Item "$Repo\disc-static\*" $discRoot -Recurse -Force
 Get-ChildItem "$Repo\app" -Exclude icons | Copy-Item -Destination "$discRoot\app" -Recurse -Force
+Copy-Item "$Repo\LICENSE" "$discRoot\app\LICENSE.txt"   # its text must go with every copy of this code
 
 # Offline network + sound drivers (SDIO + driver packs from tools/fetch-drivers.ps1), unless -NoDrivers.
 # Never on a public disc: the packs hold the hardware makers' drivers, and nothing says they may be passed on.

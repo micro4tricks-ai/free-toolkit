@@ -11,6 +11,7 @@
 [English](#english) &nbsp;•&nbsp; [العربية](#العربية)
 
 [![Tests](https://github.com/micro4tricks-ai/free-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/micro4tricks-ai/free-toolkit/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-en-dark.png">
@@ -142,6 +143,12 @@ See also: [how to add a program to the disc](docs/add-programs.md).
 - Program names and logos belong to their owners. This project is not affiliated with them.
 - The choice of programs started from the lists on [mutaz.net](https://mutaz.net/free-programs/) and SourceForge. The window uses the IBM Plex Sans Arabic font, under the [SIL Open Font License](app/fonts/OFL.txt).
 
+### License
+
+The toolkit's own code and texts are under the [MIT License](LICENSE). You may use them, change them and pass them on, as long as the license text stays with them. Every disc carries a copy in `app\LICENSE.txt`.
+
+The license does not cover the programs the build script downloads, their names and logos, the descriptions that come from WinGet, or the font. **It gives no permission to pass the programs on:** for a disc made for someone else, use `-Edition public`.
+
 ---
 
 <div dir="rtl">
@@ -270,5 +277,11 @@ pwsh ./build.ps1 -Profile basic
 - لكل برنامج رخصته، وعلى الأسطوانة صفحة تجمع الرخص كلها مع روابطها.
 - أسماء البرامج وشعاراتها ملك لأصحابها، ولا تربط هذا المشروع بهم أي علاقة.
 - انطلق اختيار البرامج من قوائم [موقع معتز](https://mutaz.net/free-programs/) و SourceForge. وخط الواجهة هو IBM Plex Sans Arabic برخصة [SIL Open Font License](app/fonts/OFL.txt).
+
+### الرخصة
+
+كود الأداة ونصوصها برخصة [MIT](LICENSE). لك أن تستخدمها وتعدّلها وتوزّعها، بشرط أن يبقى نص الرخصة معها. وعلى كل أسطوانة نسخة منه في <code dir="ltr">app\LICENSE.txt</code>.
+
+ولا تشمل هذه الرخصة البرامج التي ينزّلها سكربت البناء، ولا أسماءها وشعاراتها، ولا الأوصاف القادمة من WinGet، ولا خط الواجهة. **وهي لا تسمح بتوزيع البرامج نفسها:** إذا صنعت أسطوانة لغيرك، فاستخدم <code dir="ltr">-Edition public</code>.
 
 </div>

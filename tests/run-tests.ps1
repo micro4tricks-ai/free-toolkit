@@ -163,7 +163,7 @@ if ($out) { $out -join '; ' } else { 'OK' }
         if ($res -ne 'OK') { throw $res }
         $true
     }
-    Check 'Start.exe, autorun.inf, docs present' { (Test-Path "$Disc\Start.exe") -and (Test-Path "$Disc\autorun.inf") -and (Test-Path "$Disc\docs\اقرأني.html") }
+    Check 'Start.exe, autorun.inf, docs and license present' { (Test-Path "$Disc\Start.exe") -and (Test-Path "$Disc\app\LICENSE.txt") -and (Test-Path "$Disc\autorun.inf") -and (Test-Path "$Disc\docs\اقرأني.html") }
 
     if (-not $SkipUi) {
         Write-Host '5. UI (Windows PowerShell 5.1, dry run)'

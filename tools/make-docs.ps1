@@ -84,7 +84,7 @@ $(if ($c.drivers) { @"
 <code>Get-FileHash -Algorithm SHA256 "packages\7zip.7zip\..."</code></p>
 <p>يُحفظ سجل التثبيت في <code>%ProgramData%\FreeToolkit\logs</code>. والبرامج التي لا تحتاج إلى ملف تثبيت (المحمولة) تُنسخ إلى <code>%ProgramFiles%\FreeToolkit</code> ويُنشأ لها اختصار في قائمة ابدأ تحت «Free Toolkit».</p>
 <p style="color:var(--m)">لكل برنامج رخصته الخاصة (مكتوبة في الجدول ورابطها بجانبها). <span class="b oss">مفتوح المصدر</span> يعني أن كوده منشور برخصة حرة، و<span class="b free">مجاني</span> يعني أنه مجاني للاستخدام لكنه ليس مفتوح المصدر. اعتمد اختيار البرامج على قوائم <a href="https://mutaz.net/free-programs/">موقع معتز</a> و SourceForge مرجعًا.</p>
-<p style="color:var(--m)">كود الأداة وسكربت بناء الأسطوانة على GitHub: <a href="https://github.com/micro4tricks-ai/free-toolkit" dir="ltr">github.com/micro4tricks-ai/free-toolkit</a></p>
+<p style="color:var(--m)">كود الأداة وسكربت بناء الأسطوانة على GitHub: <a href="https://github.com/micro4tricks-ai/free-toolkit" dir="ltr">github.com/micro4tricks-ai/free-toolkit</a>. والكود برخصة MIT، ونصها في <code>app\LICENSE.txt</code>، ولا تشمل البرامج نفسها.</p>
 </div>
 
 <div class="toc card">$toc</div>
