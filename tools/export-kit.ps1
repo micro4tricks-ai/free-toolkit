@@ -9,7 +9,11 @@
                <To>\FreeToolkit-build\    cache, drivers-sdio, state, tools (not the disc folders: they are
                                           hardlinks to the cache and get rebuilt)
                <To>\Setup on this PC.cmd, <To>\Free Toolkit Manager.cmd, <To>\اقرأني.txt
-  Resumable: running it again copies only what is missing or changed. vt.key (the VirusTotal key) stays here.
+  Running it again copies only what is missing or changed. What is only on the kit is kept, with two exceptions:
+    - files of an older version of a program go when the program is here too (they are downloads);
+    - the kit's free-programs-disc folder, when it differs from this one, is renamed and a new copy is put beside it.
+      Nothing in it is read as settings or deleted: look at it, then delete it yourself.
+  vt.key (the VirusTotal key) stays here.
 #>
 param(
     [Parameter(Mandatory)][string]$To,
@@ -24,19 +28,67 @@ function Copy-Folder([string]$From, [string]$Dest, [string[]]$Extra = @()) {
     & robocopy $From $Dest /E /R:1 /W:1 /NDL /NFL /NP /NJH @Extra
     if ($LASTEXITCODE -ge 8) { throw "Copying $From failed (robocopy $LASTEXITCODE)" }
 }
+# Path inside the folder -> size, for every file in it.
+function Get-FileSizes([string]$Folder) {
+    $h = @{}
+    if (Test-Path -LiteralPath $Folder) {
+        $root = (Get-Item -LiteralPath $Folder -Force).FullName.TrimEnd('\')
+        foreach ($f in Get-ChildItem -LiteralPath $root -Recurse -File -Force) { $h[$f.FullName.Substring($root.Length + 1)] = $f.Length }
+    }
+    $h
+}
+# The folder of one program (or tool) inside the cache that a file belongs to: "A", "_portable\B", "_tools\7zr".
+function Get-CacheUnit([string]$Path) {
+    $s = $Path -split '\\'
+    if ($s.Count -gt 2 -and $s[0] -in '_portable', '_tools') { "$($s[0])\$($s[1])" } elseif ($s.Count -gt 1 -and $s[0] -notlike '_*') { $s[0] }
+}
+# True when both folders hold the same files with the same content (git's own files too: another branch is a difference).
+function Test-SameFolder([string]$A, [string]$B) {
+    $x = Get-FileSizes $A; $y = Get-FileSizes $B
+    $x.Remove('catalog\catalog.json.bak'); $y.Remove('catalog\catalog.json.bak')
+    if ($x.Count -ne $y.Count) { return $false }
+    foreach ($k in $x.Keys) { if ($y[$k] -ne $x[$k]) { return $false } }
+    foreach ($k in $x.Keys) { if ((Get-FileHash -LiteralPath (Join-Path $A $k)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $B $k)).Hash) { return $false } }
+    $true
+}
 
 $parts = @('cache', 'drivers-sdio', 'state', 'tools') | Where-Object { Test-Path (Join-Path $BuildRoot $_) }
-$needBytes = (Get-ChildItem $repo -Recurse -File -Force | Measure-Object Length -Sum).Sum
-foreach ($p in $parts) { $needBytes += (Get-ChildItem (Join-Path $BuildRoot $p) -Recurse -File -Force | Measure-Object Length -Sum).Sum }
-if ($IsoTo) { if (-not (Test-Path $IsoPath)) { throw "ISO not found: $IsoPath" }; $needBytes += (Get-Item $IsoPath).Length }
+if ($IsoTo -and -not (Test-Path $IsoPath)) { throw "ISO not found: $IsoPath" }
+$kitRepo = Join-Path $To 'free-programs-disc'
+$moveRepo = (Test-Path -LiteralPath $kitRepo) -and -not (Test-SameFolder $repo $kitRepo)
 $drive = Get-PSDrive ([IO.Path]::GetPathRoot((New-Item -ItemType Directory -Force $To).FullName).Substring(0, 1))
-$present = (Get-ChildItem $To -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
-if ($IsoTo) { $isoDest = Join-Path $IsoTo (Split-Path $IsoPath -Leaf); if (Test-Path $isoDest) { $present += (Get-Item $isoDest).Length } }
-$missingGB = [math]::Round(($needBytes - $present) / 1GB, 1)
-Write-Host ("Kit: {0} GB in all, {1} GB still to copy, {2} GB free on {3}:" -f [math]::Round($needBytes / 1GB, 1), $missingGB, [math]::Round($drive.Free / 1GB, 1), $drive.Name)
-if ($needBytes - $present -gt $drive.Free) { throw "Not enough space on $($drive.Name): (need $missingGB GB more)" }
+$all = 0; $copy = 0; $old = @(); $oldBytes = 0; $kept = @{}
+$from = Get-FileSizes $repo
+foreach ($k in $from.Keys) { $all += $from[$k]; if ($moveRepo -or -not (Test-Path -LiteralPath $kitRepo)) { $copy += $from[$k] } }
+foreach ($p in $parts) {
+    $dest = Join-Path $To "FreeToolkit-build\$p"; $from = Get-FileSizes (Join-Path $BuildRoot $p); $there = Get-FileSizes $dest
+    foreach ($k in $from.Keys) { $all += $from[$k]; if ($there[$k] -ne $from[$k]) { $copy += $from[$k] - [long]$there[$k] } }
+    # A program counts as being here when its download is complete (build.ps1 writes entry.json, portable.json or <tool>.json last).
+    $units = @{}; if ($p -eq 'cache') { foreach ($k in $from.Keys) { if ($k -like '*.json') { $u = Get-CacheUnit $k; if ($u) { $units[$u] = $true } } } }
+    foreach ($k in $there.Keys) {
+        if ($from.ContainsKey($k)) { continue }
+        $u = if ($p -eq 'cache') { Get-CacheUnit $k }
+        if ($u -and $units[$u]) { $old += Join-Path $dest $k; $oldBytes += $there[$k] } else { $kept[$(if ($u) { "$p\$u" } else { $p })] += $there[$k] }
+    }
+}
+if ($IsoTo) { $size = (Get-Item $IsoPath).Length; $isoDest = Join-Path $IsoTo (Split-Path $IsoPath -Leaf); $all += $size; $copy += $size - $(if (Test-Path $isoDest) { (Get-Item $isoDest).Length } else { 0 }) }
+$gb = { param($n) [math]::Round($n / 1GB, 1) }
+Write-Host ("Kit: {0} GB in all, {1} GB to copy, {2} GB of older files to remove, {3} GB free on {4}:" -f (& $gb $all), (& $gb $copy), (& $gb $oldBytes), (& $gb $drive.Free), $drive.Name)
+if ($copy -gt $drive.Free + $oldBytes) { throw "Not enough space on $($drive.Name): ($(& $gb ($copy - $drive.Free - $oldBytes)) GB more needed)" }
 
-Copy-Folder $repo (Join-Path $To 'free-programs-disc') @('/XF', 'catalog.json.bak')
+if ($kept.Count) { Write-Host "Only on the kit, kept: $((@($kept.Keys | Sort-Object) | ForEach-Object { "$_ ($(& $gb $kept[$_]) GB)" }) -join ', ')" -ForegroundColor Yellow }
+
+# Older files go first, so that their space can be used.
+foreach ($f in $old) {
+    Remove-Item -LiteralPath $f -Force
+    $d = Split-Path $f; while (-not (Get-ChildItem -LiteralPath $d -Force | Select-Object -First 1)) { Remove-Item -LiteralPath $d; $d = Split-Path $d }
+}
+if ($moveRepo) {
+    $aside = "free-programs-disc (before $(Get-Date -Format 'yyyy-MM-dd HHmmss'))"
+    Rename-Item -LiteralPath $kitRepo -NewName $aside
+    Write-Host "The kit's copy of this folder differs from it, and is now '$aside'. Delete it when nothing in it is needed." -ForegroundColor Yellow
+}
+Copy-Folder $repo $kitRepo @('/XF', 'catalog.json.bak')
 foreach ($p in $parts) { Copy-Folder (Join-Path $BuildRoot $p) (Join-Path $To "FreeToolkit-build\$p") }
 if ($IsoTo) {
     Write-Host "== $IsoPath -> $IsoTo" -ForegroundColor Cyan

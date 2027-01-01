@@ -56,6 +56,30 @@ Check 'add-program helpers (asset pattern, portable kind, repo detection)' {
     (Get-GitHubRepoFromText @('https://www.videolan.org', 'https://github.com/obsproject/obs-studio/releases')) -eq 'obsproject/obs-studio' -and
     @((Get-Content -Raw "$Repo\catalog\catalog.json" | ConvertFrom-Json).programs | Where-Object { $_.portable -and -not $_.portable.resolver }).Count -eq 0
 }
+Check 'export-kit: older versions go, and nothing that is only on the kit is lost' {
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) "ft-kit-$PID"
+    $put = { param($p, $text) New-Item -ItemType Directory -Force (Split-Path "$tmp\$p") | Out-Null; Set-Content -LiteralPath "$tmp\$p" $text }
+    $run = { & pwsh -NoProfile -File "$tmp\repo\tools\export-kit.ps1" -To "$tmp\kit" -BuildRoot "$tmp\build" *>&1 | Out-Null; if ($LASTEXITCODE) { throw 'export-kit failed' } }
+    try {
+        & $put 'repo\readme.txt' 'one'; & $put 'build\cache\A\entry.json' '{}'; & $put 'build\cache\A\a-1.exe' '1'; & $put 'build\state\s.json' '{}'
+        New-Item -ItemType Directory "$tmp\repo\tools" | Out-Null; Copy-Item "$Repo\tools\export-kit.ps1" "$tmp\repo\tools"
+        & $run; & $run
+        if (@(Get-ChildItem "$tmp\kit" -Directory).Count -ne 2) { throw 'an unchanged copy was put aside' }
+        Rename-Item "$tmp\build\cache\A\a-1.exe" 'a-2.exe'
+        & $put 'build\cache\Half\part.exe' 'not complete here'
+        $mine = 'FreeToolkit-build\cache\B\b.exe', 'FreeToolkit-build\cache\_portable\C\c.exe', 'FreeToolkit-build\cache\Half\whole.exe', 'FreeToolkit-build\state\mine.json'
+        foreach ($m in $mine) { & $put "kit\$m" 'only here' }
+        & $put 'kit\free-programs-disc\local-packages\x.exe' 'only here'
+        & $run
+        $aside = @(Get-ChildItem "$tmp\kit" -Directory -Filter 'free-programs-disc (before*')
+        $bad = @($mine | Where-Object { -not (Test-Path "$tmp\kit\$_") })
+        if ($aside.Count -ne 1 -or -not (Test-Path -LiteralPath "$($aside[0].FullName)\local-packages\x.exe")) { $bad += 'local-packages' }
+        if (Test-Path "$tmp\kit\FreeToolkit-build\cache\A\a-1.exe") { $bad += 'the older version stayed' }
+        if (-not (Test-Path "$tmp\kit\FreeToolkit-build\cache\A\a-2.exe")) { $bad += 'the newer version is missing' }
+        if ($bad) { throw ($bad -join ', ') }
+        $true
+    } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
 Check 'profiles reference real pages' { -not ($c.profiles.pages | Where-Object { @($c.pages.id) -notcontains $_ }) }
 Check 'no broken characters (UTF-8 read with an old code page)' {
     $broken = "$([char]0x0393)$([char]0x00C7)", "$([char]0x252C)", "$([char]0x00C3)", "$([char]0x00E2)$([char]0x20AC)", "$([char]0xFFFD)"

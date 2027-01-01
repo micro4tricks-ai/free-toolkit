@@ -24,6 +24,7 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 - Bruno, Duplicati, Thorium and Windows Subsystem for Linux are marked "Free" instead of "Open source": their official builds contain closed parts.
 - The page on a public disc says that some programs need the internet. On every disc it names files that do not come from the program's own publisher.
 - Several Arabic descriptions were corrected, and the numbers in the Manager's messages read correctly.
+- `export-kit.ps1` removes older versions of programs from the kit when it is run again. It keeps everything else that is only there, and puts a differing copy of this folder aside instead of writing over it.
 - The toolkit's own code is under the MIT License, and every new disc carries its text. The programs keep their own licenses.
 
 <div dir="rtl">
@@ -46,6 +47,7 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 - صارت علامة Bruno و Duplicati و Thorium و Windows Subsystem for Linux «مجاني» بدلًا من «مفتوح المصدر»، لأن في نسخها الرسمية أجزاء مغلقة.
 - تنبّه الصفحة الموجودة على أسطوانة التوزيع إلى أن بعض البرامج يحتاج إلى الإنترنت. وتذكر على كل أسطوانة الملفات التي لا تأتي من ناشر البرنامج نفسه.
 - صُحّحت أوصاف عربية، وصارت الأعداد في رسائل المدير صحيحة الصياغة.
+- عند تشغيل `export-kit.ps1` مرة أخرى تُحذف من النسخة إصدارات البرامج الأقدم. ويبقى كل ما سواها مما لا يوجد إلا فيها، وإذا اختلف مجلد الأداة هناك وُضع جانبًا ولم يُكتب فوقه.
 - صار كود الأداة برخصة MIT، وعلى كل أسطوانة جديدة نسخة من نصها. ولكل برنامج رخصته كما هي.
 
 </div>
