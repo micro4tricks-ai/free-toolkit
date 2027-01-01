@@ -23,8 +23,8 @@
 
 Free Toolkit makes an ISO file that opens like a disc. Inside it is one window with free Windows programs sorted into 14 pages. You pick what you want and it installs everything, one program after another, with no internet and no questions.
 
-- **More than 200 programs are open source; the rest are free to use.** Each card says which.
-- **The files are the official ones.** The build script downloads them from their publishers. The only exceptions are LosslessCut and mpv, which volunteers package for WinGet. Nothing is cracked or patched.
+- **More than 190 programs are open source; the rest are free to use.** Each card says which.
+- **The files are the official ones.** The build script downloads them from their publishers; a few exceptions are named under "Is it safe?" below. Nothing is cracked or patched.
 - **The window works in Arabic and English**, with a light and a dark theme.
 
 > [!IMPORTANT]
@@ -48,22 +48,22 @@ On the PC you want to set up:
 
 1. Double-click the ISO. Windows opens it as a drive.
 2. Run `Start.exe` and accept the administrator prompt. It appears once. The window opens in Arabic, and the first time a short wizard covers it: press **Esc** to close the wizard, then press **English** at the top.
-3. Press **Wizard** and answer three questions: it chooses only from the programs on the disc. Or pick programs yourself. Cards marked **Downloads at install** are not on the disc and need the internet, and the quick picks, such as **New PC** and **Student**, select those too.
+3. Press **Wizard** and answer three questions: it chooses only from the programs on the disc. Or pick programs yourself. Cards marked **Downloads at install** are not on the disc and need the internet. Of the quick picks, only **New PC** stays within this small disc; the others, such as **Student**, also select programs that are not on it.
 4. Press **Install selected**.
 
 ### Choose the size of your disc
 
 | Profile | Pages | Programs on the disc | Of these, you may share |
 |---|---|---:|---:|
-| `basic` | Essentials | 24 | 14 |
-| `student` | Essentials, Office, Education | 74 | 57 |
-| `design` | Essentials, Designers, Audio and video | 77 | 56 |
-| `dev` | Essentials, Developers | 100 | 70 |
-| `full` (default) | All 14 pages | 278 | 206 |
+| `basic` | Essentials | 24 | 13 |
+| `student` | Essentials, Office, Education | 74 | 53 |
+| `design` | Essentials, Designers, Audio and video | 77 | 55 |
+| `dev` | Essentials, Developers | 100 | 62 |
+| `full` (default) | All 14 pages | 278 | 191 |
 
 The full disc is about 50 GB. Building it needs about 110 GB of free space for the downloads and the ISO together.
 
-**Making a disc for someone else?** Add `-Edition public -Update`, and give the disc away free of charge. This edition has only the programs whose publishers allow their setup files to be passed on. It leaves out the rest, such as Google Chrome, Brave, and Microsoft's .NET and Visual C++ runtimes, as well as the driver packs. Some programs, such as LibreOffice, need one of those runtimes, so connect a PC that does not have it to the internet when you install them. Which programs may be shared is this project's own reading of their licenses, not legal advice.
+**Making a disc for someone else?** Add `-Edition public -Update`, and give the disc away free of charge. This edition has only the programs whose publishers allow their setup files to be passed on. It leaves out the rest, such as Google Chrome, Brave, and Microsoft's .NET and Visual C++ runtimes, as well as the driver packs. Some programs, such as LibreOffice, need one of those runtimes, so connect a PC that does not have it to the internet when you install them. Which programs may be shared is this project's own reading of their licenses, not legal advice. For more than 90 programs that reading included the publisher's own terms; for the other open source programs it rests on the license they state.
 
 Without this option you get the personal edition, which is for your own PCs only. In both editions, programs that are not on the disc still appear in the window. Most are downloaded through WinGet when you install them; for a few, such as DaVinci Resolve, the window opens the official page instead.
 
@@ -94,7 +94,7 @@ It also has favorites, a details panel for every program, a check of free space 
 
 ### Is it safe?
 
-- **Sources.** 271 programs come through WinGet, which lists a download address and the file's SHA-256 hash. The address is the publisher's own, except for LosslessCut and mpv, which volunteers package. Four come from the publisher's GitHub releases, two (Scratch and FreeFileSync) from the publisher's own site, and one (Equalizer APO) from its project page on SourceForge. DaVinci Resolve needs a registration form, so the window only opens its page.
+- **Sources.** 271 programs come through WinGet, which lists a download address and the file's SHA-256 hash. For most of them the address is the publisher's own. The exceptions include FFmpeg (built by Gyan Doshi), OpenSSL (built by Shining Light Productions), LosslessCut and mpv (packaged by volunteers), PostgreSQL (from EDB, which its own site links to) and MSI Afterburner (from a mirror server, not from MSI). Four other programs come from the publisher's GitHub releases, two (Scratch and FreeFileSync) from the publisher's own site, and one (Equalizer APO) from its project page on SourceForge. DaVinci Resolve needs a registration form, so the window only opens its page.
 - **Checks.** The hash is compared with the published one when the file is downloaded, and checked again when the disc is put together, on the finished ISO, and just before a program is installed. The script has no published hash for Scratch, FreeFileSync and Equalizer APO, so it records the hash of the file it downloaded and uses that for the later checks.
 - **Antivirus warnings about `Start.exe`.** It is not code-signed, and six VirusTotal engines flagged it in October 2026. It is a small launcher and [its source is here](launcher/Start.cs). `Start.cmd` opens the same window without it.
 
@@ -150,8 +150,8 @@ See also: [how to add a program to the disc](docs/add-programs.md).
 
 تصنع «حقيبة البرامج الحرّة» ملف ISO يُفتح كأنه أسطوانة، وفيه نافذة واحدة تجمع برامج ويندوز المجانية في 14 صفحة. حدّد ما تريد، فتُثبَّت البرامج واحدًا تلو الآخر دون إنترنت ودون أسئلة.
 
-- **أكثر من 200 برنامج مفتوح المصدر، والباقي مجاني.** وعلى كل بطاقة ما يبيّن ذلك.
-- **الملفات هي النسخ الرسمية.** ينزّلها سكربت البناء من ناشريها. والاستثناء برنامجان فقط، LosslessCut و mpv، فحزمتاهما في WinGet من إعداد متطوعين. ولا توجد برامج مقرصنة ولا معدَّلة.
+- **أكثر من 190 برنامجًا مفتوح المصدر، والباقي مجاني.** وعلى كل بطاقة ما يبيّن ذلك.
+- **الملفات هي النسخ الرسمية.** ينزّلها سكربت البناء من ناشريها، إلا استثناءات قليلة مذكورة في قسم «هل هي آمنة؟» أدناه. ولا توجد برامج مقرصنة ولا معدَّلة.
 - **الواجهة بالعربية والإنجليزية**، بمظهر فاتح وآخر داكن.
 
 > **لا يوجد هنا ملف ISO جاهز للتنزيل.** يضم هذا المستودع الواجهة وقائمة البرامج وسكربت البناء. شغّل السكربت مرة واحدة على حاسوبك، فينزّل البرامج ويكتب ملف ISO عندك.
@@ -185,22 +185,22 @@ pwsh ./build.ps1 -Profile basic
 
 1. انقر ملف ISO نقرًا مزدوجًا، فيفتحه ويندوز كأنه قرص.
 2. شغّل `Start.exe` ووافق على صلاحيات المسؤول. يظهر الطلب مرة واحدة.
-3. أجب عن أسئلة **المعالج** الثلاثة، فيختار لك من البرامج الموجودة على الأسطوانة، أو حدّد البرامج بنفسك. أما البطاقات التي عليها عبارة «يُنزَّل عند التثبيت» فبرامجها ليست على الأسطوانة وتحتاج إلى الإنترنت، والاختيارات السريعة، مثل **جهاز جديد** و**طالب**، تحدّدها أيضًا.
+3. أجب عن أسئلة **المعالج** الثلاثة، فيختار لك من البرامج الموجودة على الأسطوانة، أو حدّد البرامج بنفسك. أما البطاقات التي عليها عبارة «يُنزَّل عند التثبيت» فبرامجها ليست على الأسطوانة وتحتاج إلى الإنترنت. والاختيار السريع **جهاز جديد** لا يحدّد إلا برامج موجودة على هذه الأسطوانة الصغيرة، وبقية الاختيارات السريعة، مثل **طالب**، تحدّد أيضًا برامج ليست عليها.
 4. اضغط **تثبيت المحدد**.
 
 ### اختر حجم الأسطوانة
 
 | الاسم في الأمر | الصفحات | البرامج على الأسطوانة | ما يجوز توزيعه منها |
 |---|---|---:|---:|
-| `basic` | الأساسيات | 24 | 14 |
-| `student` | الأساسيات والمكتب والتعليم | 74 | 57 |
-| `design` | الأساسيات والتصميم والصوت والفيديو | 77 | 56 |
-| `dev` | الأساسيات والبرمجة | 100 | 70 |
-| `full` (الافتراضي) | الصفحات كلها | 278 | 206 |
+| `basic` | الأساسيات | 24 | 13 |
+| `student` | الأساسيات والمكتب والتعليم | 74 | 53 |
+| `design` | الأساسيات والتصميم والصوت والفيديو | 77 | 55 |
+| `dev` | الأساسيات والبرمجة | 100 | 62 |
+| `full` (الافتراضي) | الصفحات كلها | 278 | 191 |
 
 حجم الأسطوانة الكاملة نحو 50 غيغابايت، ويحتاج بناؤها إلى نحو 110 غيغابايت من المساحة الفارغة للبرامج المنزَّلة وملف ISO معًا.
 
-**هل تصنع الأسطوانة لغيرك؟** أضف <code dir="ltr">-Edition public -Update</code>، ووزّع الأسطوانة مجانًا. لا تضم هذه النسخة إلا البرامج التي يسمح ناشروها بتوزيع ملفات تثبيتها، فلا تجد فيها Google Chrome و Brave مثلًا، ولا مكتبتي Microsoft: &lrm;.NET و Visual C++&lrm;، ولا حزم التعريفات. وتحتاج بعض البرامج، مثل LibreOffice، إلى إحدى هاتين المكتبتين، فإن لم تكن على الجهاز فصِله بالإنترنت عند التثبيت. وتحديد ما يجوز توزيعه هو قراءة هذا المشروع للرخص، وليس استشارة قانونية.
+**هل تصنع الأسطوانة لغيرك؟** أضف <code dir="ltr">-Edition public -Update</code>، ووزّع الأسطوانة مجانًا. لا تضم هذه النسخة إلا البرامج التي يسمح ناشروها بتوزيع ملفات تثبيتها، فلا تجد فيها Google Chrome و Brave مثلًا، ولا مكتبتي Microsoft: &lrm;.NET و Visual C++&lrm;، ولا حزم التعريفات. وتحتاج بعض البرامج، مثل LibreOffice، إلى إحدى هاتين المكتبتين، فإن لم تكن على الجهاز فاتصل بالإنترنت قبل تثبيت هذه البرامج. وتحديد ما يجوز توزيعه هو قراءة هذا المشروع للرخص، وليس استشارة قانونية. وقد شملت هذه القراءة شروط الناشر نفسه في أكثر من 90 برنامجًا، أما بقية البرامج المفتوحة المصدر فاعتُمد فيها على الرخصة التي تعلنها.
 
 ومن دون هذا الخيار تحصل على النسخة الشخصية، وهي لأجهزتك أنت فقط. وفي النسختين تظهر البرامج غير الموجودة على الأسطوانة في الواجهة أيضًا، ويُنزَّل معظمها عبر WinGet عند تثبيتها. وبعضها، مثل DaVinci Resolve، تفتح الواجهة صفحته الرسمية بدلًا من تنزيله.
 
@@ -233,7 +233,7 @@ pwsh ./build.ps1 -Profile basic
 
 ### هل هي آمنة؟
 
-- **المصادر:** 271 برنامجًا عبر WinGet، وهو يسجّل عنوان التنزيل وبصمة SHA-256 لكل ملف. والعنوان هو عنوان الناشر نفسه، إلا في LosslessCut و mpv، فحزمتاهما من إعداد متطوعين. وأربعة برامج من إصدارات ناشريها على GitHub، واثنان (Scratch و FreeFileSync) من موقعي ناشريهما، وواحد (Equalizer APO) من صفحة مشروعه على SourceForge. أما DaVinci Resolve فيشترط تعبئة نموذج تسجيل، لذلك تكتفي الواجهة بفتح صفحته.
+- **المصادر:** 271 برنامجًا عبر WinGet، وهو يسجّل عنوان التنزيل وبصمة SHA-256 لكل ملف. والعنوان هو عنوان الناشر نفسه في أغلب البرامج. ومن الاستثناءات: FFmpeg من إعداد Gyan Doshi، و OpenSSL من إعداد Shining Light Productions، و LosslessCut و mpv من إعداد متطوعين، و PostgreSQL من شركة EDB التي يحيل إليها موقعه، و MSI Afterburner من موقع مرآة (mirror) لا من موقع MSI. وأربعة برامج أخرى من إصدارات ناشريها على GitHub، واثنان (Scratch و FreeFileSync) من موقعي ناشريهما، وواحد (Equalizer APO) من صفحة مشروعه على SourceForge. أما DaVinci Resolve فيشترط تعبئة نموذج تسجيل، لذلك تكتفي الواجهة بفتح صفحته.
 - **التحقق:** تُقارن البصمة بالبصمة المنشورة عند التنزيل، ثم يُتحقَّق منها عند تجميع الأسطوانة، وفي ملف ISO بعد كتابته، وقبيل تثبيت كل برنامج. ولا توجد لدى السكربت بصمة منشورة لبرامج Scratch و FreeFileSync و Equalizer APO، لذلك يسجّل بصمة الملف الذي نزّله ويعتمد عليها في بقية المراحل.
 - **تحذير برامج الحماية من `Start.exe`:** هذا الملف غير موقَّع رقميًا، وقد حذّرت منه ستة محركات فحص في VirusTotal في أكتوبر 2026. هو مشغّل صغير، و[كوده منشور هنا](launcher/Start.cs). ويمكنك استخدام `Start.cmd` بدلًا منه، فهو يفتح النافذة نفسها.
 

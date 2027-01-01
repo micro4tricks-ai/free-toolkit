@@ -355,7 +355,7 @@ $u.BtnSearch.add_Click({
         if (-not $u.Query.Text.Trim()) { return }
         Start-Work "البحث في WinGet عن «$($u.Query.Text)»" { Search-Winget $a[0] } @($u.Query.Text.Trim()) {
             param($r, $err) if ($err) { return }
-            $u.Results.ItemsSource = @($r); Show-Msg "$(@($r).Count) نتيجة — اختر واحدة لفحصها"
+            $u.Results.ItemsSource = @($r); Show-Msg "عدد النتائج: $(@($r).Count) — اختر واحدة لفحصها"
         }
     })
 $u.Query.add_KeyDown({ param($s, $e) if ($e.Key -eq 'Return') { $u.BtnSearch.RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Button]::ClickEvent)) } })
@@ -452,7 +452,7 @@ function Update-Lists {
         Update-PList
         $u.AList.ItemsSource = @($script:PAll | Where-Object AddedBy -eq 'add-program' | ForEach-Object {
                 [pscustomobject]@{ Name = $_.Name; Id = $_.Id; Source = $_.Source; Added = $(if ($_.Added) { ([datetime]$_.Added).ToString('yyyy-MM-dd HH:mm') }); Portable = $_.StateText } })
-        Show-Msg "$($script:PAll.Count) برنامج في الكتالوج · $(@($script:PAll | Where-Object { $_.State -in 'native', 'portable' }).Count) تعمل دون تثبيت"
+        Show-Msg "عدد البرامج في الكتالوج: $($script:PAll.Count)، منها $(@($script:PAll | Where-Object { $_.State -in 'native', 'portable' }).Count) تعمل دون تثبيت"
     }
 }
 function Update-PList {
@@ -497,7 +497,7 @@ $u.PBtnAssets.add_Click({
         Start-Work "ملفات آخر إصدار في $repo" { , @(Get-GitHubPortableAssets $a[0]) } @($repo) {
             param($r, $err) if ($err) { return }
             $u.PAssets.ItemsSource = @($r)
-            if (@($r).Count) { $u.PAssets.SelectedIndex = 0; Show-Msg "$(@($r).Count) ملف — الأنسب في الأعلى. لا تدخل الأسطوانة إلا الملفات التي عليها «✓ بصمة رسمية»." }
+            if (@($r).Count) { $u.PAssets.SelectedIndex = 0; Show-Msg "عدد الملفات: $(@($r).Count) — الأنسب في الأعلى. لا تدخل الأسطوانة إلا الملفات التي عليها «✓ بصمة رسمية»." }
             else { Show-Msg 'لا توجد ملفات zip/7z/exe لويندوز في آخر إصدار' $true }
         }
     })
@@ -536,7 +536,7 @@ $u.PBtnExes.add_Click({
             $u.PRunFile.ItemsSource = $names
             $best = Select-MainExe @($r) $u.PList.SelectedItem.Name
             if ($best) { $u.PRunFile.Text = [IO.Path]::GetFileName($best) }
-            if ($names.Count) { Show-Msg "$($names.Count) ملف exe — تأكد من أن الملف المختار هو البرنامج نفسه" } else { Show-Msg 'لم يُعثر على ملفات exe: اكتب اسم الملف يدويًا' $true }
+            if ($names.Count) { Show-Msg "عدد ملفات exe: $($names.Count) — تأكد من أن الملف المختار هو البرنامج نفسه" } else { Show-Msg 'لم يُعثر على ملفات exe: اكتب اسم الملف يدويًا' $true }
         }
     })
 

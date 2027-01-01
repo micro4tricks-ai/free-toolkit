@@ -4,6 +4,24 @@ Changes to the toolkit itself. Each disc also carries its own list of the progra
 
 تغييرات الأداة نفسها. وتحمل كل أسطوانة قائمتها الخاصة بإصدارات البرامج التي تغيّرت منذ البناء السابق.
 
+## 2027-01-01
+
+- Twelve more programs are left out of a `-Edition public` disc. This time the terms of the ready-made builds were read, not only the license of the source code, and these publishers forbid passing the setup file on or do not clearly allow it: Bruno, draw.io, Duplicati, GitHub Desktop, Logseq, Nextcloud Desktop, PowerShell 7, PowerToys, Signal, Thorium, Windows Subsystem for Linux and Zed.
+- EarTrumpet, TranslucentTB and Windows Terminal are left out of it too, because Microsoft packages that may not be passed on would come with them. The personal disc still has all fifteen.
+- Bruno, Duplicati, Thorium and Windows Subsystem for Linux are marked "Free" instead of "Open source": their official builds contain closed parts.
+- The page on a public disc says that some programs need the internet. On every disc it names files that do not come from the program's own publisher.
+- Several Arabic descriptions were corrected, and the numbers in the Manager's messages read correctly.
+
+<div dir="rtl">
+
+- لم تعد أسطوانة التوزيع (<code dir="ltr">-Edition public</code>) تضم اثني عشر برنامجًا آخر. قُرئت هذه المرة شروط النسخ الجاهزة نفسها، لا رخصة الكود وحدها، وناشرو هذه البرامج يمنعون توزيع ملف التثبيت أو لا يسمحون به بوضوح: Bruno و draw.io و Duplicati و GitHub Desktop و Logseq و Nextcloud Desktop و PowerShell 7 و PowerToys و Signal و Thorium و Windows Subsystem for Linux و Zed.
+- ولا تضم أيضًا EarTrumpet و TranslucentTB و Windows Terminal، لأنها كانت ستجلب معها حزمًا من Microsoft لا يجوز توزيعها. وتبقى البرامج الخمسة عشر كلها على الأسطوانة الشخصية.
+- صارت علامة Bruno و Duplicati و Thorium و Windows Subsystem for Linux «مجاني» بدلًا من «مفتوح المصدر»، لأن في نسخها الرسمية أجزاء مغلقة.
+- تنبّه الصفحة الموجودة على أسطوانة التوزيع إلى أن بعض البرامج يحتاج إلى الإنترنت. وتذكر على كل أسطوانة الملفات التي لا تأتي من ناشر البرنامج نفسه.
+- صُحّحت أوصاف عربية، وصارت الأعداد في رسائل المدير صحيحة الصياغة.
+
+</div>
+
 ## 2026-12-31
 
 The first public version.

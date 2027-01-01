@@ -565,7 +565,7 @@
       },
       "specVersion": "0.101.2362.0",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 12
     },
     {
@@ -898,7 +898,7 @@
         "en": null,
         "ar": "ملاحظات مترابطة وتدوين يومي"
       },
-      "license": "AGPL-3.0",
+      "license": "AGPL-3.0 + Logseq Terms of Use",
       "licenseType": "oss",
       "pages": [
         "office"
@@ -909,7 +909,7 @@
       },
       "specVersion": "2.0.2",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 27
     },
     {
@@ -1686,8 +1686,8 @@
         "en": null,
         "ar": "تجربة واجهات API دون إنترنت، بديل عن Postman"
       },
-      "license": "MIT",
-      "licenseType": "oss",
+      "license": "MIT + Bruno Terms of Service",
+      "licenseType": "freeware",
       "pages": [
         "developers"
       ],
@@ -1697,7 +1697,7 @@
       },
       "specVersion": "4.2.1",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 61
     },
     {
@@ -1898,7 +1898,7 @@
         "en": null,
         "ar": "التعامل مع Git و GitHub بواجهة رسومية"
       },
-      "license": "MIT",
+      "license": "MIT + GitHub Open Source Applications Terms",
       "licenseType": "oss",
       "pages": [
         "developers"
@@ -1909,7 +1909,7 @@
       },
       "specVersion": "3.6.7",
       "suggested": false,
-      "redistributable": true,
+      "redistributable": false,
       "order": 70
     },
     {
@@ -2324,7 +2324,7 @@
       },
       "specVersion": "7.6.6.0",
       "suggested": false,
-      "redistributable": true,
+      "redistributable": false,
       "order": 88
     },
     {
@@ -2512,7 +2512,7 @@
       },
       "specVersion": "1.25.2733.0",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 96
     },
     {
@@ -2614,7 +2614,7 @@
         "en": null,
         "ar": "محرر أكواد سريع جدًا"
       },
-      "license": "GPL-3.0",
+      "license": "GPL-3.0 + Zed Terms of Service",
       "licenseType": "oss",
       "pages": [
         "developers"
@@ -2625,7 +2625,7 @@
       },
       "specVersion": "1.23.2",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 101
     },
     {
@@ -4024,7 +4024,7 @@
         "en": null,
         "ar": "المزامنة مع سحابة Nextcloud الخاصة"
       },
-      "license": "GPL-2.0",
+      "license": "GPL-2.0 + Nextcloud trademark guidelines",
       "licenseType": "oss",
       "pages": [
         "internet"
@@ -4035,7 +4035,7 @@
       },
       "specVersion": "34.0.5",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 163
     },
     {
@@ -4114,7 +4114,7 @@
         "en": null,
         "ar": "مراسلة مشفّرة"
       },
-      "license": "AGPL-3.0",
+      "license": "AGPL-3.0 + Signal Terms of Service",
       "licenseType": "oss",
       "pages": [
         "internet",
@@ -4126,7 +4126,7 @@
       },
       "specVersion": "8.30.0",
       "suggested": false,
-      "redistributable": true,
+      "redistributable": false,
       "order": 167
     },
     {
@@ -4630,7 +4630,7 @@
       },
       "specVersion": "2.3.0.0",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 190
     },
     {
@@ -5023,8 +5023,8 @@
         "en": null,
         "ar": "نسخ احتياطي مجدول ومشفّر"
       },
-      "license": "MIT",
-      "licenseType": "oss",
+      "license": "MIT + Duplicati Inc proprietary parts",
+      "licenseType": "freeware",
       "pages": [
         "backup"
       ],
@@ -5034,7 +5034,7 @@
       },
       "specVersion": "2.4.0.0",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 209
     },
     {
@@ -5615,8 +5615,8 @@
         "ar": "تشغيل لينكس داخل ويندوز",
         "en": "Windows Subsystem for Linux (WSL) is a feature of Windows that allows you to run a Linux environment on your Windows machine, without the need for a separate virtual machine or dual booting. WSL is designed to provide a seamless and productive experience for developers who want to use both Windows and Linux at the same time."
       },
-      "license": "MIT",
-      "licenseType": "oss",
+      "license": "MIT + Microsoft Remote Desktop license terms",
+      "licenseType": "freeware",
       "pages": [
         "developers"
       ],
@@ -5626,7 +5626,7 @@
       },
       "specVersion": "2.7.13",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 235.0,
       "addedBy": "add-program",
       "addedAt": "2026-10-13T02:59:23"
@@ -6051,7 +6051,7 @@
         "en": "A diagramming desktop app based on Electron that wraps the core draw.io editor.",
         "ar": "رسم المخططات والمخططات الانسيابية (draw.io)"
       },
-      "license": "GPL-3.0",
+      "license": "GPL-3.0 + draw.io Terms of Use",
       "licenseType": "oss",
       "pages": [
         "office",
@@ -6064,7 +6064,7 @@
       },
       "specVersion": "32.4.1",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 253.0,
       "addedBy": "add-program",
       "addedAt": "2026-10-13T03:17:06"
@@ -6076,8 +6076,8 @@
         "ar": "قارئ كتب EPUB",
         "en": "Thorium Reader is the EPUB reader of choice for Windows 10 and 11, MacOS and Linux."
       },
-      "license": "BSD-3-Clause",
-      "licenseType": "oss",
+      "license": "BSD-3-Clause + Thorium Reader Terms of Use",
+      "licenseType": "freeware",
       "pages": [
         "office",
         "education"
@@ -6088,7 +6088,7 @@
       },
       "specVersion": "3.5.1",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 254.0,
       "addedBy": "add-program",
       "addedAt": "2026-10-13T03:18:24"
@@ -6512,7 +6512,7 @@
       },
       "specVersion": "2026.2.0.0",
       "suggested": true,
-      "redistributable": true,
+      "redistributable": false,
       "order": 272.0,
       "addedBy": "add-program",
       "addedAt": "2026-10-13T03:26:23"
