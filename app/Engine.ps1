@@ -9,6 +9,9 @@ if ($PSVersionTable.PSVersion.Major -le 5) {
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $script:InstallTimeoutMinutes = 45
+# WinGet 1.30.320 (December 2026) refuses a portable package in an administrator window, which this one always is,
+# unless it is installed for the whole PC (0x8A15007D).
+$script:WingetPortableRefused = -1978335107
 $script:FirstRunIds = @('Microsoft.DotNet.DesktopRuntime.8', 'Microsoft.DotNet.DesktopRuntime.10',
     'Microsoft.VCRedist.2015+.x64', 'Microsoft.VCRedist.2015+.x86', 'Microsoft.DirectX')
 
@@ -452,6 +455,66 @@ function Invoke-FtFromLocalCopy($Program, [string]$Type, [string]$File, [string]
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
+function Get-FtWingetPackageRoot { Join-Path $env:ProgramFiles 'WinGet\Packages' }   # portables installed with --scope machine
+
+function New-FtWingetShortcut($Program, [string]$WingetId, [string]$LogPath) {
+    # WinGet puts a portable's command on the PATH but makes no Start menu entry: add one, as for portables from the disc.
+    $inst = $Program['install']
+    if ($inst -and $inst['noShortcut']) { return }
+    $dir = Get-ChildItem (Get-FtWingetPackageRoot) -Directory -Filter "${WingetId}_*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $dir) { Write-FtLog $LogPath "No folder for $WingetId in $(Get-FtWingetPackageRoot): no shortcut made"; return }
+    $main = $null
+    if ($inst -and $inst['runFile']) { $main = Get-ChildItem -Path (Join-Path $dir.FullName ($inst['runFile'] -replace '/', '\')) -File -ErrorAction SilentlyContinue | Select-Object -First 1 }
+    $exes = @(Get-ChildItem $dir.FullName -Recurse -File -Filter *.exe)
+    if (-not $main -and $exes.Count -eq 1) { $main = $exes[0] }
+    if (-not $main) {
+        # Several programs: the one named after the package (the shortest such name: Godot, not Godot_console).
+        $want = ([string]$Program['name'] -replace '[^A-Za-z0-9]', '').ToLowerInvariant()
+        if ($want) {
+            $main = $exes | Where-Object { ($_.BaseName -replace '[^A-Za-z0-9]', '').ToLowerInvariant().StartsWith($want) } |
+                Sort-Object { $_.FullName.Split('\').Count }, { $_.BaseName.Length } | Select-Object -First 1
+        }
+    }
+    if ($main) { New-FtShortcut $Program['name'] $main.FullName; return }
+    # A set of tools (TestDisk, Sysinternals): its folder. Most packages have one folder inside the package folder.
+    $inner = @(Get-ChildItem $dir.FullName -Directory)
+    $open = if ($inner.Count -eq 1 -and -not (Get-ChildItem $dir.FullName -File -Filter *.exe)) { $inner[0] } else { $dir }
+    if ($exes) { New-FtShortcut $Program['name'] $open.FullName }
+}
+
+function Install-FtOnline($Program, [string]$WingetId, [string]$LogPath) {
+    # Programs that are not on the disc: WinGet downloads them from their official source and checks their hash.
+    $wg = Get-FtWinget
+    if (-not $wg) { throw 'Not on this disc, and WinGet is not available on this PC' }
+    $common = '--accept-source-agreements --accept-package-agreements --disable-interactivity'
+    $done = @{ status = 'online'; code = 0; message = 'Downloaded and installed from the official source' }
+    $inst = $Program['install']
+    if ($inst -and $inst['wingetDownload']) {
+        # WinGet lists this setup as a portable program and would only file it away: download it, then run it.
+        $tmp = New-FtWorkDir
+        try {
+            $code = Invoke-FtProcess $wg "download --id `"$WingetId`" --exact --source winget --download-directory `"$tmp`" $common" $LogPath
+            if ($code -ne 0) { throw "winget exit code $code" }
+            $setup = Get-ChildItem $tmp -Filter *.exe -File | Select-Object -First 1
+            if (-not $setup) { throw 'WinGet downloaded no setup file' }
+            $code = Invoke-FtProcess $setup.FullName ([string]$inst['args']) $LogPath
+            if ($code -notin 0, 3010, 1641) { throw "Installer exit code $code" }
+            if ($code -ne 0) { $done.status = 'reboot'; $done.code = $code; $done.message = 'Installed; restart needed' }
+            return $done
+        } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+    $ask = "install --id `"$WingetId`" --exact --source winget --silent $common"
+    $code = Invoke-FtProcess $wg $ask $LogPath
+    if ($code -eq $script:WingetPortableRefused) {
+        Write-FtLog $LogPath 'WinGet installs portable programs from an administrator window only for the whole PC; asking again'
+        $code = Invoke-FtProcess $wg "$ask --scope machine" $LogPath
+        if ($code -eq 0) { try { New-FtWingetShortcut $Program $WingetId $LogPath } catch { Write-FtLog $LogPath "Shortcut: $($_.Exception.Message)" } }
+    }
+    if ($code -eq 0) { return $done }
+    if ($code -eq -1978335189) { return @{ status = 'already'; code = $code; message = 'Already up to date' } }
+    throw "winget exit code $code"
+}
+
 function Install-FtProgram($Program, [string]$DiscRoot, [string]$LogPath, [switch]$DryRun, [switch]$AllowOnline) {
     # Returns @{ status = ok|reboot|already|failed|opened|online; code; message }
     $name = $Program['name']
@@ -459,14 +522,11 @@ function Install-FtProgram($Program, [string]$DiscRoot, [string]$LogPath, [switc
     try {
         if (-not $Program['onDisc']) {
             $src = $Program['source']
-            if ($src['type'] -eq 'winget' -and $AllowOnline) {
-                $wg = Get-FtWinget
-                if (-not $wg) { throw 'Not on this disc, and WinGet is not available on this PC' }
+            # Some programs come from the publisher's own page for the disc but are in WinGet too (wingetId).
+            $wingetId = if ($src['type'] -eq 'winget') { $src['id'] } else { $src['wingetId'] }
+            if ($wingetId -and $AllowOnline) {
                 if ($DryRun) { return @{ status = 'online'; code = 0; message = 'dry run: winget install' } }
-                $code = Invoke-FtProcess $wg "install --id `"$($src['id'])`" --exact --source winget --silent --accept-source-agreements --accept-package-agreements --disable-interactivity" $LogPath
-                if ($code -eq 0) { return @{ status = 'online'; code = 0; message = 'Downloaded and installed from the official source' } }
-                if ($code -eq -1978335189) { return @{ status = 'already'; code = $code; message = 'Already up to date' } }
-                throw "winget exit code $code"
+                return (Install-FtOnline $Program $wingetId $LogPath)
             }
             $url = if ($Program['homepage']) { $Program['homepage'] } else { $src['url'] }
             if (-not $DryRun -and $url) { Start-Process explorer.exe $url }

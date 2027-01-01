@@ -1560,7 +1560,8 @@
         "resolver": "direct",
         "downloadUrl": "https://downloads.scratch.mit.edu/desktop/Scratch%20Setup.exe",
         "installerType": "nullsoft",
-        "args": "/S /allusers"
+        "args": "/S /allusers",
+        "wingetId": "MITMediaLab.Scratch.3"
       },
       "specVersion": null,
       "suggested": false,
@@ -5483,6 +5484,11 @@
         "packageNames": [
           "Microsoft.WindowsAppRuntime.2"
         ]
+      },
+      "install": {
+        "type": "exe",
+        "args": "--quiet",
+        "wingetDownload": true
       }
     },
     {

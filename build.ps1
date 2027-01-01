@@ -356,7 +356,9 @@ foreach ($p in $programs) {
             if (ConvertTo-IconPng (Join-Path $dir $e.iconFile) "$discRoot\app\icons\$iconName") { $dp.icon = "app/icons/$iconName" }
         }
     } else {
-        $dp.detect = [ordered]@{ displayNames = @($p.name); productCodes = @() }
+        # Not downloaded: the window still needs the hand-set details (main file, no shortcut) to install it online.
+        if ($p.install) { $dp.install = [ordered]@{}; foreach ($k in $p.install.Keys) { $dp.install[$k] = $p.install[$k] } }
+        $dp.detect = if ($p.detect) { $p.detect } else { [ordered]@{ displayNames = @($p.name); productCodes = @() } }
     }
     if ($onDisc) {
         $pkgDir = New-Item -ItemType Directory -Force "$discRoot\packages\$safe"
